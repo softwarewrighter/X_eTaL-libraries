@@ -66,8 +66,8 @@ pi/6 is 30):
 -0.881373587019543 0.0 0.881373587019543 0.0000000001
       tr:a_cosh 1 2 1e8 1e300
 0.0 1.3169578969248166 19.11382792451231 691.4686750787736
-      tr:a_tanh -0.5 0 0.5 1e-10
--0.5493061443340548 0.0 0.5493061443340548 0.0000000001
+      u:p_laces tr:a_tanh -0.5 0 0.5 1e-10
+-0.549306144334 0.0 0.549306144334 0.0000000001
       tr:d_egrees (p_i @) * 0 0.25 0.5 1 -2
 0.0 45.0 90.0 180.0 -360.0
       tr:r_adians 0 45 90 180 360
@@ -85,7 +85,10 @@ and the origin is given 0. `sinh 1 = 1.1752...`, `cosh 1 = 1.5430...`;
 ln(3) / 2`; near 0, `sinh x`, `asinh x`, `atanh x` (and `tanh x`) are
 `x` to the digits shown and `cosh x` is `1 + x^2/2`. A half turn is
 180 degrees and 90 degrees is pi/2; (3, 4), (5, 12), (8, 15) are
-Pythagorean triples.
+Pythagorean triples. The `atanh` line is shown through `u:p_laces`,
+the test's own rounding to 12 decimals, because the last digit of a
+logarithm differs between the C libraries of macOS and Linux and the
+baselines run on both.
 
 `../tests/checks.xtl` checks with the Check library: `tan(pi/3) =
 sqrt 3`, `tan` is odd, `asin(sqrt 2 / 2) = pi/4`, `asin` and `acos`

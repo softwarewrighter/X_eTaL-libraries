@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-11-15
+
+- 21:19 `vendor` XETAL_COMMIT abdd371 to 8c49bd8 (X_eTaL main 2026-11-15, where X_eTaL-games and X_eTaL-extensions moved the same day; 37 commits: the debugger, REPL workspace commands, D-11 applied groups and D-12 rainbow delimiters in the renderers, the Emacs mode, the format-markup fix, the libraries vendored into the live demo; `site/Cargo.lock` takes the new `xetal-replay` crate). No library, demo or macro needed a change for the new compiler: every value, error, expansion, drawn and type baseline unchanged. Platform, not X_eTaL: on the Mac the last digit of `ln` differs from Linux's, so Trig's `a_tanh` test line and the catenary demo's `a_cosh` line print through a 12-decimal rounding (`u:p_laces`) and their two baselines hold the rounded digits (reviewed; the page example updated and explained). Glass's ignored `.tdb` files from an older reg-rs were deleted (a missing-table error, no repository change). `check-presentations.py`: a recorded presentation outlives a language pin move when its commit precedes the pin and the current evaluator recomputes twelve of its pixels (three four-pixel windows where the image changes, through the renderer's own program) to the recorded RGB8; the four manifests keep abdd371 and pass at 8c49bd8 in four seconds, where rerendering would take hours (docs/rendered-scenes.md). Asks: X6, X7, X8, X15, X16, X17 annotated with where upstream stands at 8c49bd8; the tuple idiom for three or more arguments and `userlibs/Apply.xtlm` recorded in docs/plan.md as a decision for the user. Step 018 inserted before the in-progress glass sampling step, now 019.
+
 ## 2026-11-07
 
 - `chore` Record live-test latency step 17 completion at 9719c04 after the full gate and real default-button browser checks; preserve the legacy sampling correction as step 18.

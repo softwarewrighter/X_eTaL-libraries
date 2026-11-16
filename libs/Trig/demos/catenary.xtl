@@ -5,6 +5,7 @@
 # (the length grows as k shrinks), then the sag at the middle and
 # the angle the cable leaves each pole at. Run with "just demo Trig catenary".
 "tr:" u_se< "Trig"
+u:p_laces := { x -> (f_loat f_loor 0.5 + x * 1e12) / 1e12 }   # 12 decimals: a logarithm's last digit differs between libms
 span := 100.0                                  # meters between the poles
 cable := 110.0                                 # meters of cable
 h := span / 2.0
@@ -16,4 +17,4 @@ k                                              # the catenary's parameter, meter
 u:l_ength k                                    # 110, the cable
 k * (tr:c_osh h / k) - 1.0                     # the sag at the middle, meters
 tr:d_egrees a_tan tr:s_inh h / k               # the angle at each pole, degrees
-k * tr:a_cosh 1.0 + 1.0 / k                    # where the cable is 1 m above its lowest point
+u:p_laces k * tr:a_cosh 1.0 + 1.0 / k          # where the cable is 1 m above its lowest point

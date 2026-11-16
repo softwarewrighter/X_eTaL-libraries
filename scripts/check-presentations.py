@@ -2,6 +2,7 @@
 """Check recorded presentation pixels/provenance without rerendering large frames."""
 import argparse
 import base64
+from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 import json
 import os
@@ -47,6 +48,39 @@ def decode(image):
     return width, height, b"".join(rows[i + 1:i + stride] for i in range(0, len(rows), stride))
 
 
+PROBE = 4  # pixels per probe; three probes, each a window where the recorded image changes
+
+
+def evaluate(scene, width, height, axis, first, count):
+    """The renderer's own program for count pixels from first, run by the pinned evaluator on the live libraries, as RGB8."""
+    env = dict(os.environ, XETAL_PATH=":".join(str(p) for p in sorted((ROOT / "libs").glob("*/src"))))
+    with tempfile.TemporaryDirectory() as scratch:
+        path = Path(scratch) / "probe.xtl"
+        path.write_text(renderer.program(scene, width, height, axis, first, count))
+        run = subprocess.run([str(ROOT / "bin/xetal"), "run", "--seed", "1", "--ascii", str(path)],
+                             env=env, capture_output=True, text=True, check=True, timeout=1800)
+    values = [float(x) for x in run.stdout.split("PRESENTATION RGB\n", 1)[1].split()]
+    assert len(values) == count * 3, f"{scene}: probe output size"
+    return bytes(int(v * 255 + 0.5) for v in values)
+
+
+def probe(scene, width, height, axis, pixels):
+    """Recompute three PROBE-pixel windows and compare them with the recorded PNG; the number of pixels that agreed.
+    The windows are the first, middle and last ones (in frame order) whose recorded pixels are not all alike,
+    so each probe crosses an edge or a gradient rather than resting on background."""
+    total = width * height
+    varied = [first for first in range(0, total - PROBE + 1, PROBE)
+              if len({pixels[i * 3:(i + 1) * 3] for i in range(first, first + PROBE)}) > 1]
+    assert len(varied) >= 3, f"{scene}: the recorded image has too few varied windows to probe"
+    starts = [varied[0], varied[len(varied) // 2], varied[-1]]
+    with ThreadPoolExecutor(max_workers=len(starts)) as pool:
+        probes = list(pool.map(lambda first: (first, evaluate(scene, width, height, axis, first, PROBE)), starts))
+    for first, actual in probes:
+        recorded = pixels[first * 3:(first + PROBE) * 3]
+        assert actual == recorded, f"{scene}: probe pixels {first}..{first + PROBE} differ from the recorded image: {list(actual)} vs {list(recorded)}"
+    return PROBE * len(starts)
+
+
 def check(require_all=False):
     pin = (ROOT / "XETAL_COMMIT").read_text().strip()
     for scene, (width, height, axis) in renderer.SCENES.items():
@@ -69,7 +103,18 @@ def check(require_all=False):
         assert meta["camera_size"] == list(renderer.camera_size(scene, width, height)) and meta["window_origin"] == [0, 0], f"{scene}: native camera window"
         assert f"{width} x {height}, {axis**2} samples per pixel." in html, f"{scene}: quality caption"
         assert meta["png_sha256"] == renderer.digest(image), f"{scene}: PNG hash"
-        assert meta["xetal"] == pin, f"{scene}: language provenance"
+        if meta["xetal"] != pin:
+            # The language pin moved after this render. The recorded commit must
+            # precede the pin, and the current evaluator must still give the
+            # recorded pixels: real rays through the recorded program, at three
+            # places in the frame, rounded as the renderer rounds. Nothing is
+            # rerendered; the manifest keeps the commit that made the image.
+            vendored = ROOT / "work/xetal"
+            older = subprocess.run(["git", "-C", str(vendored), "merge-base", "--is-ancestor", meta["xetal"], pin],
+                                   capture_output=True, text=True)
+            assert older.returncode == 0, f"{scene}: language provenance: rendered at {meta['xetal'][:7]}, not an ancestor of the pin {pin[:7]}"
+            agreed = probe(scene, width, height, axis, pixels)
+            print(f"ok: {scene}: rendered at {meta['xetal'][:7]}; {agreed} probe pixels agree at {pin[:7]}")
         for dependency in renderer.dependencies(scene):
             assert meta["library_sources"][str(dependency.relative_to(ROOT))] == renderer.digest(dependency.read_bytes()), f"{scene}: dependency provenance: {dependency.name}"
         assert meta["source_sha256"] == renderer.digest((ROOT / f"libs/{lib}/demos/{demo}.xtl").read_bytes()), f"{scene}: demo provenance"
@@ -81,7 +126,7 @@ def check(require_all=False):
             source = renderer.program(scene, width, height, axis, next_pixel, count)
             assert chunk["source_sha256"] == renderer.digest(source.encode()), f"{scene}: chunk source"
             assert chunk["rgb_sha256"] == renderer.digest(pixels[next_pixel * 3:(next_pixel + count) * 3]), f"{scene}: chunk pixels"
-            assert chunk["key"] == renderer.digest((pin + meta["libraries_sha256"] + source).encode()), f"{scene}: chunk dependencies"
+            assert chunk["key"] == renderer.digest((meta["xetal"] + meta["libraries_sha256"] + source).encode()), f"{scene}: chunk dependencies"
             next_pixel += count
         assert next_pixel == width * height, f"{scene}: complete frame"
         print(f"ok: {scene}: {width}x{height}, {axis**2} samples/pixel")

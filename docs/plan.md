@@ -1254,3 +1254,42 @@ Chrome measured the final unedited defaults at 1510 ms for Glass,
 The complete desktop/mobile browser check passed, including Run/Reset
 and reference persistence. These are local measurements, not a device
 performance guarantee.
+
+### X_eTaL pin moved to 8c49bd8 (2026-11-15, the user)
+
+XETAL_COMMIT moved from abdd371 (2026-11-02) to 8c49bd8 (2026-11-15,
+X_eTaL main, the commit X_eTaL-games and X_eTaL-extensions moved to
+the same day), 37 commits: the time-traveling debugger, REPL workspace
+commands, applied groups drawn with underlined parentheses (D-11),
+rainbow delimiters (D-12), the Emacs mode, the format-markup fix for
+the games (G21, G22), and the libraries themselves vendored into the
+live demo (D188). Nothing here needed a code change for the new
+compiler: every value, error, expansion, drawn and type baseline
+passed unchanged. What did change is platform, found by running the
+gate on the Mac: the last digit of a logarithm differs between the C
+libraries of macOS and Linux, so Trig's `a_tanh` test line and the
+catenary demo's `a_cosh` line are now printed through a 12-decimal
+rounding of their own (`u:p_laces`) and their baselines hold the
+rounded digits; the Trig page says so. Glass's local reg-rs databases
+(`.tdb`, ignored) from an older reg-rs failed with a missing table and
+were deleted, not a repository change. The presentation check pinned
+each recorded render to the exact language commit, so a pin move would
+have demanded hours of rerendering for images the new evaluator
+reproduces; it now accepts a render made at an ancestor of the pin
+when twelve recomputed probe pixels equal the recorded ones, and the
+manifests keep the commit that made them (docs/rendered-scenes.md).
+
+Two upstream decisions to take a position on, not taken here: the
+style guide (lang-choices section 16, 2026-11-08) now says a function
+of three or more arguments takes a tuple and names its parts in a
+pattern, currying past two arguments being for a partial application
+on purpose; and X_eTaL ships `userlibs/Apply.xtlm`, whose
+`ap:a_pply<` writes the applied-group chain from a `;`-separated code
+string. This repository's rule (docs/tuples.md, 2026-10-08) keeps
+arrays and curried calls unless a tuple adds type safety or notation,
+and RayTrace, Scene and Glass export curried functions of up to nine
+arguments under the GPU v1/v2 contract, whose consumer lowers
+expanded source and has no tuples. Whether to adopt the tuple idiom
+for new exports, add an apply macro here, or ask for Apply to move
+into X_eTaL's standard library is the user's call; the asks table is
+unchanged until then.

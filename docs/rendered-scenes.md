@@ -101,7 +101,14 @@ ray batches at different pixel boundaries. It checks unchanged sample
 identities and output, and independently decodes the lossless PNG.
 Recorded images are checked for native dimensions, captions, PNG CRCs,
 pixel coverage, chunk hashes and current source/dependency provenance.
-Pending offline images are reported explicitly. Before the presentation
+A manifest records the X_eTaL commit that made its image. When the
+language pin has moved since, the image is not rerendered: the recorded
+commit must precede the pin, and the current evaluator recomputes
+twelve pixels of the recorded program, three four-pixel windows where
+the recorded image changes (the first, middle and last such windows in
+frame order), which must equal the recorded PNG's. A library source
+change still requires a new render. Pending offline images are
+reported explicitly. Before the presentation
 work is complete, `just check-presentations --require-all` must pass for
 all four scenes in the table.
 
