@@ -5,10 +5,10 @@ l:a_t : Eq a => a -> a -> Int
 l:c_losed : (Eq a, Truthy b) => (a, a) -> a -> b
 l:g_roup? : Truthy a => Char -> a
 l:i_nner : a -> a
-l:n_ame? : (Num a, Truthy a) => Char -> a
+l:n_ame? : Char -> Int
 l:n_umber? : Truthy a => Char -> a
 l:w_ord? : Truthy a => Char -> a
-l:r_equire : (Num a, Truthy a) => a -> (Char, Char) -> Char
+l:r_equire : Int -> (Char, Char) -> Char
 l:c_haracters : (Char, Char) -> Char -> Char
 l:w_hole : Char -> (Char, Char) -> Char
 l:p_arts : Truthy a => (Char, Char) -> Char -> (Box Char, Char, a)
