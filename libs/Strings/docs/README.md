@@ -42,7 +42,8 @@ and splitting work on any vector, not only text: `0 t:s_plit 1 2 0 3`.
 | `n t:r_epeat t` | `Int -> a -> a` | `t`, `n` times over |
 | `t:m_ix list` | `Box a -> a` | the texts of a list as a character matrix, one per row, padded to the longest (APL2's mix) |
 
-Padding keeps a text longer than the field whole. The old and new
+Padding keeps a text longer than the field whole, and pads the empty
+text with spaces (`5 t:p_adRight ""` is five spaces). The old and new
 strings of `t:r_eplace` are a strand, so the call reads `"cat" "dog"
 t:r_eplace text`.
 

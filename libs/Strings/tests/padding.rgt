@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run padding.xtl"
+exit_code = 0
