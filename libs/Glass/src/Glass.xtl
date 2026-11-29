@@ -87,8 +87,8 @@ l:u_niform := { seed interaction sampleids ->
   n_ot 1 = t_ally s_hape sampleids ? @ p_anic< "Glass sample IDs must be a vector"
   n_ot '& r_/ (sampleids >= 0) & sampleids <= 2147483645 ? @ p_anic< "Glass sample IDs are out of range"
   x := 1 + (sampleids + seed) m_od 2147483646
-  step_ := { state -> (48271 * state) m_od 2147483647 }
-  z := (interaction + 2) 'step_ p_ower x
+  s_tep := { state -> (48271 * state) m_od 2147483647 }
+  z := (interaction + 2) 's_tep p_ower x
   ((f_loat z) + 0.5) / 2147483647.0
 }
 
@@ -222,14 +222,14 @@ h:c_ontains := { scene origins object ->
 ## One unique object ID per contained origin, zero for air.
 h:m_ediums := { scene origins ->
   (_, _, _, objects, _, _) := scene
-  step_ := { state ->
+  s_tep := { state ->
     k := f_irst state
     ids := 1 d_rop state
     object := f_irst k s_elect objects
     inside := ((scene h:c_ontains origins)_ object)
     (k + 1) c_at ids + object * f_loor f_loat inside
   }
-  1 d_rop (t_ally objects) 'step_ p_ower 1 c_at (t_ally origins) r_eshape 0
+  1 d_rop (t_ally objects) 's_tep p_ower 1 c_at (t_ally origins) r_eshape 0
 }
 
 ## scene m_ediums origins: N Int initial medium IDs from N by 3 origins.
@@ -294,7 +294,7 @@ h:f_ields := { rows padding ids ->
 h:l_ighting := { scene clip points normals directions ->
   ((triangles, spheres), (tids, sids, _, _, _, _), (_, _, _, _, lights), _, _, _) := scene
   n := t_ally points
-  step_ := { state ->
+  s_tep := { state ->
     (k, accum) := state
     light := k s_elect lights
     origins := points + (f_irst 3 d_rop clip) * normals
@@ -309,13 +309,13 @@ h:l_ighting := { scene clip points normals directions ->
     weight := (f_loat visible & distance > 0.0) * cosine / (p_i @) * safe * safe
     (k + 1, accum + weight h:s_cale n h:b_roadcast 3 d_rop light)
   }
-  (_, result) := (t_ally lights) 'step_ p_ower (1, (n c_at 3) r_eshape 0.0)
+  (_, result) := (t_ally lights) 's_tep p_ower (1, (n c_at 3) r_eshape 0.0)
   result
 }
 
 ## One bounded sampled continuation per active ray; tuple members keep
 ## Int identities/masks/counts separate from Float geometric/radiance state.
-h:s_tep := { scene clip environment sample_ light_ state ->
+h:s_tep := { scene clip environment s_ample l_ight state ->
   (origins, directions, beta, radiance, medium, active, counts, carry, clipped, bounce) := state
   0 = '+ r_/ active ? state
   ((triangles, spheres), (tids, sids, toids, soids, tmids, smids), (materials, kinds, optics, emission, _), objects, omids, _) := scene
@@ -358,12 +358,12 @@ h:s_tep := { scene clip environment sample_ light_ state ->
   trans := w * (1.0 - fresnel) * f_loat valid
   continuation := mirror + trans
   safe := continuation + f_loat continuation = 0.0
-  xi := sample_ bounce
+  xi := s_ample bounce
   reflect := xi < mirror / safe
   transmit := (n_ot reflect) & valid = 1
   # Parenthesized mixture: the selected lobe's weight divided by its PDF.
   gain := continuation * ((f_loat reflect) + (f_loat transmit) * (ni / nt) ^ 2.0)
-  illum := (n h:b_roadcast 1 s_elect environment) + (((light_ points)_ normal)_ directions)_ bounce
+  illum := (n h:b_roadcast 1 s_elect environment) + (((l_ight points)_ normal)_ directions)_ bounce
   direct := ((f_loat front) h:s_cale emitted) + diffuse h:s_cale (3 t_ake_2 surface) * illum
   nextL := radiance + ((f_loat hit) h:s_cale attenuated * direct) + (f_loat miss & medium = 0) h:s_cale beta * n h:b_roadcast 2 s_elect environment
   nextActive := hit * f_loor f_loat continuation > 0.0
@@ -407,10 +407,10 @@ l:t_race := { scene clip environment origins directions mediumids sampleids cont
   checked := ((seed l:u_niform 0)_ sampleids)
   n_ot n = t_ally checked ? @ p_anic< "Glass needs one sample ID per ray"
   initial := (o, unit, (n c_at 3) r_eshape 1.0, (n c_at 3) r_eshape 0.0, med, n r_eshape 1, n r_eshape 0, n r_eshape 0.0, n r_eshape 0, 0 m_od 1)
-  sample_ := { bounce -> ((seed l:u_niform bounce)_ sampleids) }
-  light_ := { points normals dirs bounce -> ((((world h:l_ighting c)_ points)_ normals)_ dirs) }
-  step_ := { state -> (((((world h:s_tep c)_ env)_ 'sample_)_ 'light_)_ state) }
-  (no, nd, beta, result, medium, active, counts, _, clipped, _) := cap 'step_ p_ower initial
+  s_ample := { bounce -> ((seed l:u_niform bounce)_ sampleids) }
+  l_ight := { points normals dirs bounce -> ((((world h:l_ighting c)_ points)_ normals)_ dirs) }
+  s_tep := { state -> (((((world h:s_tep c)_ env)_ 's_ample)_ 'l_ight)_ state) }
+  (no, nd, beta, result, medium, active, counts, _, clipped, _) := cap 's_tep p_ower initial
   (result, no, nd, beta, medium, active, counts, clipped)
 }
 
@@ -428,11 +428,11 @@ l:r_ender := { scene clip environment origins directions mediumids sampleids con
 h:f_aceMatches := { face mesh ->
   n := t_ally mesh
   scale := 1.0 m_ax 'm_ax r_/ r_avel a_bs face
-  compare_ := { order ->
+  c_ompare := { order ->
     expected := (n c_at 3 3) r_eshape order s_elect face
     '& r_/_2 (n c_at 9) r_eshape (a_bs mesh - expected) <= 1e-10 * scale
   }
-  (compare_ 1 2 3) | (compare_ 2 3 1) | compare_ 3 1 2
+  (c_ompare 1 2 3) | (c_ompare 2 3 1) | c_ompare 3 1 2
 }
 
 ## ((scene p_reflightArea emitters)_ radiance): validated world plus E
@@ -477,7 +477,7 @@ h:a_reaLight := { area clip points normals squares ->
   n := t_ally points
   0 = n ? 0 3 r_eshape 0.0
   en := sc:e_mitterNormals emitters
-  step_ := { state ->
+  s_tep := { state ->
     (k, accum) := state
     rect := k s_elect emitters
     uv := k s_elect squares
@@ -501,7 +501,7 @@ h:a_reaLight := { area clip points normals squares ->
     weight := (f_loat visible & distance > 0.0) * (cosine * lightcos) / (p_i @) * safe * safe * pdf
     (k + 1, accum + weight h:s_cale n h:b_roadcast k s_elect radiance)
   }
-  (_, result) := (t_ally emitters) 'step_ p_ower (1, (n c_at 3) r_eshape 0.0)
+  (_, result) := (t_ally emitters) 's_tep p_ower (1, (n c_at 3) r_eshape 0.0)
   h:f_inite result
 }
 
@@ -565,14 +565,14 @@ l:t_raceArea := { area clip environment origins directions mediumids identities 
   n_ot (n c_at 2) m_atch s_hape identities ? @ p_anic< "Glass sample identities require N by 2 pixel/sample words"
   validation := seed r:s_ampleKeys ((identities h:c_ounters 0)_ 0)
   initial := (o, unit, (n c_at 3) r_eshape 1.0, (n c_at 3) r_eshape 0.0, med, n r_eshape 1, n r_eshape 0, n r_eshape 0.0, n r_eshape 0, 0 m_od 1)
-  sample_ := { bounce -> seed r:s_amples ((identities h:c_ounters bounce)_ 0) }
-  light_ := { points normals dirs bounce ->
+  s_ample := { bounce -> seed r:s_amples ((identities h:c_ounters bounce)_ 0) }
+  l_ight := { points normals dirs bounce ->
     uv := (((seed h:a_reaSamples identities)_ bounce)_ t_ally emitters)
     point := ((((world h:l_ighting c)_ points)_ normals)_ dirs)
     point + ((((checked h:a_reaLight c)_ points)_ normals)_ uv)
   }
-  step_ := { state -> (((((world h:s_tep c)_ env)_ 'sample_)_ 'light_)_ state) }
-  (no, nd, beta, result, medium, active, counts, _, clipped, _) := cap 'step_ p_ower initial
+  s_tep := { state -> (((((world h:s_tep c)_ env)_ 's_ample)_ 'l_ight)_ state) }
+  (no, nd, beta, result, medium, active, counts, _, clipped, _) := cap 's_tep p_ower initial
   (result, no, nd, beta, medium, active, counts, clipped)
 }
 

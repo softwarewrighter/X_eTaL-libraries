@@ -430,13 +430,13 @@ m:s_cene2< := { prefix text ->
     counts := '{ box -> (_, mesh, balls, _, _) := d_isclose box; (t_ally mesh) + t_ally balls } e_ach objects
     # Prefix sums count primitives of both kinds in source declaration order.
     starts := '{ i -> 1 + '+ r_/ (i - 1) t_ake counts } e_ach r_ange t_ally objects
-    tri_ := { field -> 0 h:r_aze '{ i ->
+    t_ri := { field -> 0 h:r_aze '{ i ->
       (_, mesh, _, _, closed) := d_isclose i s_elect objects
       n := t_ally mesh
       value := { @ -> field = 1 ? f_irst i s_elect mids; field = 2 ? f_irst i s_elect assignments; i * closed } @
       n r_eshape value
     } m_ap r_ange t_ally objects }
-    ball_ := { field -> 0 h:r_aze '{ i ->
+    b_all := { field -> 0 h:r_aze '{ i ->
       (_, _, balls, _, _) := d_isclose i s_elect objects
       value := { @ -> field = 1 ? f_irst i s_elect mids; field = 2 ? f_irst i s_elect assignments; i } @
       (t_ally balls) r_eshape value
@@ -451,8 +451,8 @@ m:s_cene2< := { prefix text ->
     pivots := sc:p_ivots ((1 + t_ally groups) c_at 3) r_eshape 0.0 0.0 0.0 c_at 0.0 h:r_aze '{ box -> (_, _, pivot) := d_isclose box; pivot } m_ap groups
     f_ := { suffix a -> ((prefix h:f_ield suffix)_ a)_ "0.0" }
     i_ := { suffix a -> ((prefix h:f_ield suffix)_ a)_ "0" }
-    base := ("triangles" f_ triangles) c_at ("materialids" i_ tri_ 1) c_at ("groupids" i_ tri_ 2) c_at ("materials" f_ materialarray) c_at ("transforms" f_ sc:i_dentities 1 + t_ally groups) c_at ("pivots" f_ pivots) c_at ("camera" f_ camera) c_at "lights" f_ lightarray
-    ids := ("triangleids" i_ triangleids) c_at ("sphereids" i_ sphereids) c_at ("triangleobjectids" i_ tri_ 3) c_at ("sphereobjectids" i_ ball_ 3) c_at ("spherematerialids" i_ ball_ 1) c_at ("spheregroupids" i_ ball_ 2)
+    base := ("triangles" f_ triangles) c_at ("materialids" i_ t_ri 1) c_at ("groupids" i_ t_ri 2) c_at ("materials" f_ materialarray) c_at ("transforms" f_ sc:i_dentities 1 + t_ally groups) c_at ("pivots" f_ pivots) c_at ("camera" f_ camera) c_at "lights" f_ lightarray
+    ids := ("triangleids" i_ triangleids) c_at ("sphereids" i_ sphereids) c_at ("triangleobjectids" i_ t_ri 3) c_at ("sphereobjectids" i_ b_all 3) c_at ("spherematerialids" i_ b_all 1) c_at ("spheregroupids" i_ b_all 2)
     emitters := sc:e_mitters ((t_ally emitterrecords) c_at 3 3) r_eshape 0.0 h:r_aze '{ box -> (_, rect, _) := d_isclose box; rect } m_ap emitterrecords
     emitterradiance := sc:e_mission ((t_ally emitterrecords) c_at 3) r_eshape 0.0 h:r_aze '{ box -> (_, _, radiance) := d_isclose box; radiance } m_ap emitterrecords
     defaults := (prefix c_at "sceneversion := 2\n") c_at ("lens" f_ lens) c_at ("emitters" f_ emitters) c_at "emitterradiance" f_ emitterradiance

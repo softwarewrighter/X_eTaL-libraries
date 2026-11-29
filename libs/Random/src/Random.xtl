@@ -92,7 +92,7 @@ l:p_hilox := { key counters ->
   n_ot ((t_ally counters) c_at 4) m_atch s_hape counters ? @ p_anic< "Random Philox counters require N by 4 words"
   k := h:u_int32 key
   ctr := h:u_int32 counters
-  round_ := { state ->
+  r_ound := { state ->
     (c, keys) := state
     (hi0, lo0) := 3528531795 h:m_ul32 1 s_elect_2 c
     (hi1, lo1) := 3449720151 h:m_ul32 3 s_elect_2 c
@@ -101,7 +101,7 @@ l:p_hilox := { key counters ->
     next := (((a h:c_olumns lo1)_ cc)_ lo0)
     (next, (keys + 2654435769 3144134277) m_od 4294967296)
   }
-  (result, _) := 10 'round_ p_ower (ctr, k)
+  (result, _) := 10 'r_ound p_ower (ctr, k)
   result
 }
 

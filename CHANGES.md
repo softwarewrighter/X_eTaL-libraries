@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-11-29
 
+- 10:58 `refactor` Every `underline-not-first` lint finding at bcdd353 fixed (28: Glass 13, RayTrace 2, Scene 2, Random 1, RayTrace tests 10): a local name's underline moves to its first letter (`step_` to `s_tep`, `round_` to `r_ound`, `u:near_` to `u:n_ear`, ...); 21 by `xetal lint --fix`, the 7 `step_` it declined by hand; the other fixes lint --fix also made (unused bindings to `_`, a parameter to `_u`) left out. No export renamed; Extrusion, Geometry, Glass, Random, RayTrace and Scene baselines (396) unchanged. The four presentation manifests re-record the renamed sources' digests (`library_sources`); their probe pixels agree at bcdd353 (docs/rendered-scenes.md names this exception).
 - 10:48 `vendor` XETAL_COMMIT 8c49bd8 to bcdd353 (X_eTaL main 2026-11-29: T10 a comparison's number returned by a top-level function is Int, the underline-not-first lint, e_nlist and w_ithout, the empty text padded with spaces under t_ake and r_eshape). Three pinned types narrow by T10 and are rebased after review: Dates `l:d_aysIn`, Graphs `l:a_djacency` `Int -> Int -> Int`, Parsing `l:n_ame?` `Char -> Int` and `l:r_equire` `Int -> (Char, Char) -> Char` (no value changes; every other baseline, expansion and drawn page unchanged). `site/Cargo.lock` takes X_eTaL's new crates (xetal-assemble, -progression, -range, -window). The four recorded presentations keep abdd371 and pass with 12 probe pixels each at bcdd353.
 
 ## 2026-11-15

@@ -168,7 +168,7 @@ h:b_oxCandidates := { clip triangle origins directions ->
 ## hits preserve declaration-order ties. Float selection avoids subtraction.
 h:n_earest := { clip triangles origins directions ->
   n := t_ally origins
-  step_ := { state ->
+  s_tep := { state ->
     (k, ids, distances) := state
     triangle := k s_elect triangles
     candidates := (((clip h:b_oxCandidates triangle)_ origins)_ directions)
@@ -187,7 +187,7 @@ h:n_earest := { clip triangles origins directions ->
     cached := ((f_loat candidates) * slots s_elect 0.0 c_at selectedT) + (f_loat candidates = 0) * distances
     (k + 1, next, cached)
   }
-  (_, ids, _) := (t_ally triangles) 'step_ p_ower (1, n r_eshape 0, n r_eshape 0.0)
+  (_, ids, _) := (t_ally triangles) 's_tep p_ower (1, n r_eshape 0, n r_eshape 0.0)
   ids
 }
 
@@ -502,7 +502,7 @@ l:m_ixedNearest := { clip triangles spheres triangleids sphereids origins direct
   allids := (((mesh h:g_lobalIds balls)_ triangleids)_ sphereids)
   o := h:b_atch origins
   d := o h:d_irections directions
-  step_ := { state ->
+  s_tep := { state ->
     k := f_irst state
     oldids := 1 d_rop state
     id := f_irst k s_elect allids
@@ -515,7 +515,7 @@ l:m_ixedNearest := { clip triangles spheres triangleids sphereids origins direct
     next := oldids + (f_loor f_loat choose) * id - oldids
     (k + 1) c_at next
   }
-  1 d_rop (t_ally allids) 'step_ p_ower 1 c_at (t_ally o) r_eshape 0
+  1 d_rop (t_ally allids) 's_tep p_ower 1 c_at (t_ally o) r_eshape 0
 }
 
 ## (((camera r_aysAt size)_ pixels)_ film): pinhole directions with N by 2

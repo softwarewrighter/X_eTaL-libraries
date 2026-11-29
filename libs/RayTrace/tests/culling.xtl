@@ -3,7 +3,7 @@
 "sc:" u_se< "Scene"
 "ch:" u_se< "Check"
 u:e_xhaustive := { clip mesh origins directions ->
- step_ := { state ->
+ s_tep := { state ->
   k := f_irst state
   ids := 1 d_rop state
   hit := (((clip rt:i_ntersect k s_elect mesh)_ origins)_ directions)
@@ -11,7 +11,7 @@ u:e_xhaustive := { clip mesh origins directions ->
   choose := (rt:m_ask hit) & ((ids = 0) | (rt:d_istances hit) < rt:d_istances old)
   (k + 1) c_at ids + (f_loor f_loat choose) * k - ids
  }
- 1 d_rop (t_ally mesh) 'step_ p_ower 1 c_at (t_ally origins) r_eshape 0
+ 1 d_rop (t_ally mesh) 's_tep p_ower 1 c_at (t_ally origins) r_eshape 0
 }
 mesh := (sc:b_ox 2 2 2) c_at sc:o_ctahedron 1.5 1.5 1.5
 camera := 3.0 2.0 6.0 0.0 0.0 0.0 0.0 1.0 0.0 0.8
