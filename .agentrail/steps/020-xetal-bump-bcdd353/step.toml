@@ -1,0 +1,14 @@
+number = 20
+slug = "xetal-bump-bcdd353"
+status = "completed"
+description = "User request 2026-11-29 (move the pins in dependent repos, re-test for regres..."
+role = "production"
+context_files = []
+created_at = "2026-11-29T18:49:15"
+completed_at = "2026-11-29T19:31:49"
+commits = [
+    "11259388f663219fec33ce274e52d3f5209cd533",
+    "e7cfcfd5f7982d6cbd512b789d94fc686dbbd9ae",
+    "9644636d307dfc04eed6dbb56e29afad69103e4a",
+    "d2c99a4c3223a9a8e5e5a3c178b2335a31135204",
+]
