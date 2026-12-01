@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-12-01
+
+- 12:30 `lib` Tags: `tg:s_um<`, a choice that carries data, as a macro over a tagged tuple (no new type in X_eTaL, whose types stay scalars, arrays and tuples, D213). `@ tg:s_um< "Packet: open | data bytes:Char port:Int | close"` writes a code per variant, the tag, a constructor per variant (fields a variant lacks hold their type's default), the test, the kind and the case `u:p_acketCase`, which takes a tuple of handlers, one per variant, so the type checker refuses a case with a handler missing or of the wrong type before the program runs. Tests: `sum.xtl` (9 checks), `sum-missing.xtl` and `sum-wrong-handler.xtl` (type errors), `badsum.xtl` (`error[bad-sum]`); baselines and expansions created after review, `types.out` gains `m:s_um<`. The page names the limits: handlers by position, one value rather than columns, no recursive sums.
+
 ## 2026-11-29
 
 - 11:45 `chore` Step 020 xetal-bump-bcdd353 added and closed against its four commits (the pin move, the underline fix, the Strings padding test, the asks); the cursor stays at the in-progress step 019.

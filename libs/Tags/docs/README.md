@@ -1,7 +1,8 @@
 # Tags
 
-Tags: macros only -- names for choices (`e_num<`) and for the parts of
-a tagged tuple (`p_arts<`), written when the program is compiled.
+Tags: macros only -- names for choices (`e_num<`), for the parts of
+a tagged tuple (`p_arts<`) and for choices that carry data (`s_um<`),
+written when the program is compiled.
 
 ```
 "tg:" u_se< "Tags"
@@ -25,6 +26,7 @@ may be whole columns.
 | ----- | ---- | ------ |
 | `tg:e_num<` | `@ tg:e_num< "Color: black red green"` | a constant per choice, its code its position: `BLACK := 1`, `RED := 2`, `GREEN := 3`; and the names by code, `COLOR := "black" "red" "green"` |
 | `tg:p_arts<` | `@ tg:p_arts< "State: w m v k"` | the tag `STATE := "State"`; the constructor `u:s_tate`; the test `u:s_tate?`; per part a getter (`u:s_tateW`) and a setter (`u:s_etStateW`); `u:s_tateRows` |
+| `tg:s_um<` | `@ tg:s_um< "Packet: open \| data bytes:Char port:Int \| close"` | a code per variant (`OPEN := 1`, ...); the tag `PACKET`; a constructor per variant (`u:o_pen @`, `u:d_ata (bytes, port)`); the test `u:p_acket?`; `u:p_acketKind`; and the case `u:p_acketCase`, taking one handler per variant |
 
 ### Choices: e_num<
 
@@ -74,6 +76,35 @@ From `../tests/basics.xtl`:
 (State, 8.0 4.0, 0.0 0.0, 0.0 0.0, 1)
 ```
 
+### Choices that carry data: s_um<
+
+A sum: one of several variants, each with fields of its own. It is a
+tagged tuple of the tag, the variant's code and every variant's fields;
+a field the variant does not have holds its type's default (Int `0`,
+Float `0.0`, Char `""`, Bool false). Fields are written `name:Type`,
+the type Int, Float, Char or Bool, and a field name is used once in a
+declaration.
+
+The case takes a tuple of handlers, one per variant in the order
+declared, each given that variant's fields (`@` for none, the field for
+one, a tuple for more). Since the handlers are a tuple, the type
+checker counts them and checks each against its variant's fields: a
+case with a handler missing, or one of the wrong type, is refused when
+the program is checked, before it runs.
+
+From `../tests/sum.xtl`:
+
+```
+@ tg:s_um< "Packet: open | data bytes:Char port:Int | close"
+show := ({ @ -> "<open>" }, { (b, p) -> b c_at " on " c_at f_ormat p }, { @ -> "<close>" })
+show u:p_acketCase u:d_ata ("hello", 3)       # hello on 3
+show u:p_acketCase u:c_lose @                 # <close>
+```
+
+A sum with one variant takes its handler alone, quoted like any
+function operand: `'{ r -> 3.0 * r * r } u:s_hapeCase u:c_ircle 2.0`.
+A sum with no fields is an enumeration with a case.
+
 ### Columns
 
 When the parts are arrays of one length, the tagged tuple is a table
@@ -93,7 +124,9 @@ From `../tests/columns.xtl`:
 
 | Mistake | Caught | Example |
 | ------- | ------ | ------- |
-| a malformed declaration | when the program is compiled: `error[bad-enum]`, `error[bad-parts]` | `../tests/badparts.xtl`, `../tests/badenum.xtl` |
+| a malformed declaration | when the program is compiled: `error[bad-enum]`, `error[bad-parts]`, `error[bad-sum]` | `../tests/badparts.xtl`, `../tests/badenum.xtl`, `../tests/badsum.xtl` |
+| a case missing a variant's handler | when the program is checked: `error[type-mismatch]`, a tuple of 2 for 3 | `../tests/sum-missing.xtl` |
+| a handler that does not fit its variant's fields | when the program is checked | `../tests/sum-wrong-handler.xtl` |
 | a declaration across tabs or lines | blanks only separate: what was read, written back, is compared with the text (`pa:w_hole`), so nothing is dropped | `../tests/blanks.xtl` |
 | a tuple of another shape | when the program is checked: `error[type-mismatch]` | `../tests/wrong-shape.xtl` |
 | a setter given a value of another type | when the program is checked | `../tests/setter-type.xtl` |
@@ -118,6 +151,11 @@ error[wrong-kind]: expected a Meters
   when the program runs, the second not at all. A tag type of its own
   in X_eTaL would find both when the program is checked (X_eTaL's
   docs/adt.md, a proposal).
+- A sum's handlers are matched by position, not by name: two variants
+  whose fields have the same types can have their handlers swapped
+  without an error. A sum is one value, not columns of many; its
+  tuple holds every variant's fields. A sum cannot contain itself
+  (no lists or trees): X_eTaL's types are scalars, arrays and tuples.
 - Each getter and setter compares the tag when it runs (one
   comparison).
 - The functions written name the parts as declared, and take fresh

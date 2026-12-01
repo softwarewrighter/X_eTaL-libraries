@@ -23,5 +23,5 @@ c7 := "a case giving numbers" k:t_est (size u:p_acketCase d) k:i_s 5
 next := ({ @ -> u:g_reen @ }, { @ -> u:r_ed @ }, { @ -> u:a_mber @ })
 c8 := "a cycle by case" k:t_est (u:l_ightKind next u:l_ightCase u:r_ed @) k:i_s GREEN
 @ tg:s_um< "Shape: circle r:Float"         # one variant, one field: no tuples
-c9 := "one variant" k:t_est ({ r -> 3.0 * r * r } u:s_hapeCase u:c_ircle 2.0) k:n_ear 12.0
+c9 := "one variant" k:t_est ('{ r -> 3.0 * r * r } u:s_hapeCase u:c_ircle 2.0) k:n_ear 12.0
 k:r_eport c1 k:a_nd c2 k:a_nd c3 k:a_nd c4 k:a_nd c5 k:a_nd c6 k:a_nd c7 k:a_nd c8 k:a_nd c9

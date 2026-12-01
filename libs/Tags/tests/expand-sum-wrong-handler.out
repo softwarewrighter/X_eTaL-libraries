@@ -1,0 +1,25 @@
+#!/usr/bin/env xetal
+# Tags: a handler of the wrong type (data's handler adds to its bytes as
+# a number) is refused when the program is compiled: nothing runs.
+"tg:" u_se< "Tags"
+OPEN := 1
+DATA := 2
+CLOSE := 3
+PACKET := "Packet"
+u:o_pen := { @ -> (PACKET, 1, "") }
+u:d_ata := { bytes -> (PACKET, 2, bytes) }
+u:c_lose := { @ -> (PACKET, 3, "") }
+u:p_acket? := { (g1:tag, _, _) -> g1:tag m_atch PACKET }
+u:p_acketKind := { (g1:tag, g2:code, _) ->
+  n_ot g1:tag m_atch PACKET ? "wrong-kind" []S_IGNAL "expected a Packet"
+  g2:code
+}
+u:p_acketCase := { (g3:open, g4:data, g5:close) (g1:tag, g2:code, bytes) ->
+  n_ot g1:tag m_atch PACKET ? "wrong-kind" []S_IGNAL "expected a Packet"
+  g2:code = 1 ? (g3:open)_ @
+  g2:code = 2 ? (g4:data)_ bytes
+  (g5:close)_ @
+}
+p_rint! "this never prints"
+({ @ -> 0 }, { b -> b + 1 }, { @ -> 0 }) u:p_acketCase u:d_ata "hi"
+

@@ -57,7 +57,7 @@ library's page.
 | | [Lists](libs/Lists/README.md) | `li:` | differences, windows, run lengths, chunks, binary search |
 | | [Sets](libs/Sets/README.md) | `se:` | union, intersection, difference, subset, counts |
 | | [Parsing](libs/Parsing/README.md) | `pa:` | total parsers for macro authors: a notation in a string, its pieces out or a refusal, nothing dropped |
-| | [Tags](libs/Tags/README.md) | `tg:` | macros only: named choices (codes that index tables) and tagged tuples with getters and setters |
+| | [Tags](libs/Tags/README.md) | `tg:` | macros only: named choices (codes that index tables), tagged tuples with getters and setters, and sums with a checked case |
 | | [Ranges](libs/Ranges/README.md) | `rg:` | macros only: a list of stepped ranges written as a paper would, each bound to a name |
 | Data | [Csv](libs/Csv/README.md) | `cs:` | comma-separated values: fields, tables, columns, back to text |
 | | [Grouping](libs/Grouping/README.md) | `gr:` | counts, sums, means and any function per key |
@@ -88,7 +88,7 @@ library's page.
 | | Bits | `b:` | `b:f_ields<`: named bit fields, a getter and setter each, offsets compiled in |
 | | Csv | `cs:` | `cs:c_olumns<`: a table's columns as named, typed variables |
 | | Check | `ch:` | `ch:c_ases<`: table-driven checks, each named by its own source text |
-| | Tags | `tg:` | `tg:e_num<` and `tg:p_arts<`: constants for choices; a tagged tuple's constructor, getters, setters and rows |
+| | Tags | `tg:` | `tg:e_num<`, `tg:p_arts<` and `tg:s_um<`: constants for choices; a tagged tuple's constructor, getters, setters and rows; a sum's constructors and case |
 | | Ranges | `rg:` | `rg:f_or<`: a list of stepped ranges written as a paper would, each bound to a name, `for i:=0..10 by 2` |
 | | Equations | `e:` | `e:e_q<`, `e:t_ex<`, `e:b_oth<`, `e:t_exSymbols<`, `e:c_onvolve<`, `e:c_orrelate<`: an equation as a paper prints it (`(sum j:=0..M-1 \| W[i,j] * x[j]) + b[i]`), to its value, its LaTeX, or both; `"Y[o,h,w] \| O Ho Wo" e:e_q< "sum c:=0..C - 1, ... \| X[c,h+r,w+s] * W[o,c,r,s]"`, compiled to array code |
 
