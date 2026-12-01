@@ -140,3 +140,160 @@ m:p_arts< := { @ t ->
   rows := (k h:f_unction "Rows") c_at " := { " c_at wh c_at " " c_at (tg h:p_attern ns) c_at " -> (" c_at tg c_at ", " c_at cols c_at ") }"
   "\n" t:j_oin (e_nclose tag) c_at (e_nclose make) c_at (e_nclose is) c_at gets c_at sets c_at e_nclose rows
 }
+
+### Choices that carry data: s_um<
+
+## The variants of "Kind: open | data bytes:Char | close", each a
+## boxed text, trimmed ("open", "data bytes:Char", "close").
+h:v_ariants := { t -> '{ v -> t:t_rim d_isclose v } m_ap "|" t:s_plit (f_irst w_here t = f_irst ":") d_rop t }
+
+## A variant's name, its first word.
+h:v_ariantName := { v -> d_isclose f_irst t:w_ords v }
+
+## A variant's fields as written, boxed ("bytes:Char"), after its name.
+h:v_ariantFields := { v -> 1 d_rop t:w_ords v }
+
+## Every field of the variants vs, boxed, in order.
+h:f_ields := { vs ->
+  0 = t_ally vs ? 0 r_eshape e_nclose ""
+  (h:v_ariantFields d_isclose f_irst vs) c_at h:f_ields 1 d_rop vs
+}
+
+## Where the colon is in a field "bytes:Char", or 0 for none.
+h:c_olon := { f ->
+  ps := w_here f = f_irst ":"
+  0 = t_ally ps ? 0
+  f_irst ps
+}
+
+## A field's name, before its colon.
+h:f_ieldName := { f ->
+  c := h:c_olon f
+  0 = c ? f
+  (c - 1) t_ake f
+}
+
+## A field's type, after its colon ("" for none).
+h:f_ieldType := { f ->
+  c := h:c_olon f
+  0 = c ? ""
+  c d_rop f
+}
+
+## The types a field may have, and the value a variant without that
+## field puts in its place.
+types := "Int" "Float" "Char" "Bool"
+
+## The value of type ty a variant puts in a field it does not have.
+h:d_efault := { ty ->
+  ty m_atch "Int" ? "0"
+  ty m_atch "Float" ? "0.0"
+  ty m_atch "Bool" ? "0 = 1"
+  "\"\""
+}
+
+## Whether a field is a name, a colon and one of the types.
+h:f_ield? := { f ->
+  ty := h:f_ieldType f
+  (h:n_ame? h:f_ieldName f) & '| r_/ '{ k -> ty m_atch d_isclose k } e_ach types
+}
+
+## The field names of a variant, boxed.
+h:o_wn := { v -> '{ f -> h:f_ieldName d_isclose f } m_ap h:v_ariantFields v }
+
+## Names as the argument of a lambda or a call: @ for none, the name
+## for one, a tuple for more.
+h:a_rg := { ns ->
+  0 = t_ally ns ? "@"
+  1 = t_ally ns ? d_isclose f_irst ns
+  "(" c_at (", " t:j_oin ns) c_at ")"
+}
+
+## Whether the text s is one of the boxed texts bs.
+h:i_n := { s bs ->
+  0 = t_ally bs ? 0 = 1
+  '| r_/ '{ b -> s m_atch d_isclose b } e_ach bs
+}
+
+## The declaration's error, or "" when it is well formed: a kind, a
+## colon, variants separated by |, each a name and fields name:Type
+## (Int, Float, Char or Bool), no variant and no field named twice.
+h:s_umProblem := { t ->
+  0 = t_ally w_here t = f_irst ":" ? "write Kind: variant | variant field:Type | ..."
+  n_ot h:k_ind? h:k_ind t ? (h:k_ind t) c_at " is not a kind: a capital letter, then letters or digits"
+  vs := h:v_ariants t
+  '| r_/ '{ v -> 0 = t_ally d_isclose v } e_ach vs ? "an empty variant: nothing between two |, or after the last"
+  names := '{ v -> h:v_ariantName d_isclose v } m_ap vs
+  bad := (n_ot '{ h:n_ame? d_isclose _r } e_ach names) r_eplicate names
+  0 < t_ally bad ? (d_isclose f_irst bad) c_at " is not a variant: a lowercase letter, then lowercase letters or digits"
+  fs := h:f_ields vs
+  badf := (n_ot '{ h:f_ield? d_isclose _r } e_ach fs) r_eplicate fs
+  0 < t_ally badf ? (d_isclose f_irst badf) c_at " is not a field: name:Type, the type Int, Float, Char or Bool"
+  (t_ally names) != t_ally u_nique names ? "a variant is repeated"
+  fns := '{ f -> h:f_ieldName d_isclose f } m_ap fs
+  (t_ally fns) != t_ally u_nique fns ? "a field name is used twice"
+  ""
+}
+
+## The declaration as it was read, with no blanks.
+h:s_umWritten := { t -> (h:k_ind t) c_at ":" c_at "|" t:j_oin '{ v -> "" t:j_oin t:w_ords d_isclose v } m_ap h:v_ariants t }
+
+## Variant i's constructor: u:d_ata := { bytes -> (PACKET, 2, bytes) },
+## each field it does not have in its place given its type's default.
+h:m_ake := { (c, fs) (i, v) ->
+  own := h:o_wn v
+  p_art := { f -> nm := h:f_ieldName d_isclose f; nm h:i_n own ? nm; h:d_efault h:f_ieldType d_isclose f }
+  items := (e_nclose c) c_at (e_nclose f_ormat i) c_at 'p_art m_ap fs
+  name := "u:" c_at (1 t_ake h:v_ariantName v) c_at "_" c_at 1 d_rop h:v_ariantName v
+  name c_at " := { " c_at (h:a_rg own) c_at " -> (" c_at (", " t:j_oin items) c_at ") }"
+}
+
+## The kind's case: one handler per variant, as a tuple in the order
+## declared, each applied to its variant's fields (@ for none).
+h:c_ase := { (k, tg, cd) (vs, hs, fns) ->
+  n := t_ally vs
+  call := '{ i -> "(" c_at (d_isclose i s_elect hs) c_at ")_ " c_at h:a_rg h:o_wn d_isclose i s_elect vs } m_ap r_ange n
+  arms := '{ i -> cd c_at " = " c_at (f_ormat i) c_at " ? " c_at d_isclose i s_elect call } m_ap r_ange n - 1
+  head := (k h:f_unction "Case") c_at " := { " c_at (h:a_rg hs) c_at " " c_at (tg h:p_attern (e_nclose cd) c_at fns) c_at " ->\n  "
+  head c_at (tg h:c_heck k) c_at "\n  " c_at ("\n  " t:j_oin arms c_at e_nclose d_isclose n s_elect call) c_at "\n}"
+}
+
+## @ tg:s_um< "Packet: open | data bytes:Char | close": a choice that
+## carries data, a sum type written as a tagged tuple. It writes a code
+## per variant (OPEN := 1, DATA := 2, CLOSE := 3); the tag
+## PACKET := "Packet"; a constructor per variant, taking its fields
+## (u:o_pen @, u:d_ata bytes); u:p_acket? p, whether p is tagged
+## Packet; u:p_acketKind p, its variant's code; and the case,
+## (fo, fd, fc) u:p_acketCase p, one handler per variant in the order
+## declared, applied to that variant's fields (@ when it has none).
+## Every value holds every field, a variant's missing ones as their
+## type's default (0, 0.0, "", false), so all variants share one type.
+## A case whose handlers are too few, too many, or of the wrong type is
+## refused when the program is compiled: the type checker sees the
+## handlers' tuple. A case or kind given another kind stops with
+## error[wrong-kind] when it runs. A malformed declaration stops the
+## compiler: error[bad-sum]. Nothing goes on the left (@).
+## takes: @ text
+## uses: parsed
+m:s_um< := { @ t ->
+  p := h:s_umProblem t
+  0 < t_ally p ? "bad-sum right" []R_EJECT p
+  _ := "bad-sum right" pa:w_hole (t, h:s_umWritten t)
+  k := h:k_ind t
+  c := h:c_onstant k
+  vs := h:v_ariants t
+  n := t_ally vs
+  fs := h:f_ields vs
+  fns := '{ f -> h:f_ieldName d_isclose f } m_ap fs
+  tg := []G_ENSYM "tag"
+  cd := []G_ENSYM "code"
+  hs := '{ v -> []G_ENSYM h:v_ariantName d_isclose v } m_ap vs
+  codes := '{ i -> (h:c_onstant h:v_ariantName d_isclose i s_elect vs) c_at " := " c_at f_ormat i } m_ap r_ange n
+  tag := c c_at " := \"" c_at k c_at "\""
+  makes := '{ i -> (c, fs) h:m_ake (i, d_isclose i s_elect vs) } m_ap r_ange n
+  rest := (1 + t_ally fs) r_eshape e_nclose "_"
+  is := (k h:f_unction "?") c_at " := { " c_at (tg h:p_attern rest) c_at " -> " c_at tg c_at " m_atch " c_at c c_at " }"
+  kind := (k h:f_unction "Kind") c_at " := { " c_at (tg h:p_attern (e_nclose cd) c_at (t_ally fs) r_eshape e_nclose "_") c_at " ->\n  " c_at (tg h:c_heck k) c_at "\n  " c_at cd c_at "\n}"
+  case := (k, tg, cd) h:c_ase (vs, hs, fns)
+  "\n" t:j_oin codes c_at (e_nclose tag) c_at makes c_at (e_nclose is) c_at (e_nclose kind) c_at e_nclose case
+}
