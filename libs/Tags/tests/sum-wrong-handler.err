@@ -1,0 +1,6 @@
+error[type-mismatch]: expected a number, found Char
+ --> sum-wrong-handler.xtl:7:1
+  |
+7 | ({ @ -> 0 }, { b -> b + 1 }, { @ -> 0 }) u:p_acketCase u:d_ata "hi"
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  = help: a string is text, not a number: write a number without quotes

@@ -1,0 +1,7 @@
+#!/usr/bin/env xetal
+# Tags: a case with a handler missing (two for three variants) is refused
+# when the program is compiled, by the type checker: nothing runs.
+"tg:" u_se< "Tags"
+@ tg:s_um< "Packet: open | data bytes:Char | close"
+p_rint! "this never prints"
+({ @ -> 0 }, { b -> t_ally b }) u:p_acketCase u:d_ata "hi"

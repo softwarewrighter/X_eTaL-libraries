@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run sum-wrong-handler.xtl"
+exit_code = 1
