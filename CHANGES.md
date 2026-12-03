@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-12-02
+
+- 17:12 `plan` A Flags library proposed (docs/plan.md, Planned work): X_eTaL's `[]ARGS` (QD10, step 248, 27387883) gives a program its words after its file; Flags would read flags, options with values and defaults, the words left and a usage text, as plain functions over a list of words. Its demos wait for the pin to move past 27387883.
+
 ## 2026-11-29
 
 - 11:45 `chore` Step 020 xetal-bump-bcdd353 added and closed against its four commits (the pin move, the underline fix, the Strings padding test, the asks); the cursor stays at the in-progress step 019.

@@ -173,6 +173,30 @@ it stood then:
 
 ## Planned work
 
+- **Flags: a program's flags and options (proposed by X_eTaL,
+  2026-12-02).** X_eTaL's step 248 (QD10, merged as 27387883) gives a
+  program run in a terminal its arguments as `[]ARGS`: the words after
+  its file, each a boxed text, verbatim. The language leaves parsing
+  them to a library, and none here does it yet. A Flags library
+  (`"fl:" u_se< "Flags"`), plain functions over a list of words, so it
+  is tested with literal lists at any pin and only its demos need
+  `[]ARGS`; a sketch to decide before writing:
+  - `"-v" fl:f_lag? w`: 1 when the flag is among the words w;
+  - `"-n" fl:v_alue w`: the word after `-n` (an error naming the flag
+    when it is missing or last), with `--name=v` read as `--name v`;
+  - `("-n", "3") fl:o_r w`: the same with a default;
+  - `spec fl:r_est w`: the words left once the flags and options a spec
+    names (and their values) are taken out, and everything after a
+    `--`;
+  - `spec fl:u_sage name`: a usage text from the spec (each flag, its
+    value's name, a line of help), for a program's `--help`.
+  Numbers stay with `n_umbers`; short flags bundled (`-abc`) and
+  repeated options are open questions. A macro declaring the flags as
+  named definitions would pass the macro rule (it creates named
+  definitions) but waits until the functions exist and are used. Its
+  demos need `XETAL_COMMIT` at or past 27387883 (`just bump`), which is
+  also when this repository's own `[]ARGS` example can be pinned.
+
 Asked by the blog's agent (2026-10-19, writing about continuous
 equations; relayed by X_eTaL's local session):
 
