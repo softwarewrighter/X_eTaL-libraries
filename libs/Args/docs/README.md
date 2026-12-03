@@ -70,7 +70,42 @@ An option given last, with nothing after it (`../tests/reject-value.xtl`):
 error[args]: -n needs a value
 ```
 
-## A command-line program
+## A command-line program: head
+
+`../demos/head.xtl` is a real command: it reads its own arguments,
+`[]ARGS`, with Args, and prints the first lines of a file, as head(1)
+does. With xetal on `PATH` and this library on `XETAL_PATH`:
+
+```bash
+export XETAL_PATH=/path/to/X_eTaL-libraries/libs/Args/src
+xetal run libs/Args/demos/head.xtl notes.txt         # the first 10 lines
+xetal run libs/Args/demos/head.xtl -3 notes.txt      # the first 3
+xetal run libs/Args/demos/head.xtl -n 4 notes.txt    # the first 4
+xetal run libs/Args/demos/head.xtl notes.txt -n=2    # options may follow FILE
+xetal run libs/Args/demos/head.xtl --help            # the usage
+```
+
+With no words it prints the usage; more than one FILE prints it as an
+error. Its main
+function:
+
+```
+u:m_ain := { w ->
+  0 = t_ally w ? usage
+  ar:h_elp? w ? usage
+  f := (e_nclose "-n") ar:r_est w
+  1 != t_ally f ? []P_ANIC usage
+  n := f_loor f_irst n_umbers ("-n", f_ormat 10 ar:c_ount w) ar:o_r w
+  n u:h_ead []N_GET d_isclose f_irst f
+}
+
+u:m_ain []ARGS
+```
+
+`-n N` wins over `-N`, which wins over the default 10: `ar:c_ount`
+gives the `-N` or 10, and `ar:o_r` gives `-n`'s value or that.
+
+## Another command line, written out
 
 `../demos/command-line.xtl` reads a head-like command line, `[-N]
 [--sep S] FILE` with `-h` and `--help`:
@@ -86,12 +121,13 @@ u:r_ead := { w ->
 }
 ```
 
-In a program run from the terminal, `u:r_ead []ARGS` reads its own
-arguments (`xetal run prog.xtl -3 notes.txt`); the demo writes its
-command lines out so it runs at any X_eTaL commit.
+The demo writes its command lines out, to show four at once;
+`u:r_ead []ARGS` would read the program's own.
 
 ## Demos
 
+- [`demos/head.xtl`](../demos/head.xtl): head(1) in X_eTaL, its
+  command line read from `[]ARGS`: `-N`, `-n N`, `-h`, `--help`, FILE.
 - [`demos/command-line.xtl`](../demos/command-line.xtl): a head-like
   command line read four ways (options, defaults, help, a mistake).
 

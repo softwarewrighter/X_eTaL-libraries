@@ -1,0 +1,1 @@
+usage: head.xtl [-N | -n N] FILE  (the first N lines of FILE, 10 by default)

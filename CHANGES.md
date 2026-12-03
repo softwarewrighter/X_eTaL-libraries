@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-02
 
+- 19:37 `feat` Args demo head.xtl (the user): head(1) in X_eTaL, its command line read from `[]ARGS` with Args: `-N`, `-n N` (or `-n=N`, before or after FILE), `-h`, `--help`; no words prints the usage, more than one FILE the usage as an error. Baseline demo-head (the run with no words, as the site runs it); the runs with arguments checked by hand at c908ffe. The library's README and page say how to run it (`XETAL_PATH` to libs/Args/src, then `xetal run libs/Args/demos/head.xtl -3 FILE`).
 - 19:37 `vendor` XETAL_COMMIT bcdd353 to c908ffe (X_eTaL main 2026-12-02: `[]ARGS`, QD10, a program's own arguments; the head example; no compiler or clippy warnings; Rust pinned). Every library's baselines, pinned types and examples pass unchanged; the four recorded presentations' probe pixels agree at c908ffe; site/Cargo.lock follows X_eTaL's crates.
 - 19:18 `fix` Args: `opts ar:r_est w` with no words at all failed (shape-mismatch: the option mask had one entry for none); it now gives the words after `--`, none. basics.xtl tests it; the baseline gains the line `0`, reviewed.
 - 18:25 `chore` Step 022 args-library added and closed against the Args commit (79dbfab); the cursor stays at the in-progress step 019.
