@@ -1,0 +1,1 @@
+Args, a library for a program's arguments ([]ARGS, QD10): flags, options with values and defaults, head's -N, the operands; tests, types, a demo, its page; plus the CLAUDE.md clean-compile rule (the user, 2026-12-02).

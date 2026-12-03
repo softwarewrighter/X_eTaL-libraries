@@ -1,0 +1,1 @@
+Args library built (6 exports, 3 tests, types pinned, demo command-line, page); CLAUDE.md no-warnings rule. Demo with real []ARGS waits for the pin to pass 27387883.
