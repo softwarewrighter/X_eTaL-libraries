@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-02
 
+- 19:18 `fix` Args: `opts ar:r_est w` with no words at all failed (shape-mismatch: the option mask had one entry for none); it now gives the words after `--`, none. basics.xtl tests it; the baseline gains the line `0`, reviewed.
 - 18:25 `chore` Step 022 args-library added and closed against the Args commit (79dbfab); the cursor stays at the in-progress step 019.
 - 18:22 `docs` CLAUDE.md: no compiler or clippy warnings before any commit or push (the user, 2026-12-02): `cargo build --all-targets` warning-free and `cargo clippy --all-targets --all-features -- -D warnings` passing in every Rust workspace a change touches; a warning is fixed, never silenced; slower checks may run nightly and a test failure they find may be fixed forward.
 - 17:58 `feat` Args (`ar:`), a new library (the user): a program's arguments, the words X_eTaL gives as `[]ARGS` (QD10) or a list written out. `f ar:f_lag? w`, `ar:h_elp? w` (`-h` or `--help`), `f ar:v_alue w` (`-n 5` or `-n=5`; error[args] naming the option when it has no value), `(f, d) ar:o_r w` (a default), `d ar:c_ount w` (head's `-N`), `opts ar:r_est w` (the operands; options read only before `--`). Tests basics, checks (Check), reject-value; types pinned; demo command-line (a head-like command line read four ways); docs/README.md. README and plan catalogs, the site's Foundations group; the Flags proposal replaced by it. Its demo writes its command lines out, since the pin (bcdd353) predates `[]ARGS`.

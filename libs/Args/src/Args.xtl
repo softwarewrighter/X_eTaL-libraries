@@ -77,6 +77,7 @@ l:c_ount := { d w ->
 ## take one, a list: "-n" "--sep"), then every word after "--".
 l:r_est := { opts w ->
   o := h:o_pts w
+  0 = t_ally o ? h:a_fter w
   v := o m_ember? opts
   taken := 0 c_at -1 d_rop v
   keep := (n_ot 'h:d_ash? e_ach o) & n_ot taken

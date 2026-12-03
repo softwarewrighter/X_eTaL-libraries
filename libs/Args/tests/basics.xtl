@@ -18,3 +18,5 @@ ar:h_elp? "--" "--help"
 10 ar:c_ount "a.txt" "-x2"
 ("-n" "--sep") ar:r_est w
 (1 t_ake "-n" "") ar:r_est "-n" "5" "f.txt"
+## no words at all: no operands
+t_ally (e_nclose "-n") ar:r_est 0 t_ake e_nclose "x"
