@@ -1,0 +1,6 @@
+ok: a value and its default agree
+ok: the two spellings of a value agree
+ok: an option after -- is an operand
+ok: no options leaves every word
+ok: a count's default
+5 checks, all passed

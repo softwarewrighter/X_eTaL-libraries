@@ -1,0 +1,84 @@
+## Args: a program's arguments -- flags, options with values, a -N
+## count, help, and the operands left.
+## Import it with an alias of your choice: "ar:" u_se< "Args".
+## Put libs/Args/src on XETAL_PATH ("just path"); the reference is libs/Args/docs.
+## Names with l: are exported; those under h: are private to this file.
+##
+## Every function reads a list of words w, boxed texts: the program's
+## arguments as X_eTaL gives them ([]ARGS, the words after the
+## program's file), or a list written out ("-n" "5" "notes.txt") to
+## test with. The option goes on the left, the words on the right:
+## "-n" ar:v_alue w. Options are read only before a "--"; every word
+## after it is an operand.
+
+## h:o_pts w: the words before the first "--" (all of them without one).
+h:o_pts := { w -> ((w i_ndexOf e_nclose "--") - 1) t_ake w }
+
+## h:d_ash? b: 1 when the boxed word b is an option: a "-" and more.
+h:d_ash? := { b -> t := d_isclose b; (1 < t_ally t) & (f_irst "-") = f_irst t }
+
+## h:a_fter w: the words after the first "--" (none without one).
+h:a_fter := { w -> (w i_ndexOf e_nclose "--") d_rop w }
+
+## f f_lag? w: 1 when the option f (as "-v" or "--verbose") is among
+## the words before "--".
+l:f_lag? := { f w -> (e_nclose f) m_ember? h:o_pts w }
+
+## h_elp? w: 1 when -h or --help is among the words before "--".
+l:h_elp? := { w -> 0 < ("-h" l:f_lag? w) + "--help" l:f_lag? w }
+
+## h:i_nline (f, o): the value of a word "f=value" among o, and how
+## many there are (0 or more), as (count, first value).
+h:i_nline := { f o ->
+  p := f c_at "="
+  m := '{ b -> t := d_isclose b; (t_ally p) < t_ally t ? p m_atch (t_ally p) t_ake t; 0 } e_ach o
+  0 = '+ r_/ m ? (0, "")
+  (1, (t_ally p) d_rop d_isclose f_irst (w_here m) s_elect o)
+}
+
+## f v_alue w: the value given to the option f, as "-n 5" (the word
+## after it) or "-n=5"; an error naming f when it is not given or has
+## no word after it.
+l:v_alue := { f w ->
+  o := h:o_pts w
+  (k, v) := f h:i_nline o
+  k > 0 ? v
+  i := o i_ndexOf e_nclose f
+  i < t_ally o ? d_isclose f_irst (i + 1) s_elect o
+  "args" []S_IGNAL f c_at " needs a value"
+}
+
+## (f, d) o_r w: the value given to the option f, or the default d
+## when f is not given.
+l:o_r := { (f, d) w ->
+  (k, _) := f h:i_nline h:o_pts w
+  0 < k + f l:f_lag? w ? f l:v_alue w
+  d
+}
+
+## h:n_umbered? b: 1 when the boxed word b is "-" and digits, as "-20".
+h:n_umbered? := { b ->
+  t := d_isclose b
+  2 > t_ally t ? 0
+  ((f_irst "-") = f_irst t) & '& r_/ (1 d_rop t) m_ember? []D
+}
+
+## d c_ount w: the N of the first "-N" among the words before "--"
+## (as head's -20), or the default d without one.
+l:c_ount := { d w ->
+  o := h:o_pts w
+  n := (w_here 'h:n_umbered? e_ach o) s_elect o
+  0 = t_ally n ? d
+  f_loor f_irst n_umbers 1 d_rop d_isclose f_irst n
+}
+
+## opts r_est w: the operands: the words before "--" that are neither
+## options nor the value after one of the options in opts (those that
+## take one, a list: "-n" "--sep"), then every word after "--".
+l:r_est := { opts w ->
+  o := h:o_pts w
+  v := o m_ember? opts
+  taken := 0 c_at -1 d_rop v
+  keep := (n_ot 'h:d_ash? e_ach o) & n_ot taken
+  ((w_here keep) s_elect o) c_at h:a_fter w
+}

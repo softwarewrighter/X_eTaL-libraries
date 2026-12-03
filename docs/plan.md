@@ -82,6 +82,7 @@ Aliases are recommendations: the alias is the importer's choice.
 | Strings | `t:` | case, trim, words, split and join, starts/ends/contains, find, replace, pad, repeat | J strings addon, BQN `strings.bqn`, dfns `ss`, `words`, `dlb`/`dtb` | 1 |
 | Equations | `e:` | sums as printed in papers: the CNN layer's cross-correlation (`e:c_orrelate`), then the equation macros `e:e_q<`, `e:t_ex<`, `e:b_oth<` | the textbook cross-correlation of CNN layers; X_eTaL `docs/spatial.md` (D154) | 12 |
 | Parsing | `pa:` | total parsers for macro authors (split outside brackets, groups, chains, bindings, functions applied, references, a whole-text check), each using all of its text or refusing the call | Equations' own helpers, generalized; X_eTaL `docs/type-check-macros.md` approach 9 | 13 |
+| Args | `ar:` | a program's arguments, the words X_eTaL gives as `[]ARGS`: `f_lag?`, `h_elp?`, `v_alue` (`-n 5` or `-n=5`), `o_r` (a default), `c_ount` (head's `-N`), `r_est` (the operands, everything after `--`) | the common Unix and GNU conventions; X_eTaL QD10 | built (2026-12-02) |
 | Sets | `se:` | union, intersection, difference, symmetric difference, subset and equality as sets, counts of each item | APL idioms, dfns | 2 |
 | Numbers | `n:` | gcd, lcm, primes (sieve), prime?, factors, divisors, digits, integer square root, Fibonacci | dfns `gcd`, `sieve`, `factors`, `pco` ideas | 2 |
 | Combinatorics | `cb:` | factorial, binomial, combinations (dfns `cmat`), permutations (`pmat`), subsets by `e_ncode`, Cartesian product | dfns `cmat`, `pmat`, APL2 idioms | 2 |
@@ -173,29 +174,18 @@ it stood then:
 
 ## Planned work
 
-- **Flags: a program's flags and options (proposed by X_eTaL,
-  2026-12-02).** X_eTaL's step 248 (QD10, merged as 27387883) gives a
-  program run in a terminal its arguments as `[]ARGS`: the words after
-  its file, each a boxed text, verbatim. The language leaves parsing
-  them to a library, and none here does it yet. A Flags library
-  (`"fl:" u_se< "Flags"`), plain functions over a list of words, so it
-  is tested with literal lists at any pin and only its demos need
-  `[]ARGS`; a sketch to decide before writing:
-  - `"-v" fl:f_lag? w`: 1 when the flag is among the words w;
-  - `"-n" fl:v_alue w`: the word after `-n` (an error naming the flag
-    when it is missing or last), with `--name=v` read as `--name v`;
-  - `("-n", "3") fl:o_r w`: the same with a default;
-  - `spec fl:r_est w`: the words left once the flags and options a spec
-    names (and their values) are taken out, and everything after a
-    `--`;
-  - `spec fl:u_sage name`: a usage text from the spec (each flag, its
-    value's name, a line of help), for a program's `--help`.
-  Numbers stay with `n_umbers`; short flags bundled (`-abc`) and
-  repeated options are open questions. A macro declaring the flags as
-  named definitions would pass the macro rule (it creates named
-  definitions) but waits until the functions exist and are used. Its
-  demos need `XETAL_COMMIT` at or past 27387883 (`just bump`), which is
-  also when this repository's own `[]ARGS` example can be pinned.
+- **Args: a program's arguments (built 2026-12-02, the user).** Proposed
+  as Flags the same day, then built as Args (`libs/Args`, `ar:`), the
+  name the user used: plain functions over a list of words, as X_eTaL
+  gives a program's arguments (`[]ARGS`, QD10, step 248, 27387883):
+  `f_lag?`, `h_elp?`, `v_alue` (`-n 5` and `-n=5`), `o_r` (a default),
+  `c_ount` (head's `-N`), `r_est` (the operands; options are read only
+  before `--`). Tested with written-out lists, so it runs at the
+  current pin; its demo will read `[]ARGS` itself once `XETAL_COMMIT`
+  moves past 27387883 (`just bump`). Left open: bundled short flags
+  (`-abc`), repeated options, and a usage text from a spec. A macro
+  declaring the options as named definitions would pass the macro
+  rule, and waits until programs use these functions.
 
 Asked by the blog's agent (2026-10-19, writing about continuous
 equations; relayed by X_eTaL's local session):

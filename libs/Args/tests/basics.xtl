@@ -1,0 +1,20 @@
+#!/usr/bin/env xetal
+# Args: every function on one command line. Run with "just run Args basics".
+"ar:" u_se< "Args"
+w := "-v" "-n" "5" "--sep=," "-20" "a.txt" "--" "-x" "b.txt"
+"-v" ar:f_lag? w
+"-q" ar:f_lag? w
+"-x" ar:f_lag? w
+ar:h_elp? w
+ar:h_elp? "a.txt" "-h"
+ar:h_elp? "a.txt" "--help"
+ar:h_elp? "--" "--help"
+"-n" ar:v_alue w
+"--sep" ar:v_alue w
+("-n", "10") ar:o_r w
+("-k", "10") ar:o_r w
+("--sep", " ") ar:o_r w
+10 ar:c_ount w
+10 ar:c_ount "a.txt" "-x2"
+("-n" "--sep") ar:r_est w
+(1 t_ake "-n" "") ar:r_est "-n" "5" "f.txt"

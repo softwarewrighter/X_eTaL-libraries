@@ -10,7 +10,7 @@
 </p>
 
 Libraries for [X_eTaL](https://github.com/softwarewrighter/X_eTaL),
-the eXperimental Extensible Typed Array Language: twenty-five of them, from
+the eXperimental Extensible Typed Array Language: thirty-one of them, from
 text and dates to matrices, statistics and graphs, each written in
 X_eTaL itself, typed, tested, documented and runnable in the browser.
 
@@ -57,6 +57,7 @@ library's page.
 | | [Lists](libs/Lists/README.md) | `li:` | differences, windows, run lengths, chunks, binary search |
 | | [Sets](libs/Sets/README.md) | `se:` | union, intersection, difference, subset, counts |
 | | [Parsing](libs/Parsing/README.md) | `pa:` | total parsers for macro authors: a notation in a string, its pieces out or a refusal, nothing dropped |
+| | [Args](libs/Args/README.md) | `ar:` | a program's arguments (`[]ARGS`): flags, options with values and defaults, a `-N` count, `-h` and `--help`, the operands left |
 | | [Tags](libs/Tags/README.md) | `tg:` | macros only: named choices (codes that index tables) and tagged tuples with getters and setters |
 | | [Ranges](libs/Ranges/README.md) | `rg:` | macros only: a list of stepped ranges written as a paper would, each bound to a name |
 | Data | [Csv](libs/Csv/README.md) | `cs:` | comma-separated values: fields, tables, columns, back to text |
@@ -208,7 +209,7 @@ commit.
 
 ## Status
 
-Thirty libraries (305 functions, and Tags and Ranges, macros
+Thirty-one libraries (311 functions, and Tags and Ranges, macros
 only) are ready, each with
 tests, demos and a reference page, all runnable in the live demo,
 against the known-good X_eTaL in `XETAL_COMMIT` (`just xetal-version`

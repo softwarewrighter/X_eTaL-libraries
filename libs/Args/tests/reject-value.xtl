@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# Args: an option given last, with no word after it, is an error naming it.
+"ar:" u_se< "Args"
+"-n" ar:v_alue "f.txt" "-n"

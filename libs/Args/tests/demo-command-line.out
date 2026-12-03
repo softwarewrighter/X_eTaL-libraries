@@ -1,0 +1,4 @@
+lines 3, separator /, file notes.txt
+lines 10, separator |, file notes.txt
+usage: head [-N] [--sep S] FILE
+error: give one FILE
