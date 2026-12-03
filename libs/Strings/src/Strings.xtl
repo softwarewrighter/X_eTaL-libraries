@@ -8,7 +8,10 @@
 ## (Box Char), as "ab" "cde" is. Patterns, separators and widths go on
 ## the left, the text on the right: "," t:s_plit "a,b".
 
-blanks := " \t\n"                           # what trimming removes
+## The blanks: ASCII whitespace, as Haskell's isSpace has it (space, tab,
+## newline, and by code the carriage return, vertical tab and form feed,
+## which have no string escape). Trimming removes them; words split at them.
+blanks := " \t\n" c_at []U_CHAR 13 11 12
 
 ### Case and trimming
 
@@ -17,14 +20,15 @@ blanks := " \t\n"                           # what trimming removes
 l:u_pper := { t -> c := []U_CS t; []U_CHAR c - 32 * (c >= 97) & c <= 122 }   # "Hello" to "HELLO"
 l:l_ower := { t -> c := []U_CS t; []U_CHAR c + 32 * (c >= 65) & c <= 90 }    # "Hello" to "hello"
 
-## Trimming: blanks (space, tab, newline) off the start, the end, or both.
+## Trimming: blanks (the whitespace above) off the start, the end, or both.
 l:t_rimStart := { t -> (n_ot '& s_\ t m_ember? blanks) r_eplicate t }
 l:t_rimEnd := { t -> r_ev l:t_rimStart r_ev t }
 l:t_rim := { t -> l:t_rimEnd l:t_rimStart t }
 
 ### Words and joining
 
-## w_ords t: the words of t, split at runs of blanks (dfns words).
+## w_ords t: the words of t, split at runs of blanks (Haskell words, dfns
+## words); blanks at either end make no empty word.
 l:w_ords := { t -> (n_ot t m_ember? blanks) p_artition t }
 
 ## sep j_oin list: the strings of list with sep between them.
@@ -35,6 +39,14 @@ l:j_oin := { sep b ->
 
 ## s_queeze t: the words of t one space apart (J's deb).
 l:s_queeze := { t -> " " l:j_oin l:w_ords t }
+
+## u_nwords list: the words of list one space apart (Haskell unwords). The
+## inverse of w_ords for words with no blanks in them: t:w_ords t:u_nwords ws
+## is ws, and t:u_nwords t:w_ords t is t:s_queeze t.
+## Each word with a space before it, enlisted, the first space dropped. No
+## words enlist to an empty number vector, so c_at "" on the right makes the
+## result Char (ask X23: f_ormat and "" c_at keep the numeric empty).
+l:u_nwords := { b -> (1 d_rop e_nlist '{ " " c_at d_isclose _r } m_ap b) c_at "" }
 
 ### Finding and splitting
 

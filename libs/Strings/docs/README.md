@@ -22,11 +22,12 @@ and splitting work on any vector, not only text: `0 t:s_plit 1 2 0 3`.
 | -------- | ---- | ---- |
 | `t:u_pper t` | `Char -> Char` | letters to upper case (ASCII letters; others unchanged) |
 | `t:l_ower t` | `Char -> Char` | letters to lower case |
-| `t:t_rim t` | `Char -> Char` | blanks (space, tab, newline) off both ends |
+| `t:t_rim t` | `Char -> Char` | blanks (ASCII whitespace: space, tab, newline, CR, VT, FF) off both ends |
 | `t:t_rimStart t` | `Char -> Char` | blanks off the start |
 | `t:t_rimEnd t` | `Char -> Char` | blanks off the end |
-| `t:w_ords t` | `Char -> Box Char` | the words, split at runs of blanks |
+| `t:w_ords t` | `Char -> Box Char` | the words, split at runs of blanks (Haskell `words`) |
 | `t:s_queeze t` | `Char -> Char` | the words one space apart |
+| `t:u_nwords list` | `Box Char -> Char` | the words one space apart (Haskell `unwords`) |
 | `sep t:j_oin list` | `Char -> Box Char -> Char` | the strings of a list with `sep` between them |
 | `sep t:s_plit t` | `Eq a => a -> a -> Box a` | the pieces between separators of any length; empty pieces kept |
 | `t:l_ines t` | `Char -> Box Char` | the lines (a final newline makes no empty line) |
@@ -73,6 +74,8 @@ the quick brown fox
 'e----------------'
       "-" t:j_oin t:w_ords "join these words"
 join-these-words
+      t:u_nwords "one" "two" "three"
+one two three
       "cat" "dog" t:r_eplace "the cat saw a cat"
 the dog saw a dog
       "aa" "b" t:r_eplace "aaaaa"
@@ -106,6 +109,9 @@ trimming once, replacing and replacing back is the identity.
 - Every function is whole-array except the non-overlapping scan behind
   `o_ccurrences`, `s_plit` and `r_eplace`, which steps through the
   matches (one recursion per match).
+- `u_nwords` of no words would be the numeric empty (what `e_nlist` gives
+  for no boxes), so it ends with `c_at ""` to make it a Char empty (ask
+  X23).
 
 ## Provenance
 
@@ -115,7 +121,7 @@ Ported (reimplemented from their documented behavior):
 | -------- | ----- |
 | `t_rim`, `t_rimStart`, `t_rimEnd` | J strings addon `dltb`, `dlb`, `dtb`; dfns `dlb`/`dtb` |
 | `s_queeze` | J strings addon `deb` |
-| `w_ords` | dfns `words`; APL2's partition idiom |
+| `w_ords`, `u_nwords` | Haskell Prelude `words`, `unwords`; dfns `words`; APL2's partition idiom |
 | `s_plit`, `j_oin`, `l_ines` | BQN bqn-libs `strings.bqn` (Split, Join), J `splitstring`, `joinstring` |
 | `f_ind`, `o_ccurrences`, `r_eplace` | APL's find (Dyalog's epsilon-underbar); dfns `ss` |
 | `p_refix?`, `s_uffix?`, `i_nfix?` | APL idioms (the prefix and suffix as take, match) |

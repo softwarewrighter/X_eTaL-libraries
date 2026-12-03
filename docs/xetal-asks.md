@@ -35,6 +35,7 @@ or example, and the workaround in use.
 | X20 | landed (X_eTaL D146, vendored 76c4833; not in X_eTaL's ledger) | bug | The `redundant-lambda` lint suggests a quote no one can write: `'{ a b -> a ^ b }` is told "write `'^`", but `'^` is `error[bad-exponent]` (a touching `^` is an exponent, D-6) and `' ^` is `error[bad-quote]`; seen at 0d06ab7 | Polynomials (the curve demo) | removed: the lint no longer fires on power |
 | X21 | landed (d5d54ae8, X_eTaL step 154, D178; not in X_eTaL's ledger) | feature | A notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`, MC32), so an equation or an integral in a call is drawn as math, not as typed text; decided in X_eTaL (2026-10-18) | Equations (e_q<, b_oth<, c_onvolve<, c_orrelate< declare it, Saga 15) | none needed |
 | X22 | landed (4aedfb12, X_eTaL step 169, B20/D187; pinned abdd371d; not in X_eTaL's ledger as its own entry, answered under X_eTaL-ML's M19) | feature | A `t_anh` built-in (X_eTaL has `s_in`, `c_os`, `e_xp`, `l_og`): GELU's tanh approximation, the LSTM and GRU gates, a hyperbolic activation all write it; a library builds it from `e_xp` today, which overflows past about 710 | Equations (the catalog's GELU; `tanh(x)` in the grammar once it exists) | `u:t_anh := { z -> ((e_xp z) - e_xp n_eg z) / (e_xp z) + e_xp n_eg z }` |
+| X23 | open | bug | An empty result typed `Char` that is a numeric empty at run time: `f_ormat` of an empty number vector (typed `a -> Char`), `e_nlist` of no boxes, and `0 t_ake []D`, `10 d_rop []D`, `"" c_at e` (which takes the empty kind from the right) all give the numeric empty (`d_isplay` draws `~`); a `s_tring` conversion would be `f_ormat` once it keeps its type | Strings (`u_nwords`) | `c_at ""` on the right forces a Char empty |
 
 Checked 2026-11-29 against X_eTaL's ledger at the pin (`docs/asks.toml`
 and `docs/X_eTaL-libraries-asks.md` in bcdd353): X17 moved to landed
@@ -341,3 +342,28 @@ Float`; `s_qrt` of a negative number and `l_og1p` of -1 or less are
 `error[domain]`. Pinned at abdd371d (2026-10-31). Trig uses the
 builtin and keeps no copy (docs/plan.md, Saga 18).
 
+
+### X23: a Char-typed empty that is numeric at run time
+
+```
+d_isplay 0 t_ake []D           # ~: the simplest case (APL's 0 take of the digits is a Char empty)
+d_isplay 10 d_rop []D          # ~
+e := e_nlist 0 r_eshape e_nclose ""
+d_isplay e                     # the numeric empty: the bottom edge is ~
+d_isplay "" c_at e             # still ~
+d_isplay f_ormat 0 r_eshape 0  # still ~, though f_ormat is a -> Char
+d_isplay e c_at ""             # a Char empty: a plain line
+```
+
+The checker types `e` as `Char` (`e_nlist : Box a -> a`), but the value
+is the numeric empty, which `m_atch` cannot tell from `""` and
+`d_isplay` (and a page drawing it) can. `e_nlist`'s reference says no
+boxes give an empty number vector (as `m_ix` does). `f_ormat` should
+give `""` for any empty argument, since it is typed `a -> Char`; it is
+the conversion to a string (as `f_loat` is to Float), so no new
+`s_tring` is needed once it keeps its type. `c_at` of two empties
+should take the kind of the static type, not of its right argument.
+Expected: each line above draws a Char empty. Seen at c908ffe9.
+
+Workaround: Strings' `u_nwords` ends with `c_at ""`, which makes the
+result a Char empty when there are no words.
