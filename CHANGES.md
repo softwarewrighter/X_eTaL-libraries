@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-02
 
+- 19:37 `vendor` XETAL_COMMIT bcdd353 to c908ffe (X_eTaL main 2026-12-02: `[]ARGS`, QD10, a program's own arguments; the head example; no compiler or clippy warnings; Rust pinned). Every library's baselines, pinned types and examples pass unchanged; the four recorded presentations' probe pixels agree at c908ffe; site/Cargo.lock follows X_eTaL's crates.
 - 19:18 `fix` Args: `opts ar:r_est w` with no words at all failed (shape-mismatch: the option mask had one entry for none); it now gives the words after `--`, none. basics.xtl tests it; the baseline gains the line `0`, reviewed.
 - 18:25 `chore` Step 022 args-library added and closed against the Args commit (79dbfab); the cursor stays at the in-progress step 019.
 - 18:22 `docs` CLAUDE.md: no compiler or clippy warnings before any commit or push (the user, 2026-12-02): `cargo build --all-targets` warning-free and `cargo clippy --all-targets --all-features -- -D warnings` passing in every Rust workspace a change touches; a warning is fixed, never silenced; slower checks may run nightly and a test failure they find may be fixed forward.
