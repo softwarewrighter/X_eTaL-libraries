@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-12-06
+
+- 08:30 `plan` Step 023 numbers-gcd-arrays added: X_eTaL-data-structures' ask XL1 (its docs/xetal-libraries-asks.md), Numbers' `g_cd` and `l_cm` on whole arrays, Euclid one round for every unfinished pair at once instead of one pair at a time (3.67 s to 0.65 s for 128000 pairs in its measurement); behavior and types unchanged.
+
 ## 2026-12-03
 
 - 08:23 `lib` Strings: `t:u_nwords`, Haskell `unwords` (words one space apart: each word after a space, enlisted, the first space dropped, then `c_at ""` so no words give a Char empty, ask X23 filed: `f_ormat`, `e_nlist` and `"" c_at` give a numeric empty typed Char); `t:w_ords` documented as Haskell `words`. Blanks are now all ASCII whitespace, as Haskell's isSpace (CR, VT and FF added, by code since they have no escape), so words split at them and the trims remove them (a CRLF line's CR). Tests: examples in basics, the two round-trip laws in checks, a `d_isplay` pinning the no-words kind, the type pinned; baselines reviewed and blessed (only new lines). The four presentation manifests re-record only Strings' digest: all four images' probe pixels, computed from the new Strings, still agree, and docs/rendered-scenes.md now allows that for any library change the probes confirm (the user's choice; a full re-render is over 12 hours).

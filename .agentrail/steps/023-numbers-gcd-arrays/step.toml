@@ -1,0 +1,9 @@
+number = 23
+slug = "numbers-gcd-arrays"
+status = "pending"
+description = "Implement ask XL1 from ../X_eTaL-data-structures/docs/xetal-libraries-asks.md..."
+role = "production"
+context_files = []
+created_at = "2026-12-06T08:29:59"
+task_type = "library-speed"
+commits = []
