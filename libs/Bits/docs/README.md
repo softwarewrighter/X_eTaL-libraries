@@ -12,10 +12,16 @@ prints them; see the [README](../../../README.md)); `b:` is the
 recommended alias.
 
 Numbers are whole and at least 0 (up to `2^62`); bit 0 is the lowest.
-Every function works on all items at once: the numbers are taken
-apart into bits with `e_ncode`, combined with the built-in `&`, `|`
-and `!=`, and put back together with `d_ecode`. On vectors of bits
-those built-ins are the logic already.
+Every function works on all items at once. `b:a_nd`, `b:o_r` and
+`b:x_or` are X_eTaL's built-in `b_itAnd`, `b_itOr` and `b_itXor`
+(after checking that the numbers are 0 or more); `b:p_opcount` and
+`b:u_ngray` take the numbers apart into bits with `e_ncode`. On
+vectors of bits the built-in `&`, `|` and `!=` are the logic already.
+
+Speed: a program of ten `b:x_or`s of 32,000 numbers runs in 0.20 s,
+starting xetal included. Before the built-ins (X_eTaL B34), `b:x_or`
+took each number apart into 63 bits and back, and the same program
+took 1.48 s.
 
 ## Functions
 
@@ -100,5 +106,5 @@ compile-time error.
 | Function | After |
 | -------- | ----- |
 | `b_its`, `v_alue`, `p_opcount` | APL's encode and decode in base 2 |
-| `a_nd`, `o_r`, `x_or` | Dyalog's bitwise idiom: encode, a Boolean function, decode |
+| `a_nd`, `o_r`, `x_or` | X_eTaL's bitwise built-ins (B34), formerly Dyalog's bitwise idiom: encode, a Boolean function, decode |
 | `g_ray`, `u_ngray` | Frank Gray's reflected binary code; ungray by an xor scan |

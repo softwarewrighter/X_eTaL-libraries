@@ -16,7 +16,7 @@
   "libraries_sha256": "d89a3cb7ffa36902e73b1fbd5132a8ea0d589b90f5f1468b9ae3fd35d7c4537a",
   "png_sha256": "dfd02a6ef68f14e243cee9588ef2d96b5daf2cdb8f4924936f977f4cca3f835d",
   "library_sources": {
-    "libs/Bits/src/Bits.xtl": "b5e634043fee3e9ce131959c9db081dada86ced01135231614c81b23ecdb379b",
+    "libs/Bits/src/Bits.xtl": "1fd76d3897630b86eb22bfadf8f61b688f716e1feea2000639274e7f8089bf92",
     "libs/Bits/src/Bits.xtlm": "ddb12dafedbce0c97153dc3131223348905f9607917f27df886536916e505968",
     "libs/Check/src/Check.xtl": "d00317ebb5f4e95302bd52d55a8a7d91bfc51ad1772c3d86d54cb0bccbc303a1",
     "libs/Check/src/Check.xtlm": "3c427117a2bbc6143c82c1868394551108d7e360d12efa0df47c5ad212973d48",
@@ -43,7 +43,7 @@
     "libs/Plot/src/Plot.xtl": "4c9016b517e34f21853c795836b7a7763d9e732547c8a0a8fbbdbb50be72c22b",
     "libs/Polynomials/src/Polynomials.xtl": "d5b8c0aa6890c34c204644534ce50999a33eb7e9b1645aa18c53e212f33e79eb",
     "libs/Polynomials/src/Polynomials.xtlm": "1dd751fb59e1039c1d64b442e0f3940cc39e349c841c74600926a1d30099a41f",
-    "libs/Random/src/Random.xtl": "a530aac63bac5d74b360eb771051e2be7fdc617031732b5d684e0f11ba668ab0",
+    "libs/Random/src/Random.xtl": "bc6de56e4ccecc5078ab0cc0261f28c954061615f5c732946802137b6aa9b4db",
     "libs/Ranges/src/Ranges.xtlm": "d63698f39cd75794c0a3f7a32a0366579bcd5f55e00e2602f45b447e15be4688",
     "libs/RayTrace/src/RayTrace.xtl": "ee78bf7d104d2d0834128093f2a73c7413c6d4dba28d56e35a947b0540855d08",
     "libs/Scene/src/Scene.xtl": "a45302d3d6a6a7dc31abf69163b8c19be5bbff29c36dfba4017f0ef0baa99ea8",

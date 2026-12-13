@@ -1,7 +1,7 @@
 error[panic]: Bits works on whole numbers 0 or more, not -1
-  --> ../src/Bits.xtl:19:25
+  --> ../src/Bits.xtl:20:25
    |
-19 |   '| r_/ r_avel x < 0 ? @ p_anic< "Bits works on whole numbers 0 or more, not {x}"
+20 |   '| r_/ r_avel x < 0 ? @ p_anic< "Bits works on whole numbers 0 or more, not {x}"
    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   ::: panic-negative.xtl:5:1
    |
