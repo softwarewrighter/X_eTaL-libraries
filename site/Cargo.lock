@@ -1428,6 +1428,24 @@ name = "xetal-base"
 version = "0.1.0"
 
 [[package]]
+name = "xetal-bindings"
+version = "0.1.0"
+dependencies = [
+ "xetal-core",
+ "xetal-program",
+ "xetal-step",
+ "xetal-value",
+]
+
+[[package]]
+name = "xetal-bits"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-value",
+]
+
+[[package]]
 name = "xetal-catalog"
 version = "0.1.0"
 dependencies = [
@@ -1463,7 +1481,9 @@ name = "xetal-complexity"
 version = "0.1.0"
 dependencies = [
  "xetal-base",
+ "xetal-catalog",
  "xetal-ir",
+ "xetal-lex",
 ]
 
 [[package]]
@@ -1506,6 +1526,15 @@ dependencies = [
  "xetal-core",
  "xetal-lex",
  "xetal-ty",
+]
+
+[[package]]
+name = "xetal-encoding"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-store",
+ "xetal-value",
 ]
 
 [[package]]
@@ -1718,6 +1747,7 @@ dependencies = [
  "xetal-names",
  "xetal-sigs",
  "xetal-sources",
+ "xetal-xtln-lib",
 ]
 
 [[package]]
@@ -1789,11 +1819,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-own"
+version = "0.1.0"
+dependencies = [
+ "xetal-arith",
+ "xetal-assemble",
+ "xetal-base",
+ "xetal-core",
+ "xetal-prim",
+ "xetal-range",
+ "xetal-value",
+]
+
+[[package]]
 name = "xetal-play"
 version = "0.1.0"
 dependencies = [
  "xetal-arith",
  "xetal-base",
+ "xetal-bindings",
  "xetal-core",
  "xetal-eval",
  "xetal-grid",
@@ -1817,7 +1861,9 @@ dependencies = [
  "xetal-arith",
  "xetal-array",
  "xetal-base",
+ "xetal-bits",
  "xetal-catalog",
+ "xetal-encoding",
  "xetal-hof",
  "xetal-kernel",
  "xetal-quad",
@@ -1830,6 +1876,7 @@ dependencies = [
  "xetal-table",
  "xetal-transpose",
  "xetal-value",
+ "xetal-xtln-io",
 ]
 
 [[package]]
@@ -1857,6 +1904,10 @@ dependencies = [
  "xetal-system",
  "xetal-types",
 ]
+
+[[package]]
+name = "xetal-program-origin"
+version = "0.1.0"
 
 [[package]]
 name = "xetal-progression"
@@ -1993,12 +2044,14 @@ version = "0.1.0"
 dependencies = [
  "xetal-arith",
  "xetal-array",
+ "xetal-assemble",
  "xetal-base",
  "xetal-core",
  "xetal-frame",
  "xetal-hof",
  "xetal-kernel",
  "xetal-lex",
+ "xetal-own",
  "xetal-prim",
  "xetal-range",
  "xetal-value",
@@ -2008,6 +2061,7 @@ dependencies = [
 name = "xetal-store"
 version = "0.1.0"
 dependencies = [
+ "xetal-program-origin",
  "xetal-replay",
 ]
 
@@ -2067,6 +2121,8 @@ dependencies = [
  "xetal-base",
  "xetal-store",
  "xetal-value",
+ "xetal-xtln",
+ "xetal-xtln-lib",
 ]
 
 [[package]]
@@ -2101,6 +2157,7 @@ name = "xetal-typed"
 version = "0.1.0"
 dependencies = [
  "xetal-base",
+ "xetal-catalog",
  "xetal-ir",
  "xetal-types",
 ]
@@ -2166,6 +2223,50 @@ dependencies = [
  "xetal-base",
  "xetal-kernel",
  "xetal-value",
+]
+
+[[package]]
+name = "xetal-xtln"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-lex",
+ "xetal-token",
+ "xetal-xtln-data",
+]
+
+[[package]]
+name = "xetal-xtln-data"
+version = "0.1.0"
+
+[[package]]
+name = "xetal-xtln-io"
+version = "0.1.0"
+dependencies = [
+ "xetal-base",
+ "xetal-store",
+ "xetal-value",
+ "xetal-xtln",
+ "xetal-xtln-value",
+]
+
+[[package]]
+name = "xetal-xtln-lib"
+version = "0.1.0"
+dependencies = [
+ "xetal-xtln",
+]
+
+[[package]]
+name = "xetal-xtln-value"
+version = "0.1.0"
+dependencies = [
+ "xetal-array",
+ "xetal-base",
+ "xetal-value",
+ "xetal-xtln",
+ "xetal-xtln-data",
+ "xetal-xtln-lib",
 ]
 
 [[package]]
