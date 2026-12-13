@@ -4,8 +4,8 @@ Features the libraries need that X_eTaL does not have yet, and bugs
 the libraries uncovered. This repo does not change X_eTaL: each ask is
 filed here (and taken to `../X_eTaL`), the library uses the workaround
 noted below or waits, and the workaround is removed when the ask
-lands in the known-good commit (`XETAL_COMMIT`, now c908ffe, X_eTaL main
-2026-12-02).
+lands in the known-good commit (`XETAL_COMMIT`, now b43a534, X_eTaL main
+2026-12-12).
 
 Each entry: status (open, filed, landed, dropped), kind (feature, bug
 or speed), which library or libraries need it, why, a minimal repro
@@ -36,7 +36,7 @@ or example, and the workaround in use.
 | X21 | landed (d5d54ae8, X_eTaL step 154, D178; not in X_eTaL's ledger) | feature | A notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`, MC32), so an equation or an integral in a call is drawn as math, not as typed text; decided in X_eTaL (2026-10-18) | Equations (e_q<, b_oth<, c_onvolve<, c_orrelate< declare it, Saga 15) | none needed |
 | X22 | landed (4aedfb12, X_eTaL step 169, B20/D187; pinned abdd371d; not in X_eTaL's ledger as its own entry, answered under X_eTaL-ML's M19) | feature | A `t_anh` built-in (X_eTaL has `s_in`, `c_os`, `e_xp`, `l_og`): GELU's tanh approximation, the LSTM and GRU gates, a hyperbolic activation all write it; a library builds it from `e_xp` today, which overflows past about 710 | Equations (the catalog's GELU; `tanh(x)` in the grammar once it exists) | `u:t_anh := { z -> ((e_xp z) - e_xp n_eg z) / (e_xp z) + e_xp n_eg z }` |
 | X23 | open | bug | An empty result typed `Char` that is a numeric empty at run time: `f_ormat` of an empty number vector (typed `a -> Char`), `e_nlist` of no boxes, and `0 t_ake []D`, `10 d_rop []D`, `"" c_at e` (which takes the empty kind from the right) all give the numeric empty (`d_isplay` draws `~`); a `s_tring` conversion would be `f_ormat` once it keeps its type | Strings (`u_nwords`) | `c_at ""` on the right forces a Char empty |
-| X24 | open | speed | Bitwise operations on whole Int arrays (and, or, xor, not, shifts): X_eTaL has none, so a library emulates them, and Bits' `b:x_or` (63 bit columns per number, `e_ncode`, compare, `d_ecode`) is about 14 times slower than plain arithmetic of the same size: ten xors of 32,000 words take 1.48 s, ten mods and products 0.10 s | Bits (`x_or`, `g_ray`, `u_ngray`), Random (`p_hilox`, `s_amples`: 40 xors a batch, about 0.19 ms a draw; X_eTaL-WSP's ask L1) | Bits keeps its emulation; Random's Philox is to xor 32-bit words a byte at a time through a 65,536-entry table (about 6 times faster, same words) |
+| X24 | landed (X_eTaL b43a5346, step 278, B34/D248: b_itAnd, b_itOr, b_itXor, b_itNot, s_hiftLeft, s_hiftLeftWrap, s_hiftRight; pinned b43a5346) | speed | Bitwise operations on whole Int arrays (and, or, xor, not, shifts): X_eTaL has none, so a library emulates them, and Bits' `b:x_or` (63 bit columns per number, `e_ncode`, compare, `d_ecode`) is about 14 times slower than plain arithmetic of the same size: ten xors of 32,000 words take 1.48 s, ten mods and products 0.10 s | Bits (`x_or`, `g_ray`, `u_ngray`), Random (`p_hilox`, `s_amples`: 40 xors a batch, about 0.19 ms a draw; X_eTaL-WSP's ask L1) | Bits keeps its emulation; Random's Philox is to xor 32-bit words a byte at a time through a 65,536-entry table (about 6 times faster, same words) |
 
 Checked 2026-11-29 against X_eTaL's ledger at the pin (`docs/asks.toml`
 and `docs/X_eTaL-libraries-asks.md` in bcdd353): X17 moved to landed
@@ -398,7 +398,8 @@ Random's Philox would cost about as much as its 16-bit-limb
 multiplications. Also useful beyond these two: hashing, bitsets, Gray
 codes, a Fenwick tree's lowest set bit.
 
-Workaround: Bits keeps its emulation (correct, slow). Random's Philox
-is to xor 32-bit words one byte at a time through a 65,536-entry table
-of byte xors: tried on a copy, the same words, 32,000 draws in 1.36 s
-(about 0.4 s of it building the table once) instead of 6.21 s.
+Landed at b43a5346 (pinned): Random's Philox uses `b_itXor`, with the
+same words; one call of 32,000 draws takes 0.41 s instead of 6.21 s,
+256,000 take 2.80 s. The byte-table workaround planned here was never
+needed. Bits still emulates its operations (its own step: wrap the
+built-ins).

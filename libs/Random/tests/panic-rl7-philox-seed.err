@@ -1,7 +1,7 @@
 error[panic]: Random sampling seed must be scalar
-   --> ../src/Random.xtl:112:33
+   --> ../src/Random.xtl:110:33
     |
-112 |   n_ot 0 = t_ally s_hape seed ? @ p_anic< "Random sampling seed must be scalar"
+110 |   n_ot 0 = t_ally s_hape seed ? @ p_anic< "Random sampling seed must be scalar"
     |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-rl7-philox-seed.xtl:3:2
     |

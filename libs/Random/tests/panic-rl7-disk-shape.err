@@ -1,7 +1,7 @@
 error[panic]: Random disk sampling requires N by 2 square samples
-   --> ../src/Random.xtl:128:56
+   --> ../src/Random.xtl:126:56
     |
-128 |   n_ot ((t_ally square) c_at 2) m_atch s_hape square ? @ p_anic< "Random disk sampling requires N by 2 square samples"
+126 |   n_ot ((t_ally square) c_at 2) m_atch s_hape square ? @ p_anic< "Random disk sampling requires N by 2 square samples"
     |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-rl7-disk-shape.xtl:3:1
     |

@@ -1,7 +1,7 @@
 error[panic]: Random Philox counters require N by 4 words
-  --> ../src/Random.xtl:92:60
+  --> ../src/Random.xtl:90:60
    |
-92 |   n_ot ((t_ally counters) c_at 4) m_atch s_hape counters ? @ p_anic< "Random Philox counters require N by 4 words"
+90 |   n_ot ((t_ally counters) c_at 4) m_atch s_hape counters ? @ p_anic< "Random Philox counters require N by 4 words"
    |                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   ::: panic-rl7-philox-counter-shape.xtl:3:1
    |

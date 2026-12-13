@@ -12,6 +12,9 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-12
 
+- 17:54 `lib` Random: Philox (`r:p_hilox`, under `r:s_amples` and `r:s_ampleKeys`) xors with X_eTaL's built-in `b_itXor` (ask X24, landed) instead of Bits' emulated `b:x_or`, so Random no longer imports Bits; its local `r_ound` is `s_tep` (the new pin has a built-in `r_ound`). The same words: every Philox test vector passes unchanged. One call of 32,000 draws 6.21 s to 0.41 s, 256,000 in 2.80 s (X_eTaL-WSP's ask L1). Eight panic baselines re-blessed after review: only their line numbers moved (the import line is gone). Pushed before the full gate, at the user's request, so X_eTaL-WSP can test in parallel.
+- 17:54 `vendor` XETAL_COMMIT c908ffe to b43a534 (X_eTaL main 2026-12-12: bitwise operations, B34, this repo's ask X24); site/Cargo.lock gains xetal-bits. `just warnings` clean; the libraries' baselines were not all re-run before pushing (the user's choice), and Random's needed the next commit.
+- 17:54 `fix` scripts/check-warnings.sh failed on macOS's bash 3.2 with nothing to skip (an empty array under set -u): `just warnings` now runs there.
 - 17:09 `plan` Ask X24 filed (docs/xetal-asks.md): built-in bitwise operations on Int arrays (and, or, xor, not, shifts). Bits' `x_or` emulates xor with 63 bit columns, about 14 times slower than plain arithmetic, and Random's Philox does 40 xors a batch: `r:s_amples` costs about 0.19 ms a draw (X_eTaL-WSP's ask L1). Step 024 random-philox-xor added after 023 for the workaround: Philox xors 32-bit words a byte at a time through a table (about 6 times faster on a scratch copy, same words). The asks page's header now names the current pin, c908ffe.
 
 ## 2026-12-06

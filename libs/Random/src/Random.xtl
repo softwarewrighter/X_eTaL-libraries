@@ -57,8 +57,6 @@ l:w_eighted! := { w k ->
   1 + '{ t_ally w_here c <= _r } e_ach u
 }
 
-"b:" u_se< "Bits"
-
 ## Unsigned 32-bit Int values, represented exactly in the language's Int64.
 h:u_int32 := { data ->
   n_ot '& r_/ r_avel (data >= 0) & data <= 4294967295 ? @ p_anic< "Random keyed coordinates must be unsigned 32-bit integers"
@@ -92,16 +90,16 @@ l:p_hilox := { key counters ->
   n_ot ((t_ally counters) c_at 4) m_atch s_hape counters ? @ p_anic< "Random Philox counters require N by 4 words"
   k := h:u_int32 key
   ctr := h:u_int32 counters
-  r_ound := { state ->
+  s_tep := { state ->
     (c, keys) := state
     (hi0, lo0) := 3528531795 h:m_ul32 1 s_elect_2 c
     (hi1, lo1) := 3449720151 h:m_ul32 3 s_elect_2 c
-    a := hi1 b:x_or (2 s_elect_2 c) b:x_or f_irst keys
-    cc := hi0 b:x_or (4 s_elect_2 c) b:x_or f_irst 1 d_rop keys
+    a := hi1 b_itXor (2 s_elect_2 c) b_itXor f_irst keys
+    cc := hi0 b_itXor (4 s_elect_2 c) b_itXor f_irst 1 d_rop keys
     next := (((a h:c_olumns lo1)_ cc)_ lo0)
     (next, (keys + 2654435769 3144134277) m_od 4294967296)
   }
-  (result, _) := 10 'r_ound p_ower (ctr, k)
+  (result, _) := 10 's_tep p_ower (ctr, k)
   result
 }
 

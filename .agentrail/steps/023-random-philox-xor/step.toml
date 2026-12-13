@@ -1,7 +1,7 @@
-number = 24
+number = 23
 slug = "random-philox-xor"
 status = "pending"
-description = "Implement ask L1 from ../X_eTaL-WSP/docs/asks.md (r:s_amples at about 0.19 ms..."
+description = "TOP PRIORITY (user, 2026-12-12: X_eTaL-WSP is blocked, Random unusably slow)...."
 role = "production"
 context_files = []
 created_at = "2026-12-12T17:09:48"

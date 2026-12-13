@@ -81,8 +81,14 @@ about 70% of the time.
 
 The `!` functions retain their effect-order behavior. The following pure
 functions use explicit arrays, suitable for identical CPU/GPU sample data.
-They do not consume `r_oll!` or depend on its seed or call order. Bits is
-an additional dependency for the counter generator's integer XOR.
+They do not consume `r_oll!` or depend on its seed or call order. The
+counter generator's integer XOR is X_eTaL's built-in `b_itXor`.
+
+Speed: one `r:s_amples` call of 32,000 draws takes 0.41 s and one of
+256,000 takes 2.80 s, about 10 microseconds a draw (`xetal run`
+natively, an Apple Silicon Mac, starting xetal included). Before
+`b_itXor` the XOR was Bits' emulation, with 63 bit columns a number:
+32,000 draws took 6.21 s.
 
 | Function | Contract |
 | -------- | -------- |
