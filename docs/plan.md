@@ -247,6 +247,18 @@ At the same time XETAL_COMMIT moved to X_eTaL main (the user's choice)
 and every library's private helpers were written `h:` (X_eTaL PN2,
 `xetal migrate`).
 
+2026-12-12, two speed asks, each one step of the matrix-subspaces
+saga taken ahead of its current step 019:
+
+- X_eTaL-WSP's L1 (its `docs/asks.md`; step 023): Random's Philox on
+  X_eTaL's built-in `b_itXor`, which landed for this repo's ask X24;
+  32,000 draws 6.21 s to 0.41 s. Bits' and, or and xor wrap the
+  built-ins too.
+- X_eTaL-data-structures' XL1 (its `docs/xetal-libraries-asks.md`;
+  step 024): Numbers' `g_cd` (and `l_cm`) runs Euclid on every pair at
+  once; 128,000 pairs 1.61 s to 0.24 s. Its Rational can drop its
+  private copy.
+
 ## Saga 12 -- equations (done, archived)
 
 The user (2026-10-16): the spatial-equations library moves here from
