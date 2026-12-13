@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-12-12
+
+- 17:09 `plan` Ask X24 filed (docs/xetal-asks.md): built-in bitwise operations on Int arrays (and, or, xor, not, shifts). Bits' `x_or` emulates xor with 63 bit columns, about 14 times slower than plain arithmetic, and Random's Philox does 40 xors a batch: `r:s_amples` costs about 0.19 ms a draw (X_eTaL-WSP's ask L1). Step 024 random-philox-xor added after 023 for the workaround: Philox xors 32-bit words a byte at a time through a table (about 6 times faster on a scratch copy, same words). The asks page's header now names the current pin, c908ffe.
+
 ## 2026-12-06
 
 - 08:30 `plan` Step 023 numbers-gcd-arrays added: X_eTaL-data-structures' ask XL1 (its docs/xetal-libraries-asks.md), Numbers' `g_cd` and `l_cm` on whole arrays, Euclid one round for every unfinished pair at once instead of one pair at a time (3.67 s to 0.65 s for 128000 pairs in its measurement); behavior and types unchanged.

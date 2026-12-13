@@ -4,8 +4,8 @@ Features the libraries need that X_eTaL does not have yet, and bugs
 the libraries uncovered. This repo does not change X_eTaL: each ask is
 filed here (and taken to `../X_eTaL`), the library uses the workaround
 noted below or waits, and the workaround is removed when the ask
-lands in the known-good commit (`XETAL_COMMIT`, now bcdd353, X_eTaL main
-2026-11-29).
+lands in the known-good commit (`XETAL_COMMIT`, now c908ffe, X_eTaL main
+2026-12-02).
 
 Each entry: status (open, filed, landed, dropped), kind (feature, bug
 or speed), which library or libraries need it, why, a minimal repro
@@ -36,6 +36,7 @@ or example, and the workaround in use.
 | X21 | landed (d5d54ae8, X_eTaL step 154, D178; not in X_eTaL's ledger) | feature | A notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`, MC32), so an equation or an integral in a call is drawn as math, not as typed text; decided in X_eTaL (2026-10-18) | Equations (e_q<, b_oth<, c_onvolve<, c_orrelate< declare it, Saga 15) | none needed |
 | X22 | landed (4aedfb12, X_eTaL step 169, B20/D187; pinned abdd371d; not in X_eTaL's ledger as its own entry, answered under X_eTaL-ML's M19) | feature | A `t_anh` built-in (X_eTaL has `s_in`, `c_os`, `e_xp`, `l_og`): GELU's tanh approximation, the LSTM and GRU gates, a hyperbolic activation all write it; a library builds it from `e_xp` today, which overflows past about 710 | Equations (the catalog's GELU; `tanh(x)` in the grammar once it exists) | `u:t_anh := { z -> ((e_xp z) - e_xp n_eg z) / (e_xp z) + e_xp n_eg z }` |
 | X23 | open | bug | An empty result typed `Char` that is a numeric empty at run time: `f_ormat` of an empty number vector (typed `a -> Char`), `e_nlist` of no boxes, and `0 t_ake []D`, `10 d_rop []D`, `"" c_at e` (which takes the empty kind from the right) all give the numeric empty (`d_isplay` draws `~`); a `s_tring` conversion would be `f_ormat` once it keeps its type | Strings (`u_nwords`) | `c_at ""` on the right forces a Char empty |
+| X24 | open | speed | Bitwise operations on whole Int arrays (and, or, xor, not, shifts): X_eTaL has none, so a library emulates them, and Bits' `b:x_or` (63 bit columns per number, `e_ncode`, compare, `d_ecode`) is about 14 times slower than plain arithmetic of the same size: ten xors of 32,000 words take 1.48 s, ten mods and products 0.10 s | Bits (`x_or`, `g_ray`, `u_ngray`), Random (`p_hilox`, `s_amples`: 40 xors a batch, about 0.19 ms a draw; X_eTaL-WSP's ask L1) | Bits keeps its emulation; Random's Philox is to xor 32-bit words a byte at a time through a 65,536-entry table (about 6 times faster, same words) |
 
 Checked 2026-11-29 against X_eTaL's ledger at the pin (`docs/asks.toml`
 and `docs/X_eTaL-libraries-asks.md` in bcdd353): X17 moved to landed
@@ -367,3 +368,37 @@ Expected: each line above draws a Char empty. Seen at c908ffe9.
 
 Workaround: Strings' `u_nwords` ends with `c_at ""`, which makes the
 result a Char empty when there are no words.
+
+### X24: bitwise operations on Int arrays
+
+```
+"b:" u_se< "Bits"
+k := r_ange 32000
+a := (k * 7919) m_od 4294967296
+b := (k * 104729) m_od 4294967296
+'+ r_/ (a b:x_or b) + (b b:x_or a) + (a b:x_or a) + (b b:x_or b) + (a b:x_or 7) + (b b:x_or 9) + (a b:x_or 3) + (b b:x_or 5) + (a b:x_or 1) + (b b:x_or 2)
+```
+
+Ten xors of 32,000 words: 1.48 s, against 0.10 s for ten `m_od`s,
+`d_iv`s and products of the same words (`xetal run` natively, an Apple
+Silicon Mac, starting xetal included, at c908ffe9). Bits' `x_or` is
+`2 d_ecode a_bs (h:c_ols a) - h:c_ols b`, each number expanded into 63
+bit columns, so every xor costs some 63 array operations.
+
+Random's Philox4x32-10 (`r:p_hilox`, under `r:s_amples`) does 4 xors a
+round for 10 rounds: one call of 4,000 draws takes 0.77 s and one of
+32,000 takes 6.21 s, about 0.19 ms a draw, almost all of it the xors.
+X_eTaL-WSP asks for faster draws (its `docs/asks.md`, L1: a task of a
+quarter of a million draws takes close to a minute).
+
+Asked: built-ins for bitwise and, or, xor and not on Int arrays (with
+scalar extension, as `+`), and left and right shifts, on the 64-bit
+two's-complement Int or documented as unsigned. Bits would wrap them;
+Random's Philox would cost about as much as its 16-bit-limb
+multiplications. Also useful beyond these two: hashing, bitsets, Gray
+codes, a Fenwick tree's lowest set bit.
+
+Workaround: Bits keeps its emulation (correct, slow). Random's Philox
+is to xor 32-bit words one byte at a time through a 65,536-entry table
+of byte xors: tried on a copy, the same words, 32,000 draws in 1.36 s
+(about 0.4 s of it building the table once) instead of 6.21 s.
