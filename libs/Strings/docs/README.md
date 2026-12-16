@@ -99,7 +99,12 @@ trimming once, replacing and replacing back is the identity.
 
 ## Demos
 
-- [`demos/word-count.xtl`](../demos/word-count.xtl): the five most frequent words of a text, with their counts (`just demo Strings`).
+- [`demos/word-count.xtl`](../demos/word-count.xtl): the five most frequent words of a text, with their counts (`just demo Strings word-count`).
+- [`demos/morse.xtl`](../demos/morse.xtl): Morse code both ways. It
+  reads lines: text is answered in dots and dashes, and dots and dashes,
+  such as an answer copied and pasted back, in text; an empty line ends
+  it (`just demo Strings morse`, or type in the live demo's input field
+  after Run). The text comes back in capitals, as Morse has one case.
 
 ## Limits
 

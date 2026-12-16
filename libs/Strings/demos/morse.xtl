@@ -1,0 +1,58 @@
+#!/usr/bin/env xetal
+## Morse code both ways: type text to get dots and dashes, or paste dots
+## and dashes to get the text. An empty line ends it. Run with
+## "just demo Strings morse"; in the live demo, type in the input field.
+##
+## Letters are one blank apart and words are " / " apart, so a line
+## copied from the output can be pasted back as input.
+
+"t:" u_se< "Strings"
+
+# The characters and, in the same order, their codes.
+letters := "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?'!/()&:;=+-_\"$@"
+codes := t:w_ords (".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --.. " c_at "----- .---- ..--- ...-- ....- ..... -.... --... ---.. ----. .-.-.- --..-- ..--.. .----. -.-.-- -..-. -.--. -.--.- .-... ---... -.-.-. -...- .-.-. -....- ..--.- .-..-. ...-..- .--.-.")
+
+## u:e_ncodeWord w: one word's codes, a blank between letters.
+u:e_ncodeWord := { w -> " " t:j_oin (letters i_ndexOf w) s_elect codes }
+
+## u:e_ncode s: a text in Morse; a character without a code is left out.
+u:e_ncode := { s ->
+  known := (s m_ember? letters c_at " ") r_eplicate s
+  " / " t:j_oin '{ u:e_ncodeWord d_isclose _r } m_ap t:w_ords known
+}
+
+## u:d_ecodeWord w: the letters of one word's codes, # for a code that
+## stands for none.
+u:d_ecodeWord := { w -> (codes i_ndexOf t:w_ords w) s_elect letters c_at "#" }
+
+## u:d_ecode m: the text of a line of Morse.
+u:d_ecode := { m -> " " t:j_oin '{ u:d_ecodeWord d_isclose _r } m_ap "/" t:s_plit m }
+
+## u:m_orse? s: whether a line is Morse: dots, dashes, slashes, blanks.
+u:m_orse? := { s -> '& r_/ s m_ember? ".-/ " }
+
+## u:a_nswer line: the line turned the other way.
+u:a_nswer := { line ->
+  u:m_orse? line ? u:d_ecode line
+  s := t:u_pper line
+  lost := (n_ot s m_ember? letters c_at " ") r_eplicate s
+  0 = t_ally lost ? u:e_ncode s
+  (u:e_ncode s) c_at "\n(no Morse code for: " c_at lost c_at ")"
+}
+
+## u:n_ext! @: the next line typed, or an empty one at the end of input.
+u:n_ext! := { @ -> '{ @ -> []R_EAD @ } []T_RAP '{ e -> []R_ECOVER "" } }
+
+## u:t_alk! @: answer each line typed, until an empty one.
+u:t_alk! := { @ ->
+  line := u:n_ext! @
+  0 = t_ally line ? "73"                     # a Morse operator's goodbye
+  _ := p_rint! u:a_nswer line
+  u:t_alk! @
+}
+
+# An example each way, then the lines typed.
+u:a_nswer "SOS, send help"
+u:a_nswer "... --- ... --..-- / ... . -. -.. / .... . .-.. .--."
+"Type text, or paste Morse; an empty line ends."
+u:t_alk! @

@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-12-16
+
+- 11:40 `feat` Strings demo morse.xtl (the user): Morse code both ways from typed lines (`[]R_EAD`): text is answered in dots and dashes, dots and dashes pasted back in text, a character or code that has no match reported (a code as `#`), an empty line or the end of input ending it. The live demo gains an input field for any program that reads lines (site/src/session.rs on xetal_play's Interactive: the run stops at `[]R_EAD` and goes on when the line is entered); native tests feed it the round trip of every character, and it was checked in Chrome by selecting an answer and putting it back in the field. scripts/test-libs.sh gives tests no keyboard input, so a demo that reads lines ends at once instead of waiting on the terminal.
+
 ## 2026-12-12
 
 - 19:48 `chore` Step 024 numbers-gcd-arrays closed (X_eTaL-data-structures' ask XL1); 019 stays the current step.

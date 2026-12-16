@@ -5,6 +5,7 @@
 pub mod drawn;
 pub mod math;
 pub mod render;
+pub mod session;
 pub mod store;
 
 /// A library as the site shows it.
