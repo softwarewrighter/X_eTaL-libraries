@@ -87,8 +87,8 @@ l:u_niform := { seed interaction sampleids ->
   n_ot 1 = t_ally s_hape sampleids ? @ p_anic< "Glass sample IDs must be a vector"
   n_ot '& r_/ (sampleids >= 0) & sampleids <= 2147483645 ? @ p_anic< "Glass sample IDs are out of range"
   x := 1 + (sampleids + seed) m_od 2147483646
-  step_ := { state -> (48271 * state) m_od 2147483647 }
-  z := (interaction + 2) 'step_ p_ower x
+  s_tep := { state -> (48271 * state) m_od 2147483647 }
+  z := (interaction + 2) 's_tep p_ower x
   ((f_loat z) + 0.5) / 2147483647.0
 }
 
@@ -222,14 +222,14 @@ h:c_ontains := { scene origins object ->
 ## One unique object ID per contained origin, zero for air.
 h:m_ediums := { scene origins ->
   (_, _, _, objects, _, _) := scene
-  step_ := { state ->
+  s_tep := { state ->
     k := f_irst state
     ids := 1 d_rop state
     object := f_irst k s_elect objects
     inside := ((scene h:c_ontains origins)_ object)
     (k + 1) c_at ids + object * f_loor f_loat inside
   }
-  1 d_rop (t_ally objects) 'step_ p_ower 1 c_at (t_ally origins) r_eshape 0
+  1 d_rop (t_ally objects) 's_tep p_ower 1 c_at (t_ally origins) r_eshape 0
 }
 
 ## scene m_ediums origins: N Int initial medium IDs from N by 3 origins.
@@ -294,7 +294,7 @@ h:f_ields := { rows padding ids ->
 h:l_ighting := { scene clip points normals directions ->
   ((triangles, spheres), (tids, sids, _, _, _, _), (_, _, _, _, lights), _, _, _) := scene
   n := t_ally points
-  step_ := { state ->
+  s_tep := { state ->
     (k, accum) := state
     light := k s_elect lights
     origins := points + (f_irst 3 d_rop clip) * normals
@@ -309,7 +309,7 @@ h:l_ighting := { scene clip points normals directions ->
     weight := (f_loat visible & distance > 0.0) * cosine / (p_i @) * safe * safe
     (k + 1, accum + weight h:s_cale n h:b_roadcast 3 d_rop light)
   }
-  (_, result) := (t_ally lights) 'step_ p_ower (1, (n c_at 3) r_eshape 0.0)
+  (_, result) := (t_ally lights) 's_tep p_ower (1, (n c_at 3) r_eshape 0.0)
   result
 }
 
@@ -407,8 +407,8 @@ l:t_race := { scene clip environment origins directions mediumids sampleids cont
   checked := ((seed l:u_niform 0)_ sampleids)
   n_ot n = t_ally checked ? @ p_anic< "Glass needs one sample ID per ray"
   initial := (o, unit, (n c_at 3) r_eshape 1.0, (n c_at 3) r_eshape 0.0, med, n r_eshape 1, n r_eshape 0, n r_eshape 0.0, n r_eshape 0, 0 m_od 1)
-  step_ := { state -> (((((world h:s_tep c)_ env)_ sampleids)_ seed)_ state) }
-  (no, nd, beta, result, medium, active, counts, _, clipped, _) := cap 'step_ p_ower initial
+  s_tep := { state -> (((((world h:s_tep c)_ env)_ sampleids)_ seed)_ state) }
+  (no, nd, beta, result, medium, active, counts, _, clipped, _) := cap 's_tep p_ower initial
   (result, no, nd, beta, medium, active, counts, clipped)
 }
 

@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-12-17
+
+- 16:40 `refactor` Branch gpu/8bd438d-underline (X_eTaL-gpu ask RL12): the underline-not-first renames of e7cfcfd on 8bd438d, without RL7: `step_` to `s_tep` (Glass, RayTrace), `tri_`/`ball_` to `t_ri`/`b_all` (Scene), and the RayTrace intersections test names. Local names only; no presentation manifests exist at 8bd438d.
+
 ## 2026-11-06
 
 - `chore` Record RL5 Glass completion at 30277f5 and full gate validation; advance to RL7 deterministic sampling, lens and emitter support.
