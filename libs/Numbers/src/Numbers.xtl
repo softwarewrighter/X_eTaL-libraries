@@ -9,11 +9,28 @@
 
 ### Divisors
 
-## Euclid on two whole numbers.
-h:e_uclid := { a b -> b = 0 ? a_bs a; b h:e_uclid a m_od b }
+## Euclid on every pair at once: (a, b, g, i) are the pairs still going
+## (a and b), the results so far (g) and the pairs' places in it (i).
+## Each round finishes the pairs whose b is 0 (the gcd is the size of
+## a), writes them into g with one a_mend, and takes one Euclid step,
+## b and a mod b, on the rest; the rounds are the slowest pair's steps.
+h:e_uclid := { (a, b, g, i) ->
+  0 = t_ally i ? g
+  z := b = 0
+  d := w_here z
+  r := w_here 0 = z
+  c := r s_elect b
+  h:e_uclid (c, (r s_elect a) m_od c, g a_mend (d s_elect i, a_bs d s_elect a), r s_elect i)
+}
 
-## a g_cd b: the greatest common divisor, item by item.
-l:g_cd := { a b -> a 'h:e_uclid e_ach b }
+## a g_cd b: the greatest common divisor, item by item (a single number
+## on either side goes with every item of the other).
+l:g_cd := { a b ->
+  x := r_avel a + 0 * b
+  y := r_avel b + 0 * a
+  g := h:e_uclid (x, y, 0 * x, r_ange t_ally x)
+  (s_hape a + 0 * b) r_eshape g
+}
 
 ## a l_cm b: the least common multiple, item by item (0 with a 0).
 l:l_cm := { a b ->

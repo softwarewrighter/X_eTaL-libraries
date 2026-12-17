@@ -1,0 +1,33 @@
+#!/usr/bin/env xetal
+# Lens: an order is (customer, address, lines), a line (name, count).
+"le:" u_se< "Lens"
+lines := ('{ (_, _, l) -> l }, '{ v (c, a, _) -> (c, a, v) })
+address := ('{ (_, a, _) -> a }, '{ v (c, _, l) -> (c, v, l) })
+city := ('{ (_, c) -> c }, '{ v (s, _) -> (s, v) })
+name := ('{ (n, _) -> n }, '{ v (_, c) -> (v, c) })
+count := ('{ (_, c) -> c }, '{ v (n, _) -> (n, v) })
+order := ("ann", ("Elm St", "Salem"), (e_nclose ("pen", 2)) c_at e_nclose ("ink", 5))
+(address le:i_n city) le:g_et order              # a part of a part
+((address le:i_n city) le:p_ut "Boston")_ order
+second := lines le:i_n (le:a_t 2) le:i_n count   # the lines, then the 2nd, then its count
+second le:g_et order
+(second le:p_ut 7)_ order
+(second le:o_ver '{ c -> c * 10 })_ order
+counts := lines le:i_n le:e_very count           # every line's count, a plain array
+counts le:g_et order
+(counts le:o_ver '{ c -> c + 1 })_ order
+(counts le:p_ut 3 4)_ order
+(counts le:p_ut 0)_ order                        # one value goes to all
+names := lines le:i_n le:e_veryBox name          # every line's name, a boxed list
+names le:g_et order
+(names le:o_ver 'r_ev)_ order                   # the names in the other order, the counts in place
+order                                            # unchanged
+# Plain arrays: c_ells.
+v := 3 -1 4 -1 5
+((le:c_ells w_here v < 0) le:p_ut 0)_ v          # the negative items
+((le:c_ells 1 3) le:o_ver '{ c -> c * 100 })_ v
+M := 2 3 r_eshape r_ange 6
+cell := (le:c_ells 2) le:i_n le:c_ells 3         # row 2, column 3
+cell le:g_et M
+(cell le:p_ut 0)_ M
+((le:a_t 2) le:p_ut "z")_ "ab" "cde" "f"         # a boxed list of texts

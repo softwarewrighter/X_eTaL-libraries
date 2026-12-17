@@ -6,6 +6,7 @@ l:t_rim : Char -> Char
 l:w_ords : Char -> Box Char
 l:j_oin : Char -> Box Char -> Char
 l:s_queeze : Char -> Char
+l:u_nwords : Box Char -> Char
 l:f_ind : Eq a => a -> a -> Int
 l:o_ccurrences : Eq a => a -> a -> Int
 l:s_plit : Eq a => a -> a -> Box a

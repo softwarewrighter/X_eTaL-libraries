@@ -1,7 +1,7 @@
 error[panic]: a base is 2 or more, not 1
-  --> ../src/Numbers.xtl:68:11
+  --> ../src/Numbers.xtl:85:11
    |
-68 |   b < 2 ? @ p_anic< "a base is 2 or more, not {b}"
+85 |   b < 2 ? @ p_anic< "a base is 2 or more, not {b}"
    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   ::: panic-base.xtl:5:1
    |

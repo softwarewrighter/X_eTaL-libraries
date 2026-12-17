@@ -10,7 +10,7 @@
 </p>
 
 Libraries for [X_eTaL](https://github.com/softwarewrighter/X_eTaL),
-the eXperimental Extensible Typed Array Language: twenty-five of them, from
+the eXperimental Extensible Typed Array Language: thirty-one of them, from
 text and dates to matrices, statistics and graphs, each written in
 X_eTaL itself, typed, tested, documented and runnable in the browser.
 
@@ -57,7 +57,9 @@ library's page.
 | | [Lists](libs/Lists/README.md) | `li:` | differences, windows, run lengths, chunks, binary search |
 | | [Sets](libs/Sets/README.md) | `se:` | union, intersection, difference, subset, counts |
 | | [Parsing](libs/Parsing/README.md) | `pa:` | total parsers for macro authors: a notation in a string, its pieces out or a refusal, nothing dropped |
-| | [Tags](libs/Tags/README.md) | `tg:` | macros only: named choices (codes that index tables) and tagged tuples with getters and setters |
+| | [Args](libs/Args/README.md) | `ar:` | a program's arguments (`[]ARGS`): flags, options with values and defaults, a `-N` count, `-h` and `--help`, the operands left |
+| | [Tags](libs/Tags/README.md) | `tg:` | macros only: named choices (codes that index tables) and tagged tuples with getters, setters and lenses |
+| | [Lens](libs/Lens/README.md) | `le:` | a path to one part of a nested value (tuples, boxed lists, arrays), named once, then used to read, replace or update it |
 | | [Ranges](libs/Ranges/README.md) | `rg:` | macros only: a list of stepped ranges written as a paper would, each bound to a name |
 | Data | [Csv](libs/Csv/README.md) | `cs:` | comma-separated values: fields, tables, columns, back to text |
 | | [Grouping](libs/Grouping/README.md) | `gr:` | counts, sums, means and any function per key |
@@ -66,15 +68,20 @@ library's page.
 | | [Dates](libs/Dates/README.md) | `d:` | day numbers, weekdays, leap years, ISO dates, calendars |
 | Mathematics | [Numbers](libs/Numbers/README.md) | `n:` | gcd, lcm, primes, factors, digits |
 | | [Combinatorics](libs/Combinatorics/README.md) | `cb:` | factorial, binomial, combinations, permutations, subsets |
-| | [Matrix](libs/Matrix/README.md) | `mx:` | identity, trace, determinant, inverse, solve |
+| | [Matrix](libs/Matrix/README.md) | `mx:` | identity, trace, determinant, inverse, solve, orthonormal basis, rank, projection, symmetric eigen, SVD, best rank-k, principal angles |
 | | [Polynomials](libs/Polynomials/README.md) | `pl:` | evaluate, add, multiply, differentiate, integrate, real roots |
 | | [Equations](libs/Equations/README.md) | `e:` | equations as printed in papers (sums, products, max and min and integrals by a written rule as terms, exp log sqrt sin cos; convolution and correlation as the sums they are): one macro call to the array computation, its LaTeX, or both; drawn as typeset math where a program is drawn |
 | | [Geometry](libs/Geometry/README.md) | `ge:` | distances, areas, centroids, transforms, convex hulls |
+| | [Vector3](libs/Vector3/README.md) | `v:` | batched 3D dot/cross, safe normalization and rigid transforms |
+| | [RayTrace](libs/RayTrace/README.md) | `rt:` | pinhole/thin-lens rays, triangle/sphere hits, stable mixed IDs, opaque shadows and reflection |
+| | [Extrusion](libs/Extrusion/README.md) | `ex:` | simple contour triangulation, outward extrusion and original block glyphs; named geometry macro |
+| | [Scene](libs/Scene/README.md) | `sc:` | explicit v1/v2 scenes, closed solids, spheres, rigid groups, lens and emitter declarations |
+| | [Glass](libs/Glass/README.md) | `gl:` | bounded Fresnel/Snell transport, absorption, explicit media, counter sampling and visible area emitters |
 | | [Trig](libs/Trig/README.md) | `tr:` | tangent, inverse sine and cosine, two-argument arctangent, hyperbolics and their inverses, degrees and radians, hypot |
 | | [Eigencube](libs/Eigencube/README.md) | `ec:` | a Rubik's cube as rotation matrices: turns, stickers, a solver |
 | | [Graphs](libs/Graphs/README.md) | `g:` | adjacency matrices, reachability, shortest paths, components |
 | | [Bits](libs/Bits/README.md) | `b:` | binary digits, popcount, and, or, xor, Gray codes |
-| | [Random](libs/Random/README.md) | `r:` | shuffle, deal, choice, uniform and normal samples |
+| | [Random](libs/Random/README.md) | `r:` | effectful draws/distributions, pure Philox counter identities and uniform-disk samples |
 | Output | [Format](libs/Format/README.md) | `f:` | fixed decimals, thousands, money, columns, text tables |
 | | [Plot](libs/Plot/README.md) | `p:` | text charts (bars, sparklines, histograms, scatter), line and function charts with axes, labels and several lines |
 | Macros | Dates | `d:` | `d:d_ate<`: date literals checked when the program is compiled |
@@ -85,7 +92,7 @@ library's page.
 | | Check | `ch:` | `ch:c_ases<`: table-driven checks, each named by its own source text |
 | | Tags | `tg:` | `tg:e_num<` and `tg:p_arts<`: constants for choices; a tagged tuple's constructor, getters, setters and rows |
 | | Ranges | `rg:` | `rg:f_or<`: a list of stepped ranges written as a paper would, each bound to a name, `for i:=0..10 by 2` |
-| | Equations | `e:` | `e:e_q<`, `e:t_ex<`, `e:b_oth<`, `e:c_onvolve<`, `e:c_orrelate<`: an equation as a paper prints it (`(sum j:=0..M-1 \| W[i,j] * x[j]) + b[i]`), to its value, its LaTeX, or both; `"Y[o,h,w] \| O Ho Wo" e:e_q< "sum c:=0..C - 1, ... \| X[c,h+r,w+s] * W[o,c,r,s]"`, compiled to array code |
+| | Equations | `e:` | `e:e_q<`, `e:t_ex<`, `e:b_oth<`, `e:t_exSymbols<`, `e:c_onvolve<`, `e:c_orrelate<`: an equation as a paper prints it (`(sum j:=0..M-1 \| W[i,j] * x[j]) + b[i]`), to its value, its LaTeX, or both; `"Y[o,h,w] \| O Ho Wo" e:e_q< "sum c:=0..C - 1, ... \| X[c,h+r,w+s] * W[o,c,r,s]"`, compiled to array code |
 
 The alias is your choice; the recommended ones do not clash with each
 other or with the standard libraries, so any of them can be used
@@ -203,15 +210,17 @@ commit.
 
 ## Status
 
-Twenty-two libraries (178 functions, and Tags and Ranges, macros
+Thirty-one libraries (311 functions, and Tags and Ranges, macros
 only) are ready, each with
 tests, demos and a reference page, all runnable in the live demo,
 against the known-good X_eTaL in `XETAL_COMMIT` (`just xetal-version`
-shows which commit). Six of them have macros beside
+shows which commit). Nine of them have macros beside
 them, used where a macro solves what a function cannot
 ([`docs/macros.md`](docs/macros.md)): Dates' date literals and
-Polynomials' maths notation checked at compile time, Graphs' named
-nodes, Bits' named bit fields, Csv's typed columns, Check's
+Polynomials' maths notation checked at compile time, Equations' checked
+array equations, Graphs' named
+nodes, Bits' named bit fields, Csv's typed columns, Extrusion's named
+contours and letter solids, Scene's named scene arrays, Check's
 table-driven checks; Tags and Ranges are macros alone, names for
 choices and for the parts of tagged tuples, and a list of stepped
 ranges bound to names; their demos run in the live demo too. `just upstream` shows where X_eTaL
@@ -264,3 +273,28 @@ Copyright (c) 2026 Michael A Wright
 ## License
 
 MIT. See [`LICENSE`](LICENSE) and [`COPYRIGHT`](COPYRIGHT).
+
+
+## Rendered scene previews
+
+Presentation previews trace larger images with antialiasing: 640 pixels
+wide or more, four samples per pixel for opaque scenes and 64 for glass.
+They are separate from the small runnable regression demos. Captions
+state the recorded image quality. The landing gallery and graphics
+libraries show these images first. Run keeps the reference visible and
+puts the quick output behind an explicit control.
+See [rendered scenes](docs/rendered-scenes.md) for settings, offline
+render commands, provenance checks and resumable chunks.
+
+The live demos show actual computed color images, before their editable
+programs: [logo](https://softwarewrighter.github.io/X_eTaL-libraries/#Scene/logo),
+[box and crystal](https://softwarewrighter.github.io/X_eTaL-libraries/#RayTrace/diagnostic),
+and [glass/lens/area light](https://softwarewrighter.github.io/X_eTaL-libraries/#Glass/example).
+Run recomputes the image. Rendering, shadows and reflections stay in
+X_eTaL; SVG only displays the resulting pixels.
+
+`just scene-previews` renders SVG/PNG review artifacts under
+`work/scene-previews/`. After a renderer/demo change, `just record-scenes`
+regenerates the five tracked SVG snapshots in the libraries' docs
+directories. Review those images before accepting them. The site tests
+require those snapshots to match the programs' actual picture output.

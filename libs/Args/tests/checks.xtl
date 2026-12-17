@@ -1,0 +1,11 @@
+#!/usr/bin/env xetal
+# Args, checked with Check: properties that should hold.
+"ar:" u_se< "Args"
+"ch:" u_se< "Check"
+w := "-n" "7" "f.txt"
+a := "a value and its default agree" ch:t_est ("-n" ar:v_alue w) ch:i_s ("-n", "3") ar:o_r w
+b := "the two spellings of a value agree" ch:t_est ("-n" ar:v_alue w) ch:i_s "-n" ar:v_alue "-n=7" "f.txt"
+c := "an option after -- is an operand" ch:t_est 0 ch:i_s "-n" ar:f_lag? "--" "-n"
+d := "no options leaves every word" ch:t_est 2 ch:i_s t_ally (1 t_ake "-n" "") ar:r_est "a" "b"
+e := "a count's default" ch:t_est 10 ch:i_s 10 ar:c_ount "a" "b"
+ch:r_eport a ch:a_nd b ch:a_nd c ch:a_nd d ch:a_nd e

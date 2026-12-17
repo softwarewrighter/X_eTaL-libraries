@@ -1,0 +1,14 @@
+.>----.
+|     |
+'-----'
+.>----.
+|     |
+'-----'
+.>----.
+|     |
+'-----'
+ok: p_adRight of empty
+ok: p_adLeft of empty
+ok: c_enter of empty
+ok: width 0 stays empty
+4 checks, all passed

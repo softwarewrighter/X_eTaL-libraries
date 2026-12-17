@@ -1,0 +1,14 @@
+#!/usr/bin/env xetal
+# Strings: padding the empty text fills the whole field with spaces
+# (an empty Char vector taken longer is padded with spaces, as APL2 does).
+"t:" u_se< "Strings"
+"ch:" u_se< "Check"
+five := 5 r_eshape " "
+d_isplay 5 t:p_adRight ""
+d_isplay 5 t:p_adLeft ""
+d_isplay 5 t:c_enter ""
+a := "p_adRight of empty" ch:t_est five ch:i_s 5 t:p_adRight ""
+b := "p_adLeft of empty" ch:t_est five ch:i_s 5 t:p_adLeft ""
+c := "c_enter of empty" ch:t_est five ch:i_s 5 t:c_enter ""
+d := "width 0 stays empty" ch:t_est "" ch:i_s 0 t:p_adRight ""
+ch:r_eport a ch:a_nd b ch:a_nd c ch:a_nd d

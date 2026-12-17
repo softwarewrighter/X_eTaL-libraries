@@ -1,0 +1,1 @@
+Lens (le:): g_et, p_ut, o_ver, i_n, a_t, c_ells, e_very, e_veryBox; laws and error tests, types pinned, demo order.xtl, docs page; Tags' p_arts< writes a lens per named part; ask X25 filed (Never in a_t's printed type, being fixed in X_eTaL). Published and run on the live site; the full gate passed after the push.

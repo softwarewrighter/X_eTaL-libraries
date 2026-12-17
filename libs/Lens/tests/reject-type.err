@@ -1,0 +1,7 @@
+error[type-mismatch]: expected a number, found Char
+ --> reject-type.xtl:4:1
+  |
+4 | ((le:a_t 2) le:p_ut 5)_ "ab" "cde"
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |                         ---------- this is a Box Char
+  = help: a string is text, not a number: write a number without quotes

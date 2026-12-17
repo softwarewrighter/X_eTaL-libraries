@@ -7,12 +7,13 @@ use std::rc::Rc;
 
 use wasm_bindgen::closure::Closure;
 use wasm_bindgen::JsCast;
-use web_sys::HtmlTextAreaElement;
+use web_sys::{HtmlInputElement, HtmlTextAreaElement};
 use yew::prelude::*;
 
 use xetal_libraries_site::drawn::program;
 use xetal_libraries_site::render::decorated;
-use xetal_libraries_site::{expansion, expansion_marked, library, Library, GROUPS, LIBRARIES};
+use xetal_libraries_site::session::{reads_lines, Session, State};
+use xetal_libraries_site::{default_demo, reference_demo, expansion, expansion_marked, library, Library, FEATURED_SCENES, GROUPS, LIBRARIES};
 
 /// A program in its rendered form, as a block, its equations drawn as
 /// math (drawn::program).
@@ -43,7 +44,7 @@ fn from_hash() -> (&'static Library, usize) {
     let hash = hash.trim_start_matches('#');
     let (name, demo) = hash.split_once('/').unwrap_or((hash, ""));
     let lib = library(name).unwrap_or(&LIBRARIES[0]);
-    let i = lib.demos.iter().position(|d| d.name == demo).unwrap_or(0);
+    let i = lib.demos.iter().position(|d| d.name == demo).unwrap_or_else(|| default_demo(lib));
     (lib, i)
 }
 
@@ -71,6 +72,20 @@ struct Output {
     err: String,
     pictures: Vec<String>,
     ran: bool,
+    /// The program waits for a typed line: show the input field.
+    waiting: bool,
+    elapsed_ms: Option<f64>,
+}
+
+/// Run a session on until it wants a line or ends, and what to show then.
+fn advanced(session: &mut Session) -> Output {
+    let state = session.advance();
+    let base = Output { out: session.text(), ran: true, ..Output::default() };
+    match state {
+        State::Waiting => Output { waiting: true, ..base },
+        State::Unsupported => Output { err: "this page gives a program typed lines ([]R_EAD), not single keys or events: run it in a terminal".into(), ..base },
+        State::Done(run) => Output { err: run.err, pictures: run.pictures, ..base },
+    }
 }
 
 #[function_component(App)]
@@ -84,15 +99,42 @@ pub fn app() -> Html {
     let seed = use_state(|| 1u64);
     let editing = use_state(|| false);
     let expanded = use_state(|| false);
+    let library_menu = use_state(|| false);
+    // The run in progress of a program that reads typed lines.
+    let session: Rc<RefCell<Option<Session>>> = use_mut_ref(|| None);
+    let line_input = use_node_ref();
+    {
+        // Ready to type as soon as the program asks.
+        let line_input = line_input.clone();
+        use_effect_with(output.waiting, move |waiting| {
+            if let (true, Some(input)) = (*waiting, line_input.cast::<HtmlInputElement>()) {
+                let _ = input.focus();
+            }
+        });
+    }
     // The landing page: shown when the address names no library.
     let home = use_state(|| library(hash_now().split('/').next().unwrap_or("")).is_none());
+    // Source decoration and macro inspection load libraries. Output-only updates
+    // must not repeat that work after every Run.
+    let source_view = use_memo((*text).clone(), |src| rendered(src));
+    let can_expand = use_memo((*text).clone(), |src| expansion(src).is_some());
+    let expanded_source = use_memo(((*text).clone(), *expanded), |(src, show)| {
+        if *show { expansion_marked(src) } else { None }
+    });
+    let import_view = use_memo((lib.name, lib.alias), |(name, alias)| {
+        rendered(&format!("{alias:?} u_se< {name:?}"))
+    });
+    let intro_view = use_memo((), |_| rendered("\"t:\" u_se< \"Strings\"\nt:u_pper \"hello\"            # HELLO"));
 
     // The address last shown, so a change made here is not shown twice.
     let shown: Rc<RefCell<String>> = use_mut_ref(|| hash_of(start.0, start.1));
     let choose = {
-        let (lib, demo, text, output, shown, home) = (lib.clone(), demo.clone(), text.clone(), output.clone(), shown.clone(), home.clone());
+        let (lib, demo, text, output, shown, home, library_menu, editing, expanded) = (lib.clone(), demo.clone(), text.clone(), output.clone(), shown.clone(), home.clone(), library_menu.clone(), editing.clone(), expanded.clone());
         move |l: &'static Library, i: usize| {
             home.set(false);
+            library_menu.set(false);
+            editing.set(false);
+            expanded.set(false);
             let hash = hash_of(l, i);
             *shown.borrow_mut() = hash.clone();
             set_hash(&hash);
@@ -100,6 +142,9 @@ pub fn app() -> Html {
             demo.set(i);
             text.set(l.demos.get(i).map(|d| d.source.to_string()).unwrap_or_default());
             output.set(Output::default());
+            if let Some(window) = web_sys::window() {
+                window.scroll_to_with_x_and_y(0.0, 0.0);
+            }
         }
     };
 
@@ -132,10 +177,37 @@ pub fn app() -> Html {
     }
 
     let run = {
-        let (text, output, seed) = (text.clone(), output.clone(), seed.clone());
+        let (text, output, seed, session) = (text.clone(), output.clone(), seed.clone(), session.clone());
         Callback::from(move |_| {
+            *session.borrow_mut() = None;
+            if reads_lines(&text) {
+                output.set(match Session::start(&text, *seed) {
+                    Ok(mut started) => {
+                        let shown = advanced(&mut started);
+                        *session.borrow_mut() = Some(started);
+                        shown
+                    }
+                    Err(run) => Output { out: run.out, err: run.err, ran: true, ..Output::default() },
+                });
+                return;
+            }
+            let clock = web_sys::window().and_then(|w| w.performance());
+            let start = clock.as_ref().map(|c| c.now());
             let r = xetal_play::run(&text, *seed);
-            output.set(Output { out: r.out, err: r.err, pictures: r.pictures, ran: true });
+            let elapsed_ms = start.zip(clock.as_ref()).map(|(start, clock)| clock.now() - start);
+            output.set(Output { out: r.out, err: r.err, pictures: r.pictures, ran: true, waiting: false, elapsed_ms });
+        })
+    };
+    let enter_line = {
+        let (output, session, line_input) = (output.clone(), session.clone(), line_input.clone());
+        Callback::from(move |e: SubmitEvent| {
+            e.prevent_default();
+            let Some(input) = line_input.cast::<HtmlInputElement>() else { return };
+            if let Some(session) = session.borrow_mut().as_mut() {
+                session.feed(&input.value());
+                input.set_value("");
+                output.set(advanced(session));
+            }
         })
     };
     let reroll = {
@@ -151,17 +223,23 @@ pub fn app() -> Html {
         Callback::from(move |_| expanded.set(!*expanded))
     };
     let reset = {
-        let (lib, demo, text, output) = (lib.clone(), demo.clone(), text.clone(), output.clone());
+        let (lib, demo, text, output, editing, expanded) = (lib.clone(), demo.clone(), text.clone(), output.clone(), editing.clone(), expanded.clone());
         Callback::from(move |_| {
             text.set(lib.demos.get(*demo).map(|d| d.source.to_string()).unwrap_or_default());
             output.set(Output::default());
+            editing.set(false);
+            expanded.set(false);
+            if let Some(window) = web_sys::window() {
+                window.scroll_to_with_x_and_y(0.0, 0.0);
+            }
         })
     };
     let edit = {
-        let text = text.clone();
+        let (text, output) = (text.clone(), output.clone());
         Callback::from(move |e: InputEvent| {
             let area: HtmlTextAreaElement = e.target_unchecked_into();
             text.set(area.value());
+            output.set(Output::default());
         })
     };
 
@@ -170,7 +248,7 @@ pub fn app() -> Html {
         let tab = tab.clone();
         let current = !*home && l.name == lib.name;
         let onclick = Callback::from(move |_| {
-            choose(l, 0);
+            choose(l, default_demo(l));
             tab.set(Tab::Demos);
         });
         html! {
@@ -191,12 +269,20 @@ pub fn app() -> Html {
         });
 
     let start_here = {
-        let (home, shown) = (home.clone(), shown.clone());
+        let (home, shown, library_menu) = (home.clone(), shown.clone(), library_menu.clone());
         Callback::from(move |_| {
             *shown.borrow_mut() = String::new();
             set_hash("");
             home.set(true);
+            library_menu.set(false);
+            if let Some(window) = web_sys::window() {
+                window.scroll_to_with_x_and_y(0.0, 0.0);
+            }
         })
+    };
+    let toggle_library_menu = {
+        let library_menu = library_menu.clone();
+        Callback::from(move |_| library_menu.set(!*library_menu))
     };
 
     // The landing page: what this is, how to use a library, how it fits,
@@ -207,7 +293,7 @@ pub fn app() -> Html {
                 let choose = choose.clone();
                 let tab = tab.clone();
                 let onclick = Callback::from(move |_| {
-                    choose(l, 0);
+                    choose(l, default_demo(l));
                     tab.set(Tab::Demos);
                 });
                 html! {
@@ -219,12 +305,25 @@ pub fn app() -> Html {
             });
             html! { <><h3>{ *group }</h3><div class="cards">{ for cards }</div></> }
         });
+        let scenes = FEATURED_SCENES.iter().filter_map(|(name, demo, title, description)| {
+            let d = library(name)?.demos.iter().find(|d| d.name == *demo)?;
+            let image = d.presentation_image()?;
+            Some(html! {
+                <a class="scene-card" href={format!("#{name}/{demo}")}>
+                    <div class="scene-image"><img src={image} alt={title.to_string()} /></div>
+                    <div class="scene-caption"><strong>{ *title }</strong><span>{ *description }</span></div>
+                </a>
+            })
+        });
         html! {
             <div class="landing">
-                <h2>{ "Start here" }</h2>
-                <p class="lead">{ format!("{} libraries written in X_eTaL itself, from text and dates to matrices, statistics and graphs. Pick one below: its demos run here, in your browser. Press Run, then Edit the program; every library can be imported by it.", LIBRARIES.len()) }</p>
+                <h2>{ "Libraries in action" }</h2>
+                <p class="lead">{ "Scenes rendered in X_eTaL. Open an image to explore its program." }</p>
+                <div class="scene-gallery">{ for scenes }</div>
+                <h3>{ "Explore the libraries" }</h3>
+                <p>{ format!("{} libraries written in X_eTaL itself, from text and dates to matrices, statistics and graphs. Pick one below to run and edit its demos.", LIBRARIES.len()) }</p>
                 <p>{ "In a program of your own, one line imports a library under an alias of your choice, and its functions then read like the built-ins:" }</p>
-                { rendered("\"t:\" u_se< \"Strings\"\nt:u_pper \"hello\"            # HELLO") }
+                { (*intro_view).clone() }
                 <p>{ "X_eTaL extends in three ways:" }</p>
                 <table class="layers">
                     <tr><th>{ "Extends" }</th><th>{ "With" }</th><th>{ "Where" }</th></tr>
@@ -247,6 +346,8 @@ pub fn app() -> Html {
     };
 
     let l: &'static Library = *lib;
+    let reference = reference_demo(l, *demo);
+    let diagnostic = l.name == "Glass" && l.demos.get(*demo).is_some_and(|d| d.name == "cap-convergence");
     let body = match *tab {
         Tab::Demos => {
             let chips = l.demos.iter().enumerate().map(|(i, d)| {
@@ -255,36 +356,69 @@ pub fn app() -> Html {
                 html! { <button class={classes!("chip", current.then_some("current"))} onclick={Callback::from(move |_| choose(l, i))}>{ format!("{}.xtl", d.name) }</button> }
             });
             let pictures = output.pictures.iter().map(|svg| Html::from_html_unchecked(AttrValue::from(svg.clone())));
+            let source = if *editing {
+                html! { <div class="edit">
+                    <div class="pane"><div class="label">{ "ASCII (as typed)" }</div>
+                        <textarea class="editor" spellcheck="false" value={(*text).clone()} oninput={edit}
+                            rows={(text.lines().count() + 1).max(8).to_string()} />
+                    </div>
+                    <div class="pane"><div class="label">{ "Rendered" }</div>{ (*source_view).clone() }</div>
+                </div> }
+            } else { (*source_view).clone() };
             html! {
                 <div class="demos">
                     <div class="chips">{ for chips }</div>
-                    if *editing {
-                        <div class="edit">
-                            <div class="pane">
-                                <div class="label">{ "ASCII (as typed)" }</div>
-                                <textarea class="editor" spellcheck="false" value={(*text).clone()} oninput={edit}
-                                    rows={(text.lines().count() + 1).max(8).to_string()} />
+                    if let Some(scene) = reference {
+                        <div class="reference-preview pictures">
+                            <div class="preview-label">{ "Reference render" }
+                                if l.demos.get(*demo).is_some_and(|d| d.name != scene.name) {
+                                    { " from " }<a href={format!("#{}/{}", l.name, scene.name)}>{ format!("{}.xtl", scene.name) }</a>
+                                }
                             </div>
-                            <div class="pane">
-                                <div class="label">{ "Rendered" }</div>
-                                { rendered(&text) }
-                            </div>
+                            { Html::from_html_unchecked(AttrValue::from(scene.presentation.unwrap())) }
                         </div>
+                        <details class="program-source" open={*editing}>
+                            <summary>{ "Explore the program" }</summary>
+                            { (*import_view).clone() }
+                            { source }
+                        </details>
                     } else {
-                        { rendered(&text) }
+                        { source }
                     }
                     <div class="actions">
-                        <button class="run" onclick={run}>{ "Run" }</button>
+                        <button class="run" onclick={run}>{
+                            if diagnostic { "Run diagnostic" }
+                            else if reference.is_some() { "Run small test" } else { "Run" }
+                        }</button>
                         <button onclick={toggle_edit}>{ if *editing { "Done editing" } else { "Edit" } }</button>
                         <button onclick={reset}>{ "Reset" }</button>
-                        <button onclick={toggle_expand} disabled={expansion(&text).is_none()}
+                        <button onclick={toggle_expand} disabled={!*can_expand}
                             title="the program after its macros are expanded (xetal expand)">
                             { if *expanded { "Hide expansion" } else { "Expand" } }</button>
                         <button onclick={reroll} title="a new seed for r_oll!">{ format!("Seed {}", *seed) }</button>
-                        <span class="hint">{ "Edit types the program in ASCII beside its rendered form; every library here can be imported with " }{ Html::from_html_unchecked(AttrValue::from(format!("<code class=\"xtl\">{}</code>", decorated("u_se<")))) }{ "." }</span>
+                        if let Some(ms) = output.elapsed_ms {
+                            <span class="run-timing" role="status">{ format!("Run time: {:.2} s", ms / 1000.0) }</span>
+                        }
+                        if diagnostic {
+                            <span class="hint">{ "Runs the full cap-convergence diagnostic and may take longer." }</span>
+                        } else if reference.is_some() {
+                            <span class="hint">{ "Runs a small live test; the antialiased reference stays above. Increase size in the program for a slower, larger render." }</span>
+                        } else {
+                            <span class="hint">{ "Edit types the program in ASCII beside its rendered form; every library here can be imported with " }{ Html::from_html_unchecked(AttrValue::from(format!("<code class=\"xtl\">{}</code>", decorated("u_se<")))) }{ "." }</span>
+                        }
                     </div>
+                    if output.ran && !output.pictures.is_empty() {
+                        if reference.is_some() {
+                            <details class="quick-output">
+                                <summary>{ if diagnostic { "Show the diagnostic render (low resolution)" } else { "Show the small test render (low resolution)" } }</summary>
+                                <div class="pictures">{ for pictures }</div>
+                            </details>
+                        } else {
+                            <div class="pictures">{ for pictures }</div>
+                        }
+                    }
                     if *expanded {
-                        { match expansion_marked(&text) {
+                        { match expanded_source.as_ref() {
                             Some(Ok(lines)) => {
                                 let body: String = lines.iter().map(|(l, changed)| {
                                     let l = decorated(l);
@@ -295,14 +429,21 @@ pub fn app() -> Html {
                                     { Html::from_html_unchecked(AttrValue::from(format!("<pre class=\"xtl\">{body}</pre>"))) }
                                 </div> }
                             }
-                            Some(Err(e)) => html! { <pre class="err">{ e }</pre> },
+                            Some(Err(e)) => html! { <pre class="err">{ e.clone() }</pre> },
                             None => html! {},
                         } }
                     }
                     if output.ran {
                         { output_html(&output.out) }
                         if !output.err.is_empty() { <pre class="err">{ &output.err }</pre> }
-                        <div class="pictures">{ for pictures }</div>
+                        if output.waiting {
+                            <form class="line-input" onsubmit={enter_line}>
+                                <label for="line">{ "Input" }</label>
+                                <input id="line" ref={line_input} type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                                    placeholder="Type or paste a line, then Enter" />
+                                <button type="submit">{ "Enter" }</button>
+                            </form>
+                        }
                     }
                 </div>
             }
@@ -322,7 +463,9 @@ pub fn app() -> Html {
             </div>
         </header>
         <main>
-            <nav><ul>
+            <nav aria-label="Libraries">
+                <button class="library-toggle" onclick={toggle_library_menu} aria-controls="library-list" aria-expanded={library_menu.to_string()}>{ "Browse libraries" }</button>
+                <ul id="library-list" class={classes!("library-list", (*library_menu).then_some("open"))}>
                 <li class={classes!("start", home.then_some("current"))} onclick={start_here}><span class="name">{ "Start here" }</span></li>
                 { for nav }
             </ul></nav>
@@ -332,7 +475,9 @@ pub fn app() -> Html {
             <section>
                 <h2>{ l.name }<code class="alias">{ l.alias }</code></h2>
                 <p class="summary">{ l.summary }</p>
-                <div class="import">{ rendered(&format!("{:?} u_se< {:?}", l.alias, l.name)) }</div>
+                if *tab != Tab::Demos || reference.is_none() {
+                    <div class="import">{ (*import_view).clone() }</div>
+                }
                 <div class="tabs">{ for tabs }</div>
                 { body }
             </section>

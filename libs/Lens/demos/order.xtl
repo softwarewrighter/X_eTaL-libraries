@@ -1,0 +1,44 @@
+#!/usr/bin/env xetal
+## An order to correct: a customer, an address and a list of lines, each
+## a name, a count and a price. Every correction names the path to the
+## part once, as a lens, and gives a new order; the old one stays.
+## Tags writes the lens of each named part (orderLines, linePrice, ...).
+## Run with "just demo Lens order".
+
+"le:" u_se< "Lens"
+"tg:" u_se< "Tags"
+"f:" u_se< "Format"
+"t:" u_se< "Strings"
+@ tg:p_arts< "Order: customer address lines"
+@ tg:p_arts< "Address: street city"
+@ tg:p_arts< "Line: name count price"
+
+pens := u:l_ine ("pens", 12, 1.5)
+ink := u:l_ine ("ink", 2, 8.0)
+paper := u:l_ine ("paper", 5, 4.0)
+order := u:o_rder ("Ann", u:a_ddress ("12 Elm St", "Salem"), (e_nclose pens) c_at (e_nclose ink) c_at e_nclose paper)
+
+# The paths, each written once.
+city := orderAddress le:i_n addressCity
+names := orderLines le:i_n le:e_veryBox lineName
+counts := orderLines le:i_n le:e_very lineCount
+prices := orderLines le:i_n le:e_very linePrice
+inkCount := orderLines le:i_n (le:a_t 2) le:i_n lineCount
+
+## u:t_otal o: the order's total, from whole arrays of counts and prices.
+u:t_otal := { o -> '+ r_/ (f_loat counts le:g_et o) * prices le:g_et o }
+## u:s_how o: the order in one line.
+u:s_how := { o ->
+  each := (counts le:g_et o) '{ k n -> e_nclose (f_ormat k) c_at " " c_at d_isclose n } e_ach names le:g_et o
+  (u:o_rderCustomer o) c_at ", " c_at (city le:g_et o) c_at ": " c_at (", " t:j_oin each) c_at ", total " c_at d_isclose f_irst 2 f:f_ixed u:t_otal o
+}
+
+u:s_how order
+moved := (city le:p_ut "Boston")_ order                      # a part of a part
+u:s_how moved
+more := (inkCount le:o_ver '{ c -> c + 1 })_ moved           # one more ink, the second line
+u:s_how more
+sale := (prices le:o_ver '{ p -> p * 0.9 })_ more            # a tenth off every price
+prices le:g_et sale
+u:s_how sale
+u:s_how order                                                # the first order, as it was

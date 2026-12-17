@@ -1,0 +1,328 @@
+## Scene: validated v1/v2 numeric arrays, closed solids and rigid groups.
+## Import with "sc:" u_se< "Scene". Functions depend on Extrusion,
+## Vector3, Matrix and RayTrace; the macro also uses Parsing and Strings.
+## Separate arrays keep Int IDs out of Float material/transform data.
+
+"ex:" u_se< "Extrusion"
+"v:" u_se< "Vector3"
+"mx:" u_se< "Matrix"
+"rt:" u_se< "RayTrace"
+
+## Reject nonfinite inputs or arithmetic overflow.
+h:f_inite := { a ->
+  n_ot '& r_/ r_avel (a - a) = 0.0 ? @ p_anic< "Scene requires finite numbers and results"
+  a
+}
+
+## Validate an N by columns matrix and convert to Float.
+h:r_ows := { columns a ->
+  n_ot ((t_ally a) c_at columns) m_atch s_hape a ? @ p_anic< "Scene matrix has the wrong row width"
+  h:f_inite f_loat a
+}
+
+## c_amera data: validated length-10 eye/target/up/fov, using RayTrace's
+## camera basis and fov checks; returns Float data without generating rays.
+l:c_amera := { data ->
+  c := h:f_inite f_loat data
+  n := t_ally c rt:o_rigins 0
+  c + f_loat n
+}
+
+## m_aterials rows: M by 4 linear RGB/reflection, every value in 0..1.
+l:m_aterials := { rows ->
+  m := 4 h:r_ows rows
+  n_ot '& r_/ r_avel (m >= 0.0) & m <= 1.0 ? @ p_anic< "Scene material RGB and reflection must be in 0..1"
+  m
+}
+
+## l_ights rows: L by 6 point position/intensity, nonnegative RGB intensity.
+l:l_ights := { rows ->
+  a := 6 h:r_ows rows
+  n_ot '& r_/ r_avel (3 d_rop_2 a) >= 0.0 ? @ p_anic< "Scene light intensity must be nonnegative"
+  a
+}
+
+## count i_ds ids: rank-1 one-based Int IDs into count rows; empty is valid.
+l:i_ds := { count ids ->
+  n_ot 0 = t_ally s_hape count ? @ p_anic< "Scene ID row count must be scalar"
+  count < 0 ? @ p_anic< "Scene ID row count must be nonnegative"
+  n_ot 1 = t_ally s_hape ids ? @ p_anic< "Scene IDs must be a vector"
+  n_ot '& r_/ (ids >= 1) & ids <= count ? @ p_anic< "Scene ID is outside its row range"
+  ids + 0 * count m_od 1
+}
+
+## t_riangles mesh: finite T by 3 by 3 Float world/group-local triangles.
+l:t_riangles := { mesh ->
+  n_ot ((t_ally mesh) c_at 3 3) m_atch s_hape mesh ? @ p_anic< "Scene requires T by 3 by 3 triangles"
+  h:f_inite f_loat mesh
+}
+
+## i_dentities count: count rigid identity matrices, including row 1.
+l:i_dentities := { count ->
+  n_ot 0 = t_ally s_hape count ? @ p_anic< "Scene group count must be scalar"
+  count < 1 ? @ p_anic< "Scene needs at least the identity group"
+  (count c_at 4 4) r_eshape f_loat mx:i_dentity 4
+}
+
+## p_ivots rows: G by 3 Float local pivots; reserved identity pivot is zero.
+l:p_ivots := { rows ->
+  p := 3 h:r_ows rows
+  0 = t_ally p ? @ p_anic< "Scene needs an identity pivot row"
+  n_ot '& r_/ (f_irst p) = 0.0 ? @ p_anic< "Scene identity pivot must be zero"
+  p
+}
+
+## Check every matrix through Vector3's rigid-transform validator.
+h:r_igid := { transforms i ->
+  i > t_ally transforms ? transforms
+  checked := (i s_elect transforms) v:t_ransform 0 3 r_eshape 0.0
+  n_ot 0 3 m_atch s_hape checked ? @ p_anic< "Scene invalid rigid matrix"
+  transforms h:r_igid i + 1
+}
+
+## t_ransforms data: G by 4 by 4 proper rigid matrices; row 1 is identity.
+l:t_ransforms := { data ->
+  n_ot ((t_ally data) c_at 4 4) m_atch s_hape data ? @ p_anic< "Scene requires G by 4 by 4 transforms"
+  0 = t_ally data ? @ p_anic< "Scene needs an identity transform row"
+  m := h:f_inite f_loat data
+  n_ot '& r_/ r_avel (a_bs (f_irst m) - f_loat mx:i_dentity 4) <= 1e-10 ? @ p_anic< "Scene transform row 1 must be identity"
+  m h:r_igid 1
+}
+
+## ((depth o_bject text)_ offset): original letter mesh translated by xyz.
+l:o_bject := { depth text offset ->
+  mesh := depth ex:l_etters text
+  points := ((3 * t_ally mesh) c_at 3) r_eshape mesh
+  (s_hape mesh) r_eshape offset v:t_ranslate points
+}
+
+## (((pivots r_otateGroup group)_ angle)_ transforms): compose a local
+## pivot y rotation on the right of one group matrix, preserving all others.
+## Group 1 is reserved; call with the base transforms for absolute frames.
+l:r_otateGroup := { pivots group angle transforms ->
+  p := l:p_ivots pivots
+  m := l:t_ransforms transforms
+  n_ot (t_ally p) = t_ally m ? @ p_anic< "Scene pivots and transforms must have the same group count"
+  n_ot 0 = t_ally s_hape group ? @ p_anic< "Scene group ID must be scalar"
+  (group < 2) | group > t_ally m ? @ p_anic< "Scene rotating group must be declared, never identity row 1"
+  pivot := group s_elect p
+  rotation := (v:t_ranslation pivot) mx:m_ul (v:r_otationY angle) mx:m_ul v:t_ranslation n_eg pivot
+  old := group s_elect m
+  delta := (old mx:m_ul rotation) - old
+  mask := f_loat (r_ange t_ally m) = group
+  m + (s_hape m) r_eshape mask '* t_able r_avel delta
+}
+
+## One matrix per group, applied only to that group's original vertices.
+h:a_pply := { mesh ids transforms i accum ->
+  i > t_ally transforms ? accum
+  points := ((3 * t_ally mesh) c_at 3) r_eshape mesh
+  moved := (i s_elect transforms) v:t_ransform points
+  delta := (s_hape mesh) r_eshape moved - points
+  mask := f_loat ids = i
+  next := accum + delta * (s_hape mesh) r_eshape mask '* t_able 9 r_eshape 1.0
+  ((((mesh h:a_pply ids)_ transforms)_ i + 1)_ next)
+}
+
+## ((triangles a_pplyGroups groupids)_ transforms): transformed mesh in
+## the same triangle order; IDs remain separate, with one group per face.
+l:a_pplyGroups := { triangles groupids transforms ->
+  mesh := l:t_riangles triangles
+  m := l:t_ransforms transforms
+  ids := (t_ally m) l:i_ds groupids
+  n_ot (t_ally mesh) = t_ally ids ? @ p_anic< "Scene needs one group ID per triangle"
+  h:f_inite ((((mesh h:a_pply ids)_ m)_ 1)_ mesh)
+}
+
+## o_paque @: v2 material tag 0, preserving v1 reflection semantics.
+l:o_paque := { @ -> 0 m_od 1 }
+
+## d_ielectric @: v2 material tag 1; transport is a separate renderer API.
+l:d_ielectric := { @ -> 1 + 0 m_od 1 }
+
+## s_pheres data: S by 4 finite center xyz and positive radius.
+l:s_pheres := { data -> rt:s_pheres data }
+
+## m_aterialKinds tags: rank-1 Int opaque/dielectric tags (0/1).
+l:m_aterialKinds := { tags ->
+  n_ot 1 = t_ally s_hape tags ? @ p_anic< "Scene material kinds must be a vector"
+  n_ot '& r_/ (tags = l:o_paque @) | tags = l:d_ielectric @ ? @ p_anic< "Scene material kind must be opaque or dielectric"
+  tags + 0 * tags m_od 1
+}
+
+## o_ptics data: M by 5 transmission 0..1, positive IOR, nonnegative RGB
+## absorption per scene unit. Row counts are checked by the scene macro.
+l:o_ptics := { data ->
+  a := 5 h:r_ows data
+  weight := 1 s_elect_2 a
+  n_ot '& r_/ (weight >= 0.0) & weight <= 1.0 ? @ p_anic< "Scene transmission must be in 0..1"
+  n_ot '& r_/ (2 s_elect_2 a) > 0.0 ? @ p_anic< "Scene IOR must be positive"
+  n_ot '& r_/ r_avel (2 d_rop_2 a) >= 0.0 ? @ p_anic< "Scene absorption must be nonnegative"
+  a
+}
+
+## e_mission data: M by 3 finite nonnegative linear emitted radiance.
+l:e_mission := { data ->
+  a := 3 h:r_ows data
+  n_ot '& r_/ r_avel a >= 0.0 ? @ p_anic< "Scene emission must be nonnegative"
+  a
+}
+
+## o_paqueOptics materials: v1 adapter defaults [0,1,0,0,0] per row.
+l:o_paqueOptics := { materials ->
+  m := l:m_aterials materials
+  ((t_ally m) c_at 5) r_eshape 0.0 1.0 0.0 0.0 0.0
+}
+
+## l_ens data: aperture radius >=0 and positive focus distance, scene units.
+l:l_ens := { data ->
+  n_ot (1 r_eshape 2) m_atch s_hape data ? @ p_anic< "Scene lens must have aperture and focus distance"
+  a := h:f_inite f_loat data
+  ((f_irst a) < 0.0) | (f_irst 1 d_rop a) <= 0.0 ? @ p_anic< "Scene lens requires nonnegative aperture and positive focus distance"
+  a
+}
+
+## r_ectangle data: origin,u,v rows form two finite nondegenerate triangles.
+## Winding follows u cross v; this is a finite surface, not a closed object.
+l:r_ectangle := { data ->
+  n_ot 3 3 m_atch s_hape data ? @ p_anic< "Scene rectangle requires origin,u,v rows"
+  a := h:f_inite f_loat data
+  origin := 1 s_elect a
+  u := 2 s_elect a
+  v := 3 s_elect a
+  0.0 = f_irst v:l_ength (1 3 r_eshape u) v:c_ross 1 3 r_eshape v ? @ p_anic< "Scene rectangle spans must be independent"
+  l:t_riangles 2 3 3 r_eshape origin c_at (origin + u) c_at (origin + u + v) c_at origin c_at (origin + u + v) c_at origin + v
+}
+
+## Check exact reverse edge pairing on normalized supplied coordinates.
+h:e_dge := { starts ends i ->
+  a := i s_elect starts
+  b := i s_elect ends
+  same := ('& r_/_2 starts = ((t_ally starts) c_at 3) r_eshape a) & '& r_/_2 ends = ((t_ally ends) c_at 3) r_eshape b
+  reverse := ('& r_/_2 starts = ((t_ally starts) c_at 3) r_eshape b) & '& r_/_2 ends = ((t_ally ends) c_at 3) r_eshape a
+  (1 = '+ r_/ f_loor f_loat same) & 1 = '+ r_/ f_loor f_loat reverse
+}
+
+## c_losed mesh: finite nonempty convex closed outward triangle shell.
+## Exact shared vertices, exactly one reverse edge, nonzero faces, and all
+## vertices on/inside every outward plane; normalized tolerance is 1e-10.
+l:c_losed := { mesh ->
+  a := l:t_riangles mesh
+  (t_ally a) < 4 ? @ p_anic< "Scene closed mesh requires at least four faces"
+  points := ((3 * t_ally a) c_at 3) r_eshape a
+  local := points - (s_hape points) r_eshape f_irst points
+  span := 'm_ax r_/ r_avel a_bs local
+  span <= 0.0 ? @ p_anic< "Scene closed mesh has no extent"
+  q := h:f_inite (s_hape a) r_eshape local / span
+  p := (s_hape points) r_eshape q
+  first := 1 s_elect_2 q
+  second := 2 s_elect_2 q
+  third := 3 s_elect_2 q
+  normals := (second - first) v:c_ross third - first
+  n_ot '& r_/ (v:l_ength normals) > 1e-10 ? @ p_anic< "Scene closed mesh has degenerate faces"
+  starts := first c_at second c_at third
+  ends := second c_at third c_at first
+  n_ot '& r_/ '{ i -> ((starts h:e_dge ends)_ i) } e_ach r_ange t_ally starts ? @ p_anic< "Scene closed mesh requires exactly paired reverse edges"
+  unit := v:n_ormalize normals
+  convex := '{ i ->
+    n := i s_elect unit
+    delta := p - (s_hape p) r_eshape i s_elect first
+    '& r_/ ('+ r_/_2 delta * (s_hape p) r_eshape n) <= 1e-10
+  } e_ach r_ange t_ally q
+  n_ot '& r_/ convex ? @ p_anic< "Scene closed mesh must be convex with outward winding"
+  volume := '+ r_/ first v:d_ot second v:c_ross third
+  volume <= 1e-10 ? @ p_anic< "Scene closed mesh requires positive enclosed volume"
+  a
+}
+
+## b_ox size: positive xyz full side lengths, centered closed outward mesh.
+l:b_ox := { size ->
+  n_ot (1 r_eshape 3) m_atch s_hape size ? @ p_anic< "Scene box size must be xyz"
+  s := h:f_inite f_loat size
+  n_ot '& r_/ s > 0.0 ? @ p_anic< "Scene box side lengths must be positive"
+  x := 0.5 * f_irst s
+  y := 0.5 * f_irst 1 d_rop s
+  z := f_irst 2 d_rop s
+  contour := 2 4 r_eshape (n_eg x) c_at x c_at x c_at (n_eg x) c_at (n_eg y) c_at (n_eg y) c_at y c_at y
+  l:c_losed z ex:e_xtrude contour
+}
+
+## o_ctahedron radii: positive xyz axis radii, eight outward faces.
+l:o_ctahedron := { radii ->
+  n_ot (1 r_eshape 3) m_atch s_hape radii ? @ p_anic< "Scene octahedron radii must be xyz"
+  r := h:f_inite f_loat radii
+  n_ot '& r_/ r > 0.0 ? @ p_anic< "Scene octahedron radii must be positive"
+  vertices := (6 3 r_eshape 1 0 0  -1 0 0  0 1 0  0 -1 0  0 0 1  0 0 -1) * 6 3 r_eshape r
+  indices := 1 3 5  3 2 5  2 4 5  4 1 5  3 1 6  2 3 6  4 2 6  1 4 6
+  l:c_losed 8 3 3 r_eshape indices s_elect vertices
+}
+
+## ((spheres a_pplySphereGroups groupids)_ transforms): rigid centers,
+## unchanged radii and row order. Scaling/shear/reflection matrices refuse.
+l:a_pplySphereGroups := { spheres groupids transforms ->
+  s := l:s_pheres spheres
+  m := l:t_ransforms transforms
+  ids := (t_ally m) l:i_ds groupids
+  n_ot (t_ally ids) = t_ally s ? @ p_anic< "Scene needs one group ID per sphere"
+  centers := 3 t_ake_2 s
+  moved := '{ i ->
+    group := f_irst i s_elect ids
+    r_avel (group s_elect m) v:t_ransform 1 3 r_eshape i s_elect centers
+  } m_ap r_ange t_ally s
+  flat := { @ -> 0 = t_ally moved ? 0 r_eshape 0.0; d_isclose '{ e_nclose (d_isclose _l) c_at d_isclose _r } r_/ moved } @
+  l:s_pheres o_\ (o_\ ((t_ally s) c_at 3) r_eshape flat) c_at ((1 c_at t_ally s) r_eshape 4 s_elect_2 s)
+}
+
+## e_mitters data: E by 3 by 3 finite origin,u,v rectangles, nonzero area.
+l:e_mitters := { data ->
+  a := l:t_riangles data
+  cross := (2 s_elect_2 a) v:c_ross 3 s_elect_2 a
+  n_ot '& r_/ (v:l_ength cross) > 0.0 ? @ p_anic< "Scene emitter spans must have nonzero area"
+  cosine := (v:n_ormalize 2 s_elect_2 a) v:d_ot v:n_ormalize 3 s_elect_2 a
+  n_ot '& r_/ (a_bs cosine) <= 1e-10 ? @ p_anic< "Scene emitter rectangle spans must be perpendicular"
+  a
+}
+
+## e_mitterAreas data: E positive Float rectangle areas in scene units squared.
+l:e_mitterAreas := { data ->
+  a := l:e_mitters data
+  h:f_inite v:l_ength (2 s_elect_2 a) v:c_ross 3 s_elect_2 a
+}
+
+## e_mitterNormals data: E by 3 unit normals, u cross v, one-sided emission.
+l:e_mitterNormals := { data ->
+  a := l:e_mitters data
+  v:n_ormalize (2 s_elect_2 a) v:c_ross 3 s_elect_2 a
+}
+
+## emitter e_mitterPoints square: one 3 by 3 rectangle and N by 2 unit
+## square samples to (N by 3 points, N Float uniform-area PDF 1/area).
+l:e_mitterPoints := { emitter square ->
+  n_ot 3 3 m_atch s_hape emitter ? @ p_anic< "Scene sampling requires one emitter rectangle"
+  a := l:e_mitters 1 3 3 r_eshape emitter
+  n := t_ally square
+  uv := 2 h:r_ows square
+  n_ot '& r_/ r_avel (uv >= 0.0) & uv <= 1.0 ? @ p_anic< "Scene emitter samples must lie in the unit square"
+  origin := r_avel 1 s_elect_2 a
+  u := r_avel 2 s_elect_2 a
+  v := r_avel 3 s_elect_2 a
+  points := (n r_eshape 1.0) '* t_able origin
+  offset := ((1 s_elect_2 uv) '* t_able u) + (2 s_elect_2 uv) '* t_able v
+  pdf := h:f_inite 1.0 / f_irst l:e_mitterAreas a
+  (h:f_inite points + offset, n r_eshape pdf)
+}
+
+## matrix t_ransformEmitters data: proper rigid transform of rectangle
+## origins and spans, preserving area and descriptor order. Transform the
+## matching triangle geometry by the same matrix before transport preflight.
+l:t_ransformEmitters := { matrix data ->
+  a := l:e_mitters data
+  n := t_ally a
+  origin := 1 s_elect_2 a
+  moved := matrix v:t_ransform origin
+  u := (matrix v:t_ransform origin + 2 s_elect_2 a) - moved
+  v := (matrix v:t_ransform origin + 3 s_elect_2 a) - moved
+  boxes := '{ i -> 3 3 r_eshape (i s_elect moved) c_at (i s_elect u) c_at i s_elect v } m_ap r_ange n
+  flat := { @ -> n = 0 ? 0 r_eshape 0.0; r_avel d_isclose '{ e_nclose (r_avel d_isclose _l) c_at r_avel d_isclose _r } r_/ boxes } @
+  l:e_mitters (n c_at 3 3) r_eshape flat
+}

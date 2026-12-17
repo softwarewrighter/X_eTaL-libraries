@@ -24,7 +24,7 @@ may be whole columns.
 | Macro | Call | Writes |
 | ----- | ---- | ------ |
 | `tg:e_num<` | `@ tg:e_num< "Color: black red green"` | a constant per choice, its code its position: `BLACK := 1`, `RED := 2`, `GREEN := 3`; and the names by code, `COLOR := "black" "red" "green"` |
-| `tg:p_arts<` | `@ tg:p_arts< "State: w m v k"` | the tag `STATE := "State"`; the constructor `u:s_tate`; the test `u:s_tate?`; per part a getter (`u:s_tateW`) and a setter (`u:s_etStateW`); `u:s_tateRows` |
+| `tg:p_arts<` | `@ tg:p_arts< "State: w m v k"` | the tag `STATE := "State"`; the constructor `u:s_tate`; the test `u:s_tate?`; per part a getter (`u:s_tateW`), a setter (`u:s_etStateW`) and a lens (`stateW`); `u:s_tateRows` |
 
 ### Choices: e_num<
 
@@ -56,10 +56,15 @@ part is a tag naming the kind, then the parts. It writes:
 | `u:s_tate? s` | tuple of 5 `-> Bool` | whether `s` is tagged State |
 | `u:s_tateW s` | tuple of 5 `-> a` | part `w` (a getter per part) |
 | `x u:s_etStateW s` | `a -> (Char, a, b, c, d) -> (Char, a, b, c, d)` | `s` with part `w` replaced by `x`, of the same type (a setter per part) |
+| `stateW` | the types of the two above, as a pair | part `w`'s lens, `('u:s_tateW, 'u:s_etStateW)`, for the [Lens](../../Lens/docs/README.md) library |
 | `i u:s_tateRows s` | `Int -> ... -> ...` | the items `i` of every part, when the parts are columns |
 
 A getter is the kind's name with the part's name in capitals after
-it; a setter is `u:s_et`, the kind, the part. Kinds are a capital
+it; a setter is `u:s_et`, the kind, the part;
+a lens is the getter's name as a plain name. Lenses compose, so
+`orderLines le:i_n (le:a_t 2) le:i_n lineCount` is the count of an
+order's second line; a program that does not import Lens may ignore
+them. Kinds are a capital
 letter then letters or digits; parts are lowercase.
 
 From `../tests/basics.xtl`:

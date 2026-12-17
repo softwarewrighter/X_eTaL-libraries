@@ -116,6 +116,18 @@ asks-upstream ref="HEAD":
 spelling:
     @scripts/check-spelling.py
 
+# Render a lossless offline antialiased preview; resume verified chunks automatically
+presentation-scene scene *args:
+    scripts/presentation-scenes.py "$@"
+
+# Validate recorded presentation images and provenance (no large rerender)
+check-presentations *args:
+    scripts/check-presentations.py "$@"
+
+# Check the initial desktop/mobile scene views through a local ChromeDriver
+browser-scenes *args:
+    scripts/check-scene-pages.py "$@"
+
 # The full pre-commit gate
 gate:
     scripts/gate.sh
@@ -127,3 +139,23 @@ status:
 # Open the saga plan
 plan:
     @cat docs/plan.md
+
+# Unshaded glyph/word readability from the exported meshes, at zero and modest rotation
+glyph-preview:
+    scripts/glyph-preview.sh
+
+# Render actual color scenes to work/scene-previews (SVG; PNG when available)
+scene-previews:
+    scripts/scene-previews.sh
+
+# Record those exact renderer pictures as instant live-demo previews
+record-scenes:
+    scripts/scene-previews.sh --record
+
+# The never-deferred checks: no build warning and clippy -D warnings, every Cargo workspace or those under the directories named (docs/toolchain.md)
+warnings *dirs:
+    scripts/check-warnings.sh {{dirs}}
+
+# After rustup update: move rust-toolchain.toml to the new stable (or VERSION) and run the warning check
+toolchain-bump *version:
+    scripts/toolchain-bump.sh {{version}}

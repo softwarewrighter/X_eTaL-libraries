@@ -1,0 +1,142 @@
+#!/usr/bin/env xetal
+## An order to correct: a customer, an address and a list of lines, each
+## a name, a count and a price. Every correction names the path to the
+## part once, as a lens, and gives a new order; the old one stays.
+## Tags writes the lens of each named part (orderLines, linePrice, ...).
+## Run with "just demo Lens order".
+
+"le:" u_se< "Lens"
+"tg:" u_se< "Tags"
+"f:" u_se< "Format"
+"t:" u_se< "Strings"
+ORDER := "Order"
+u:o_rder := { (customer, address, lines) -> (ORDER, customer, address, lines) }
+u:o_rder? := { (g1:tag, _, _, _) -> g1:tag m_atch ORDER }
+u:o_rderCustomer := { (g1:tag, g2:part, _, _) ->
+  n_ot g1:tag m_atch ORDER ? "wrong-kind" []S_IGNAL "expected a Order"
+  g2:part
+}
+u:o_rderAddress := { (g1:tag, _, g2:part, _) ->
+  n_ot g1:tag m_atch ORDER ? "wrong-kind" []S_IGNAL "expected a Order"
+  g2:part
+}
+u:o_rderLines := { (g1:tag, _, _, g2:part) ->
+  n_ot g1:tag m_atch ORDER ? "wrong-kind" []S_IGNAL "expected a Order"
+  g2:part
+}
+u:s_etOrderCustomer := { g3:new (g1:tag, customer, address, lines) ->
+  n_ot g1:tag m_atch ORDER ? "wrong-kind" []S_IGNAL "expected a Order"
+  _ := g3:new m_atch customer
+  (g1:tag, g3:new, address, lines)
+}
+u:s_etOrderAddress := { g3:new (g1:tag, customer, address, lines) ->
+  n_ot g1:tag m_atch ORDER ? "wrong-kind" []S_IGNAL "expected a Order"
+  _ := g3:new m_atch address
+  (g1:tag, customer, g3:new, lines)
+}
+u:s_etOrderLines := { g3:new (g1:tag, customer, address, lines) ->
+  n_ot g1:tag m_atch ORDER ? "wrong-kind" []S_IGNAL "expected a Order"
+  _ := g3:new m_atch lines
+  (g1:tag, customer, address, g3:new)
+}
+orderCustomer := ('u:o_rderCustomer, 'u:s_etOrderCustomer)
+orderAddress := ('u:o_rderAddress, 'u:s_etOrderAddress)
+orderLines := ('u:o_rderLines, 'u:s_etOrderLines)
+u:o_rderRows := { g4:which (g1:tag, customer, address, lines) ->
+  (g1:tag, g4:which s_elect customer, g4:which s_elect address, g4:which s_elect
+    lines)
+}
+ADDRESS := "Address"
+u:a_ddress := { (street, city) -> (ADDRESS, street, city) }
+u:a_ddress? := { (g5:tag, _, _) -> g5:tag m_atch ADDRESS }
+u:a_ddressStreet := { (g5:tag, g6:part, _) ->
+  n_ot g5:tag m_atch ADDRESS ? "wrong-kind" []S_IGNAL "expected a Address"
+  g6:part
+}
+u:a_ddressCity := { (g5:tag, _, g6:part) ->
+  n_ot g5:tag m_atch ADDRESS ? "wrong-kind" []S_IGNAL "expected a Address"
+  g6:part
+}
+u:s_etAddressStreet := { g7:new (g5:tag, street, city) ->
+  n_ot g5:tag m_atch ADDRESS ? "wrong-kind" []S_IGNAL "expected a Address"
+  _ := g7:new m_atch street
+  (g5:tag, g7:new, city)
+}
+u:s_etAddressCity := { g7:new (g5:tag, street, city) ->
+  n_ot g5:tag m_atch ADDRESS ? "wrong-kind" []S_IGNAL "expected a Address"
+  _ := g7:new m_atch city
+  (g5:tag, street, g7:new)
+}
+addressStreet := ('u:a_ddressStreet, 'u:s_etAddressStreet)
+addressCity := ('u:a_ddressCity, 'u:s_etAddressCity)
+u:a_ddressRows := { g8:which (g5:tag, street, city) ->
+  (g5:tag, g8:which s_elect street, g8:which s_elect city)
+}
+LINE := "Line"
+u:l_ine := { (name, count, price) -> (LINE, name, count, price) }
+u:l_ine? := { (g9:tag, _, _, _) -> g9:tag m_atch LINE }
+u:l_ineName := { (g9:tag, g10:part, _, _) ->
+  n_ot g9:tag m_atch LINE ? "wrong-kind" []S_IGNAL "expected a Line"
+  g10:part
+}
+u:l_ineCount := { (g9:tag, _, g10:part, _) ->
+  n_ot g9:tag m_atch LINE ? "wrong-kind" []S_IGNAL "expected a Line"
+  g10:part
+}
+u:l_inePrice := { (g9:tag, _, _, g10:part) ->
+  n_ot g9:tag m_atch LINE ? "wrong-kind" []S_IGNAL "expected a Line"
+  g10:part
+}
+u:s_etLineName := { g11:new (g9:tag, name, count, price) ->
+  n_ot g9:tag m_atch LINE ? "wrong-kind" []S_IGNAL "expected a Line"
+  _ := g11:new m_atch name
+  (g9:tag, g11:new, count, price)
+}
+u:s_etLineCount := { g11:new (g9:tag, name, count, price) ->
+  n_ot g9:tag m_atch LINE ? "wrong-kind" []S_IGNAL "expected a Line"
+  _ := g11:new m_atch count
+  (g9:tag, name, g11:new, price)
+}
+u:s_etLinePrice := { g11:new (g9:tag, name, count, price) ->
+  n_ot g9:tag m_atch LINE ? "wrong-kind" []S_IGNAL "expected a Line"
+  _ := g11:new m_atch price
+  (g9:tag, name, count, g11:new)
+}
+lineName := ('u:l_ineName, 'u:s_etLineName)
+lineCount := ('u:l_ineCount, 'u:s_etLineCount)
+linePrice := ('u:l_inePrice, 'u:s_etLinePrice)
+u:l_ineRows := { g12:which (g9:tag, name, count, price) ->
+  (g9:tag, g12:which s_elect name, g12:which s_elect count, g12:which s_elect
+    price)
+}
+
+pens := u:l_ine ("pens", 12, 1.5)
+ink := u:l_ine ("ink", 2, 8.0)
+paper := u:l_ine ("paper", 5, 4.0)
+order := u:o_rder ("Ann", u:a_ddress ("12 Elm St", "Salem"), (e_nclose pens) c_at (e_nclose ink) c_at e_nclose paper)
+
+# The paths, each written once.
+city := orderAddress le:i_n addressCity
+names := orderLines le:i_n le:e_veryBox lineName
+counts := orderLines le:i_n le:e_very lineCount
+prices := orderLines le:i_n le:e_very linePrice
+inkCount := orderLines le:i_n (le:a_t 2) le:i_n lineCount
+
+## u:t_otal o: the order's total, from whole arrays of counts and prices.
+u:t_otal := { o -> '+ r_/ (f_loat counts le:g_et o) * prices le:g_et o }
+## u:s_how o: the order in one line.
+u:s_how := { o ->
+  each := (counts le:g_et o) '{ k n -> e_nclose (f_ormat k) c_at " " c_at d_isclose n } e_ach names le:g_et o
+  (u:o_rderCustomer o) c_at ", " c_at (city le:g_et o) c_at ": " c_at (", " t:j_oin each) c_at ", total " c_at d_isclose f_irst 2 f:f_ixed u:t_otal o
+}
+
+u:s_how order
+moved := (city le:p_ut "Boston")_ order                      # a part of a part
+u:s_how moved
+more := (inkCount le:o_ver '{ c -> c + 1 })_ moved           # one more ink, the second line
+u:s_how more
+sale := (prices le:o_ver '{ p -> p * 0.9 })_ more            # a tenth off every price
+prices le:g_et sale
+u:s_how sale
+u:s_how order                                                # the first order, as it was
+

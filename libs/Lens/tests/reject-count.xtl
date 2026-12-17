@@ -1,0 +1,5 @@
+#!/usr/bin/env xetal
+# e_very takes one new part per item (or one for all): three for two is refused.
+"le:" u_se< "Lens"
+count := ('{ (_, c) -> c }, '{ v (n, _) -> (n, v) })
+((le:e_very count) le:p_ut 1 2 3)_ (e_nclose ("pen", 2)) c_at e_nclose ("ink", 5)

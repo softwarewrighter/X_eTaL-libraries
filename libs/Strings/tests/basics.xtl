@@ -9,6 +9,13 @@ t:l_ower "Hello, World 42"
 t:w_ords "  the quick  brown fox "
 t_ally t:w_ords "   "
 t:s_queeze "  the quick  brown fox "
+t:u_nwords t:w_ords "  the quick  brown fox "
+t:u_nwords "one" "two" "three"
+"[" c_at (t:u_nwords e_nclose "solo") c_at "]"
+"[" c_at (t:u_nwords t:w_ords "   ") c_at "]"      # no words: the empty string
+d_isplay t:u_nwords t:w_ords "   "           # a Char empty (a plain line), not the numeric one (ask X23)
+t_ally t:w_ords "one" c_at ([]U_CHAR 13) c_at "\ntwo" c_at ([]U_CHAR 11 12) c_at "three"   # CR, VT, FF are blanks too
+"[" c_at (t:t_rim "crlf" c_at ([]U_CHAR 13) c_at "\n") c_at "]"
 "[" c_at (8 t:p_adLeft "abc") c_at "]"
 "[" c_at (8 t:p_adRight "abc") c_at "]"
 "[" c_at (8 t:c_enter "abc") c_at "]"

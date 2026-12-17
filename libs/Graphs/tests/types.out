@@ -1,4 +1,4 @@
-l:a_djacency : (Num a, Truthy a) => Int -> Int -> a
+l:a_djacency : Int -> Int -> Int
 l:w_eighted : Int -> Int -> Int
 l:u_ndirected : (Truthy a, Truthy b) => a -> b
 l:o_utDegree : Num a => a -> a

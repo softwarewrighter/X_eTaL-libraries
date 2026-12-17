@@ -82,11 +82,13 @@ Aliases are recommendations: the alias is the importer's choice.
 | Strings | `t:` | case, trim, words, split and join, starts/ends/contains, find, replace, pad, repeat | J strings addon, BQN `strings.bqn`, dfns `ss`, `words`, `dlb`/`dtb` | 1 |
 | Equations | `e:` | sums as printed in papers: the CNN layer's cross-correlation (`e:c_orrelate`), then the equation macros `e:e_q<`, `e:t_ex<`, `e:b_oth<` | the textbook cross-correlation of CNN layers; X_eTaL `docs/spatial.md` (D154) | 12 |
 | Parsing | `pa:` | total parsers for macro authors (split outside brackets, groups, chains, bindings, functions applied, references, a whole-text check), each using all of its text or refusing the call | Equations' own helpers, generalized; X_eTaL `docs/type-check-macros.md` approach 9 | 13 |
+| Args | `ar:` | a program's arguments, the words X_eTaL gives as `[]ARGS`: `f_lag?`, `h_elp?`, `v_alue` (`-n 5` or `-n=5`), `o_r` (a default), `c_ount` (head's `-N`), `r_est` (the operands, everything after `--`) | the common Unix and GNU conventions; X_eTaL QD10 | built (2026-12-02) |
+| Lens | `le:` | a path to one part of a nested value, as a pair (getter, setter) that composes: `g_et`, `p_ut`, `o_ver`, `i_n`, and the lenses `a_t`, `c_ells`, `e_very`, `e_veryBox`; `tg:p_arts<` writes one per named part | Foster et al. 2005; Haskell's `view`, `set`, `over`; a prototype by X_eTaL's agent | built (2026-12-16) |
 | Sets | `se:` | union, intersection, difference, symmetric difference, subset and equality as sets, counts of each item | APL idioms, dfns | 2 |
 | Numbers | `n:` | gcd, lcm, primes (sieve), prime?, factors, divisors, digits, integer square root, Fibonacci | dfns `gcd`, `sieve`, `factors`, `pco` ideas | 2 |
 | Combinatorics | `cb:` | factorial, binomial, combinations (dfns `cmat`), permutations (`pmat`), subsets by `e_ncode`, Cartesian product | dfns `cmat`, `pmat`, APL2 idioms | 2 |
 | Lists | `li:` | differences, moving windows and averages, run-length encoding, counts, interleave, binary search, rotate-to, chunks | dfns `bsearch`, APL idioms, X_eTaL classics | 2 |
-| Matrix | `mx:` | transpose (until the built-in lands), identity, diagonal, trace, matrix product, determinant, inverse and solve (Gauss-Jordan) | APL2 `domino` behavior, dfns | 2 |
+| Matrix | `mx:` | identity, diagonal, trace, products, determinant, inverse/solve, bases/projection, symmetric eigen/SVD, rank-k approximation and principal angles | APL2 domino behavior and original numerical algorithms | 2; 27 (done, X_eTaL-fine-tuning FL2/FL3) |
 | Random | `r:` | shuffle, deal (k of n without repeats), choice, uniform and normal floats | APL `?` deal, BQN `random.bqn` | 2 |
 | Format | `f:` | fixed decimals, padded columns, a text table from a matrix, thousands separators | APL dyadic format behavior | 3 |
 | Plot | `p:` | text charts: horizontal bars, sparkline, histogram, scatter on a character grid | APL PLOT workspace ideas | 3 |
@@ -95,7 +97,7 @@ Aliases are recommendations: the alias is the importer's choice.
 | Graphs | `g:` | adjacency matrices: degrees, reachability (Warshall), shortest paths (min-plus product), BFS levels, components | X_eTaL classics (graphs by inner product) | 3 |
 | Bits | `b:` | to and from binary, popcount, xor, shifts and masks by `e_ncode`/`d_ecode` | APL idioms | 3 |
 | Dates, Polynomials, Graphs (`.xtlm` beside each) | `d:`, `pl:`, `g:` | `d:d_ate<` (date literals checked at compile time), `pl:p_oly<` (maths notation compiled), `g:g_raph<` (a graph's node names defined): domain macros where a function cannot do the job (docs/macros.md) | research.txt; the user's rule (saga 7) | built; ship with X1 |
-| Tags (`.xtlm` only) | `tg:` | `tg:e_num<` (constants for choices, codes that index tables) and `tg:p_arts<` (a tagged tuple's constructor, test, getters, setters and rows): records and enumerations by macro and naming convention, no new language (the user, 2026-10-10; X_eTaL docs/adt.md) | Julia `@enum`, Erlang tagged tuples, TypeScript discriminated unions, APL inverted tables | built (2026-10-10) |
+| Tags (`.xtlm` only) | `tg:` | `tg:e_num<` (constants for choices, codes that index tables) and `tg:p_arts<` (a tagged tuple's constructor, test, getters, setters, lenses and rows): records and enumerations by macro and naming convention, no new language (the user, 2026-10-10; X_eTaL docs/adt.md) | Julia `@enum`, Erlang tagged tuples, TypeScript discriminated unions, APL inverted tables | built (2026-10-10) |
 | Test (`.xtlm`) | `test:` | `test:e_xpect<` and test blocks expanding to Check calls, so a test reads as the code it checks (research.txt's `test:...<`) | research.txt | 4 (blocked) |
 | Trig | `tr:` | what the builtins leave out in closed form: `t_an`, `a_sin`, `a_cos`, `a_tan2`, the hyperbolics, `d_egrees`/`r_adians`, `h_ypot` | X_eTaL-ML docs/xetal-libraries-asks.md E4 | 18 (done) |
 | Special | `sp:` | functions with no closed form: `e_rf`/`e_rfc`, `g_amma`/`l_gamma`, `b_eta`, the standard normal CDF and quantile | X_eTaL-ML docs/xetal-libraries-asks.md E5; Abramowitz and Stegun, Lanczos | 19 (planned) |
@@ -173,6 +175,19 @@ it stood then:
 
 ## Planned work
 
+- **Args: a program's arguments (built 2026-12-02, the user).** Proposed
+  as Flags the same day, then built as Args (`libs/Args`, `ar:`), the
+  name the user used: plain functions over a list of words, as X_eTaL
+  gives a program's arguments (`[]ARGS`, QD10, step 248, 27387883):
+  `f_lag?`, `h_elp?`, `v_alue` (`-n 5` and `-n=5`), `o_r` (a default),
+  `c_ount` (head's `-N`), `r_est` (the operands; options are read only
+  before `--`). Tested with written-out lists, so it runs at the
+  current pin; its demo will read `[]ARGS` itself once `XETAL_COMMIT`
+  moves past 27387883 (`just bump`). Left open: bundled short flags
+  (`-abc`), repeated options, and a usage text from a spec. A macro
+  declaring the options as named definitions would pass the macro
+  rule, and waits until programs use these functions.
+
 Asked by the blog's agent (2026-10-19, writing about continuous
 equations; relayed by X_eTaL's local session):
 
@@ -233,6 +248,18 @@ At the same time XETAL_COMMIT moved to X_eTaL main (the user's choice)
 and every library's private helpers were written `h:` (X_eTaL PN2,
 `xetal migrate`).
 
+2026-12-12, two speed asks, each one step of the matrix-subspaces
+saga taken ahead of its current step 019:
+
+- X_eTaL-WSP's L1 (its `docs/asks.md`; step 023): Random's Philox on
+  X_eTaL's built-in `b_itXor`, which landed for this repo's ask X24;
+  32,000 draws 6.21 s to 0.41 s. Bits' and, or and xor wrap the
+  built-ins too.
+- X_eTaL-data-structures' XL1 (its `docs/xetal-libraries-asks.md`;
+  step 024): Numbers' `g_cd` (and `l_cm`) runs Euclid on every pair at
+  once; 128,000 pairs 1.61 s to 0.24 s. Its Rational can drop its
+  private copy.
+
 ## Saga 12 -- equations (done, archived)
 
 The user (2026-10-16): the spatial-equations library moves here from
@@ -267,6 +294,114 @@ X_eTaL-Math repository may take this library over.
 | 4 | equations-lowering | `e:e_q<`: coordinate grids, a gather per array reference by Horner's rule with a bounds check per axis (`error[index]` naming the array, axis, index and expression), one reduction per sum; fresh names by `[]G_ENSYM`; equal to the oracle on A, B and C; `xetal expand` goldens |
 | 5 | equations-latex | `e:t_ex<` and `e:b_oth<` from the same parse; LaTeX goldens; the library's README, docs page, a demo (the CNN layer), the catalog row; publish |
 | 6 | equations-notation | Done (2026-10-17, decided with the user after the blog's #11 found three silent wrong answers): one grammar read three ways (value, LaTeX, a reprint compared with the text at every call); sums as parenthesized terms of a larger expression, `prod` `max` `min`, the functions `exp log sqrt abs max min`, `^`; a differential test against Python and a catalog of ten ML equations checked against plain X_eTaL |
+
+## Saga 27 -- matrix-subspaces (done)
+
+`../X_eTaL-fine-tuning/docs/xetal-libraries-asks.md` FL2 and FL3
+(filed 2026-11-05 for its LoRA lessons: lora-vs-fa projects each
+learned update onto the frozen A's row space and compares it with the
+Eckart-Young optimum; its Saga 3 measures angles between subspaces).
+Both go into Matrix (`mx:`), one saga, because FL3's principal angles
+are the singular values FL2 asks for. Taken ahead of Sagas 19-25 by
+the user (2026-11-05). Every iteration has a stated tolerance and a
+stated cap on its sweeps; every result is checked against a matrix
+built with known values (a rotation times a known diagonal), not only
+against itself.
+
+FL3's workaround, `M '+ '* i_nner (o_\ B) '+ '* i_nner (mx:i_nverse B
+'+ '* i_nner o_\ B) '+ '* i_nner B`, is right but inverts `B B'`,
+which loses digits as B's rows approach dependence; the library
+projects through an orthonormal basis instead (`M Q' Q`), and its test
+shows the difference on a nearly dependent B. FL2's workaround, power
+iteration with deflation on `M' M`, squares the condition number; the
+library's SVD is one-sided Jacobi on M itself.
+
+| Step | Slug | Content |
+| ---- | ---- | ------- |
+| 1 (done) | subspace-basis | at saga start `just upstream`; `mx:o_rthonormal B`: an orthonormal basis of B's rows by modified Gram-Schmidt (twice, for orthogonality to the last digits), dropping a row whose remainder is below a stated relative tolerance, so the result has as many rows as B's rank; `mx:r_ank B` its count (X_eTaL-ML's `lo:r_ank` keeps only that); tests on independent, dependent and nearly dependent rows, `Q Q'` against the identity |
+| 2 (done) | subspace-projection | `B mx:p_roject M` (each row of M projected onto the span of B's rows, through `mx:o_rthonormal`), `B mx:r_emainder M` (M minus it, orthogonal to every row of B), and the change of basis, `B mx:c_oordinates M` (each row's coordinates in B's rows, B independent: solved, so B need not be orthonormal); tests: idempotence, the remainder orthogonal to B, project + remainder = M, FL3's own workaround as a differential test where B is well conditioned and its loss shown where B is not |
+| 3 (done) | symmetric-eigen | `mx:e_igenvalues S` and `mx:e_igenvectors S` (cyclic Jacobi on a symmetric S, descending values, vectors as rows, signs fixed by a stated rule so goldens are stable); a non-symmetric S refused with `p_anic<`, not quietly symmetrized; the tolerance and sweep cap on the page; tests against `R D R'` with known D and R, `S v = lambda v` for each pair, repeated eigenvalues; whether one tuple-returning export reads better than two is decided here (the user's rule: currying unless a tuple reads better) |
+| 4 (done) | svd-truncate | `mx:s_ingular M` (singular values, descending, by one-sided Jacobi on M) and `k mx:t_runcate M` (the best rank-k approximation, Eckart-Young), with the factors behind them exported if the lessons need them (`mx:s_vd`: U, s, V); tests against `U diag(s) V'` built with known values, the rank-k error equal to the dropped singular values (Frobenius and spectral), a rank-deficient M, a wide and a tall M |
+| 5 (done) | principal-angles-ship | `A mx:a_ngles B`: the principal angles between the row spaces of A and B, from SVD cosines and principal-direction residual sines (radians, ascending; built-in atan half-angle form, with row scaling and a stated 1e-10 rank tolerance); tests: equal spaces (all 0), orthogonal ones (pi/2), a known rotation; then ship: Matrix's docs page (every new export, accuracy and limits), a demo (a LoRA-sized toy: a learned update projected onto a frozen basis, its best rank-k, and the angle between the two), the catalog row, `CHANGES.md`; the peer's ledger is that repository's to update |
+
+## Saga 26 -- equations-symbols (done)
+
+`../X_eTaL-fine-tuning/docs/xetal-libraries-asks.md` FL1 (filed
+2026-11-05): Equations' LaTeX (`e:t_ex<`, and X_eTaL-ML's
+`flow:m_ath<` through it) does not mark the symbols it draws, so a
+page cannot tell which glyphs are `A`, `x` or `s` and cannot highlight
+a symbol together with its matrix. Asked: an option of the macro (no
+new syntax) wrapping each array reference and each named scalar in a
+class naming it, as KaTeX's `\htmlClass{sym sym-A}{A_{k,j}}`. Its
+workaround wraps names in the LaTeX by text, with a test that fails
+loudly when the spelling changes. Needed by its lora-lab Saga 1 step
+3, so taken first (the user, 2026-11-05). The macro already parses
+every symbol, so the classes come from the same parse as the LaTeX,
+never from the text.
+
+| Step | Slug | Content |
+| ---- | ---- | ------- |
+| 1 (done) | symbols-design | at saga start `just upstream`; decide, and record here: the option's form (a new export beside `e:t_ex<`, such as `e:t_exSymbols<`, or a word in the existing left argument; never new syntax), the class names (`sym sym-NAME`; what a name a CSS class cannot hold becomes), what is wrapped (an array reference with its subscripts; a named scalar; not an index, a bound variable or a function name -- or yes, decided here), that `\htmlClass` needs KaTeX's `trust` (so `scripts/check-latex.sh` and the site's KaTeX need it for these goldens only); goldens first, failing |
+| 2 (done) | symbols-latex | the option implemented in `Equations.xtlm` from the parse `e:t_ex<` already makes (`e:b_oth<` too, if decided); every equation in the catalog and the CNN demo through it, each symbol found once per occurrence; the plain `e:t_ex<` output unchanged, byte for byte (every existing LaTeX golden passes without a rebase) |
+| 3 (done) | symbols-ship | the docs page (the option, the class names, the KaTeX `trust` note), a demo whose page highlights a symbol (or the LaTeX golden that a page would use), `CHANGES.md`; the peer's workaround can then go, at its next re-pin |
+
+Design (step 1, 2026-11-05):
+
+- **The form.** A new macro beside `e:t_ex<`, `e:t_exSymbols<`, with
+  the same two arguments and the same LaTeX, each symbol wrapped. The
+  plain `e:t_ex<` (and so what `e:e_q<` and `e:b_oth<` draw) is
+  unchanged byte for byte. No word in the left argument: its grammar
+  stays as it is. `e:b_oth<`, `e:c_onvolveTex<` and
+  `e:c_orrelateTex<` get no marked variant until someone asks; a page
+  that wants the value and the marked LaTeX calls `e:e_q<` and
+  `e:t_exSymbols<`.
+- **The classes.** `\htmlClass{sym sym-NAME}{...}`, as the ask writes
+  it: `sym` for every symbol, `sym-NAME` naming it, NAME as written in
+  the equation (a Greek letter by its word: `sym-tau`, `sym-Phi`).
+  Equation names are letters and digits starting with a letter, which
+  is always a valid CSS class, so nothing is escaped. Case is kept:
+  `sym-W` and `sym-w` are different symbols, as they are in the
+  equation.
+- **What is wrapped.** What the caller supplies, which a page can pair
+  with a matrix or a value: the result on the left, with its
+  subscripts (`\htmlClass{sym sym-Y}{Y_{o,h,w}}`, or `L`); every array
+  reference, with its subscripts (`\htmlClass{sym sym-W}{W_{i,j}}`);
+  every named scalar, in a body or in a range bound (`M`, `T`, `Kh`,
+  `\alpha`). Not wrapped: indices, free or bound, bare or in a
+  subscript (`i`, `j`, `t`, `c`); an integral's variable; `prev`;
+  function names; numbers; operators. Indices are not data, and
+  wrapping them would put a class inside every subscript.
+  The `idx` and `idx-NAME` classes are reserved for indices (decided
+  with the user, 2026-11-05): not given now, so a later saga can add
+  them without changing what any page selects on (`sym`). That saga
+  decides one letter bound by two sums, free against bound, and an
+  index inside a subscript expression such as `h+r`.
+- **KaTeX.** `\htmlClass` renders only with `trust` allowing it and
+  `strict` not refusing `htmlExtension` (KaTeX 0.18.10, the version
+  the site loads: `strict: 'error'` refuses it even when trusted). The
+  options are `trust: (c) => c.command === '\\htmlClass'` and
+  `strict: (code) => code === 'htmlExtension' ? 'ignore' : 'error'`.
+  KaTeX draws other untrusted commands (`\href`, `\htmlId`) in red
+  rather than throwing, so `scripts/check-latex.sh` also refuses any
+  `\html...`, `\href` or `\url` other than `\htmlClass` by name. A
+  page drawing these strings needs the same options (the site's
+  `math.rs`, step 3).
+- **Expected output.** Checked through KaTeX with those options; step
+  2's goldens:
+
+  ```
+  "y[i] | N" e:t_exSymbols< "(sum j:=0..M-1 | W[i,j] * x[j]) + b[i]"
+  \htmlClass{sym sym-y}{y_{i}} = \left(\sum_{j=0}^{\htmlClass{sym sym-M}{M} - 1} \htmlClass{sym sym-W}{W_{i,j}} \, \htmlClass{sym sym-x}{x_{j}}\right) + \htmlClass{sym sym-b}{b_{i}}
+  "L[] | " e:t_exSymbols< "sum t:=1..T | alpha * exp(-t / tau) * r[t]"
+  \htmlClass{sym sym-L}{L} = \sum_{t=1}^{\htmlClass{sym sym-T}{T}} \htmlClass{sym sym-alpha}{\alpha} \, \exp(-\frac{t}{\htmlClass{sym sym-tau}{\tau}}) \, \htmlClass{sym sym-r}{r_{t}}
+  "z[] | " e:t_exSymbols< "integral tau:=0..1 by simpson 64 | exp(tau)"
+  \htmlClass{sym sym-z}{z} = \int_{0}^{1} \exp(\tau) \, d\tau
+  ```
+
+  The plan said "goldens first, failing". A failing golden cannot be
+  committed under the gate, so these expected strings are the
+  failing-first record, and step 2 commits them as goldens with the
+  code that makes them pass.
 
 ## Saga 25 -- latex-in (planned)
 
@@ -588,6 +723,11 @@ start-here, control-ready, release-3 (a tagged compatible snapshot).
 | Csv | splitting lines into fields, columns to numbers, a table back to text |
 | Search | sorted search, merge, top-k, ranking |
 | Geometry | points, distances, polygons' areas and centroids, rotations as matrices |
+| Vector3 | `v:` | batched 3D vectors, safe normalization and rigid transforms | standard Euclidean and homogeneous-transform equations | GPU RL1 |
+| RayTrace | `rt:` | triangle/sphere geometry, stable mixed IDs, opaque lighting/shadows and one reflection | Moller-Trumbore, Lambertian and sRGB equations, reimplemented | GPU RL4 |
+| Extrusion | `ex:` | validated simple polygon triangulation, symmetric outward meshes, original glyphs and named geometry macro | ear clipping, reimplemented; original MIT glyph coordinates | GPU RL2 |
+| Scene | `sc:` | explicit v1/v2 scene arrays, closed solids, spheres and rigid groups | original composition of Extrusion, Vector3, Matrix and RayTrace | GPU RL3 |
+| Glass | `gl:` | bounded sampled dielectric transport with explicit object media and absorption | original Snell/Fresnel/Beer-Lambert arrays; Scene/RayTrace composition | GPU RL5 |
 
 ## Saga 11 -- xetal-0.1.0 (done, archived; release 0.5.0)
 
@@ -797,3 +937,386 @@ here, the domain macros built, the asks they raised).
 - A library that turns out to belong in X_eTaL's standard libraries
   (or a function that should be a built-in) is proposed as an ask,
   not moved silently.
+
+
+## GPU ray libraries (2026-11-06, user priority)
+
+Requests RL1-RL4 in `../X_eTaL-gpu/docs/xetal-libraries-ask.md` are
+accepted for implementation here. Order: RL1 Vector3, RL4 diagnostic
+renderer (including shadows and one reflection bounce), RL2 extrusion
+and original glyphs, RL3 scene constructors and scene DSL. These steps
+preempt the remaining Matrix shipping step; that step stays queued.
+GPU lowering, device validation, image encoding and benchmark harnesses
+remain the consumer's responsibility. No sibling ledger is edited here.
+
+RL1 delivers Vector3 as a 3D companion, preserving Geometry's 2D
+layout and reusing Matrix products. Ordinary functions suffice; no macro
+is warranted. The subsequent geometry macro must earn its place through
+named bindings and early diagnostics, rather than constant folding alone.
+
+### Accepted v1 numeric contract
+
+Adopt the GPU request's proposed v1 contract without changes. Float
+arrays use right-handed xyz, y up, radians, and N by 3 point rows.
+Rigid matrices act on column vectors; homogeneous rows multiply their
+transpose. Positive pi/2 about y sends (1,0,0) to (0,0,-1).
+
+| Array | Shape and meaning |
+| ----- | ----------------- |
+| triangles | T by 3 by 3 Float: triangle, vertex, xyz; declaration order |
+| materialids | T Int: one-based material row |
+| groupids | T Int: one-based transform group |
+| materials | M by 4 Float: linear RGB and reflection weight, each 0..1 |
+| transforms | G by 4 by 4 Float: row-major rigid matrices |
+| pivots | G by 3 Float: local pivots in scene units |
+| camera | 10 Float: eye xyz, target xyz, up xyz, vertical fov radians |
+| lights | L by 6 Float: point-light position xyz and linear RGB intensity |
+
+Group row 1 is reserved identity. Names are compile-time metadata;
+IDs remain Int, separate from masks, distances and colors. Mesh normals
+come from transformed edges with outward winding documented by extrusion.
+Resolution, near/far clipping, sampling and bounce count are separate
+render parameters. Backend, precision and scheduling stay outside scene
+semantics. RL2 and RL3 must produce this same contract. No language pin
+change is required for RL1 (abdd371d). The legacy upstream summary was
+run; its heuristic yes/no table is not evidence against the pinned
+language's working features.
+
+
+### RL4 delivery and glass follow-ons (2026-11-06)
+
+RayTrace delivers the v1 opaque diagnostic renderer: pinhole pixel rays,
+Moller-Trumbore t/u/v rows, separate Int validity/nearest arrays, geometric
+and incident-facing normals, point-light Lambertian shading, opaque hard
+shadows, exactly one reflection, and shared exposed/clipped sRGB display
+conversion. The mesh is world-space; Vector3 transforms remain ordinary
+functions outside tracing. The caller supplies bounded pixel/ray chunks.
+A T-step primitive sweep uses O(N) candidate storage and preserves exact
+first-declaration ties; no full pixel-by-triangle matrix is needed.
+The deterministic raw-pixel diagnostic has two hand-authored materials;
+no extrusion or scene macro is needed to validate the renderer.
+
+The GPU ledger's new RL5-RL7 and glass-scene plan were reviewed. Accept
+these as compatible follow-on work, preserving RL1-RL4 and all opaque v1
+arrays. After the already queued work, implement RL6 geometry/v2 contract,
+then RL5 transport, then RL7 lens/emitter sampling. The explicit v2 schema
+in the peer ledger remains a proposal until that first follow-on step
+finalizes/test-validates it; do not reinterpret v1 material/camera columns.
+Object identity, material identity and global primitive identity stay
+separate Int arrays. Preflight, optics, sampling and image operations
+remain ordinary X_eTaL; GPU execution and host image encoding stay in the
+GPU repository. RL8 caustics and RL9 dispersion/bloom remain deferred
+pending a separately approved refinement, with no implementation queued.
+The preserved Matrix shipping step stays ahead of these new follow-ons.
+No sibling ledger was edited; the GPU owner records adoption and pins.
+
+
+### RL2 extrusion delivery (2026-11-06)
+
+Extrusion retains Geometry's 2 by N contour layout and produces shared
+T by 3 by 3 meshes centered at z=0, with outward caps and side walls.
+It validates simple boundaries using normalized distance/orientation
+predicates at 1e-10, accepts either winding and straight intermediate
+vertices, and refuses malformed or tolerance-ambiguous contours instead
+of taking a hull. Ear clipping returns original Int vertex IDs.
+
+Six original MIT block glyphs cover X, underscore, e, T, a and L,
+with open lowercase counters, deterministic advances and spacing.
+Ordinary functions construct runtime meshes. One statement macro creates
+named depth/contour/triangle or depth/advance/triangle bindings using the
+same ordinary geometry validation. Its expansion is self-contained
+literal data, without imports or rendering/device calls. This macro is
+warranted by named bindings and compile-time refusal, not folding alone.
+
+Tests independently check rectangle bounds/volume/normals/edge pairing,
+concave X area and traced notches, each glyph's closed mesh, winding,
+scale/translation behavior, macro/direct exact equivalence, complete
+expansions and runtime/compile-time refusals. The logo demo builds all
+six letter solids; arbitrary fonts, holes, bevels and Boolean geometry
+remain outside this interface. No language pin change was needed.
+Next is RL3 Scene, reusing these assets and the agreed v1 arrays.
+
+
+### RL3 Scene delivery (2026-11-06)
+
+Scene completes the v1 numeric scene workflow with eight prefix-named
+arrays and ordinary constructors/group transforms. The DSL consumes one
+declaration per line, supports comments and whitespace, resolves forward
+references after parsing, validates one shared label namespace, and
+assigns material/group IDs in declaration order. Identity group row 1
+and zero pivot are reserved. An object has at most one declared group,
+otherwise identity. Object position is an optional baked xyz offset,
+allowing a fixed X and separate rotating tail without new syntax or
+runtime text interpretation.
+
+All numeric validation reuses ordinary Scene, Extrusion, Vector3 and
+RayTrace functions. The macro emits self-contained literal arrays;
+compile-time mixed records do not appear in the runtime contract.
+Runtime rotation composes base * T(pivot) * Ry(angle) * T(-pivot) on
+one declared group and leaves other rows intact; applying groups always
+uses original vertices. Tests compare all eight arrays with ordinary
+construction, preserve Int IDs even in empty scenes, exercise namespace
+and forward-reference behavior, and check fixed X/pivot distances at
+0, pi/2 and 2*pi. The CPU demo declares, animates and renders the logo
+through RayTrace, printing the hit silhouette and numeric pixel summary.
+No language pin change or sibling ledger edit was needed.
+
+Next is the preserved Matrix principal-angles/ship step, followed by
+compatible glass geometry/transport/sampling work already queued. The
+v1 contract remains unchanged; deferred caustics/dispersion stay deferred.
+
+
+### Matrix principal angles and shipping (2026-11-06)
+
+The preserved Matrix step completes FL2/FL3: a_ngles returns ascending
+radian angles between row spaces, with the smaller numerical rank's
+count, including empty output for a zero-rank space. Shape, shared column
+count and finite input are validated; row-max scaling precedes basis
+construction. The tall cross-basis SVD's right vectors supply principal
+directions even for zero singular cosines. Projection residual norms give
+sines; a nonnegative atan2 half-angle formula in built-ins avoids acos
+cancellation at small angles without adding a Matrix dependency.
+
+Known-value tests cover equal/orthogonal/intersecting spaces, changed
+bases, containment and unequal ranks, empty/dependent/zero rows, repeated
+angles, 1e-9 angles near either endpoint, mixed numeric input and large/
+small row scaling. The LoRA toy demo compares fixed-basis projection with
+the best rank-2 update and their row-space angles. The reference page
+states rank tolerance, the inherited Jacobi cap, residual accuracy limits
+and the SVD's longer-side zero-row convention. FL2/FL3 implementation is
+complete; the peer updates its own ledger and adoption pin. The sibling
+fine-tuning checkout is absent on this machine, so no local ledger was
+read or modified. Next is the queued compatible v2 glass geometry work.
+
+
+### RL2a readability correction (2026-11-06, before RL6)
+
+The GPU adoption ledger reports that the old a looked like a 2 in its
+CPU logo preview and that e looked like a small capital E. This is a
+focused asset correction, preempting the newly begun RL6 step without
+changing its scope or losing its recorded state. The old polygon and
+extrusion checks passed, demonstrating the need for appearance checks.
+
+Replace a with an original rounded-bowl/right-stem outline and e with
+a rounded body/crossbar outline. Narrow counter openings preserve the
+single simple-contour API; widths, heights, advances, baseline and depth
+conventions stay unchanged. More outline vertices give the word 288
+triangles instead of 196; downstream array/expansion/pixel goldens are
+rebased deliberately, without reinterpreting the v1 schema.
+
+Review unshaded front silhouettes before lighting, then the whole word
+at zero and 0.35 radians with fixed X. Add pinned 32 by 32 glyph rasters
+and explicit counter/stroke probes alongside existing closure, normals,
+volume and word-bounds checks. just glyph-preview reproduces the four
+review panels from exported meshes, packaging hit masks into ignored
+SVG/PNG files. No alternate glyph data or pixel repair lives in the GPU
+repo. Its owner adopts the delivered commit at a step boundary. Resume
+RL6 geometry/v2 contract after this correction ships.
+
+
+## RL6 geometry and explicit v2 contract
+
+The compatible contract is finalized in docs/scene-v2.md. Scene's opt-in
+s_cene2< preserves v1 declarations/arrays while emitting separate material
+tags/optics/emission, analytic spheres, object/global primitive IDs, and
+pinhole/empty-emitter defaults. Ordinary constructors validate finite
+radii, proper rigid sphere groups, finite rectangles, and convex closed
+box/octahedron meshes with exact reverse edges and outward winding.
+
+RayTrace adds stable analytic roots, outward sphere normals, and mixed
+nearest/hit arrays selected by distance then global Int ID. Kind/local
+indices remain separate; traversal reversal and ray chunks agree. Existing
+v1 macros and opaque renderer remain intact. The CPU geometry demo and
+refusal/expansion/type checks exercise dynamic and compiled construction.
+Next is RL5 glass transport, including non-overlap preflight and the
+material blend specified by the contract, then RL7 sampling/lens/emitters.
+RL8/RL9 remain deferred; the GPU owner adopts pins and updates its ledger.
+
+
+## RL5 Glass transport delivery
+
+Glass is a justified new ordinary library for the GPU transport ask. It
+composes Scene validation and RayTrace geometry without creating the
+Scene/RayTrace import cycle that putting shared closure preflight in
+RayTrace would require. Three readable tuples group separate geometry,
+Int links, and material/light arrays; per-ray state keeps medium IDs,
+masks and counts distinct from Float geometry/throughput/radiance.
+
+The shared preflight checks every runtime scene and rejects nested,
+interpenetrating or touching glass through a conservative disjoint-AABB
+rule, plus nonconvex/open/inward/mixed-material volume definitions. It
+can reject disjoint objects whose boxes overlap; this limit is explicit.
+One sample-indexed continuation per ray uses exact Fresnel/Snell/TIR,
+Beer-Lambert absorption, lobe PDF compensation and radiance IOR factors.
+Offsets advance along normalized directions and their distance remains
+in absorption. Interior clipping and interaction caps expose unresolved
+state rather than inventing background or resetting medium identity.
+
+Analytical cases, sphere/slab entry/exit, shared material identities,
+white-furnace paths, mixed weights, conservative shadows, tiny images,
+cap convergence and fixed-key chunks are pinned. V1 RayTrace behavior
+and goldens remain untouched. The diagnostic sampler is a bounded
+minimal-standard stream, not a low-discrepancy pixel/lens sampler.
+Next is RL7 sampling/lens/emitter support; RL8/RL9 stay deferred.
+
+
+## RL7 sampling, lens and emitter delivery
+
+Random's pure array Philox4x32-10 sampler supplies explicit uint32
+pixel/sample/interaction/dimension/seed identities. It reimplements the
+published equations with bounded Int64 limb products and matches all
+three published known-answer vectors. Canonical 23-bit midpoint Floats
+are exact in binary32/64. Legacy effect-order Random and Glass sampler
+APIs remain compatible; new Glass transport reuses the shared sampler.
+
+RayTrace adds explicit film samples and thin-lens origin/direction pairs
+with exact zero-aperture compatibility and axial focal semantics. Scene
+v2 adds optional lens/emission declarations and emitter descriptors with
+matching visible triangles/materials. Ordinary constructors validate the
+same finite, nonzero, perpendicular geometry. Area preflight rejects
+stale descriptors, winding/radiance mismatches and duplicate geometry.
+
+The area estimator uses radiance, reciprocal-area PDF, both cosines,
+distance squared and finite-segment visibility. Sampled transport shares
+the bounded Glass kernel, retaining object media and radiance IOR
+factors. Analytical blur/form-factor checks, soft-shadow convergence,
+exact words, chunks/order, emissive reflection, refusals, types and CPU
+demos validate the integration. V1 syntax and renderer outputs stay
+unchanged. This closes the accepted RL1-RL7 queue and preserved Matrix
+work; RL8 caustics and RL9 dispersion/bloom remain deferred pending
+separate approval. The GPU owner adopts delivered commits and runs its
+own lowering/device comparisons and updates its own ask ledger.
+
+
+### User clarification: graphical scene review
+
+The user rejected numeric/ASCII-only demos as an adequate rendering
+deliverable. Step 14's prompt was updated with agentrail edit before
+completion. Connect actual computed RGB pixels to the existing Svg and
+[]S_HOW picture channel, show images before code, and embed recorded
+scene previews for immediate review. Preserve rendering in X_eTaL; no
+host geometry/shader or generated illustration substitutes for it.
+
+The 32 by 8 character-cell logo was a poor perceptual check. The color
+logo uses square pixels, silver/copper materials, shadows and a reflected
+word. Box/crystal, extrusion, glass refraction, and lens/area scenes also
+produce pictures. Conservatively cull candidate rays and cache Float
+distances separately from Int IDs to make the CPU triangle sweep useful
+for images. Compare culling against an exhaustive sweep and test tiny
+closer distances after huge hits.
+
+just record-scenes records exact program SVGs as intentional docs assets;
+PNGs and intermediate output remain ignored under work/. Site tests
+compare actual picture output with the recorded frames so future
+numeric-only demos or stale graphical previews cannot pass unnoticed.
+
+### Presentation renders (2026-11-07)
+
+The user rejected enlarged low-resolution previews as too blocky and
+authorized a separate offline presentation pass. Keep quick SVG demo
+fixtures for regression tests; show new native-resolution PNG renders
+above the source, with explicit quality captions. Opaque scenes use
+four film samples per pixel at widths of at least 640; glass uses 64
+samples per pixel in a 640 by 360 native window of the 640 by 480 camera
+raster, with bounded native evaluator chunks.
+Preserve global sample identities, exact chunk source and pixel hashes,
+and pinned language/library provenance. Validate chunk invariance and
+PNG encoding on small fixtures; check recorded large frames without
+recomputing them in the gate. Publish completed opaque frames first
+while the long-running lens/area glass render continues; require all four before
+closing this step. See docs/rendered-scenes.md.
+
+The partial 64-sample Glass/example image exposed legacy sample-key
+bands. Hold its presentation image back and stop that job; retain the
+small cap-convergence diagnostic. Step 16 records the sampling correction
+and a new basic-glass presentation pass. This is separate from the
+Philox-based area-light scene delivered by step 15.
+
+All four presentation files are now recorded and visually inspected:
+Scene 640 by 320, Extrusion 800 by 200 and RayTrace 640 by 426 at four
+samples per pixel, plus Glass/lens-area 640 by 360 at 64 samples.
+The required-all provenance check validates every pixel/chunk and the
+native camera window. The opaque images were published first at
+7ca662d; the glass image follows after the final publication gate.
+
+The GPU ledger now records RL10: preserve a static-shape portable query
+path alongside CPU candidate compaction. Its a2d4de1 adoption trial passed
+CPU baselines but refused the data-dependent nearest-query tuple branch
+during device lowering. That is a separate portability follow-up; do not
+change the shared rendering sources during these offline image jobs or
+claim that the GPU adopted this library revision.
+
+### Visual defaults (2026-11-07, user priority)
+
+The user found the initial live-demo view unappealing and called out
+#Glass/example specifically. Preempt the legacy sampler correction with
+step 16, preserving that work as step 17. The landing page now leads
+with actual antialiased scene cards. Graphics libraries prefer a finished
+presentation, reference images remain visible after Run, and quick SVG
+output is opt-in. Source and mobile navigation start compact so the
+first image is visible without scrolling.
+
+Glass/example is now the existing canonical Philox lens/area program;
+its source and traced chunks are unchanged apart from the entry name.
+The old example is cap-convergence.xtl, with its numeric results preserved.
+The old #Glass/lens-area URL and render command still select the canonical
+example. Presentation metadata and source equivalence checks verify that
+the renamed default uses the actual previously traced scene. Step 17
+corrects sampling only for the held legacy diagnostic presentation.
+
+### Small live render latency (2026-11-07, user priority)
+
+Step 17 preempts the legacy sampling correction, preserved as step 18.
+The former quick button traced 6144 glass paths synchronously. Reduce the
+featured live tests, retaining the large antialiased reference. Label the
+button Run small test, show evaluator time, and cache source decoration
+and macro inspection until the source changes. The browser regression
+clicks the actual unedited defaults and records click-to-paint latency,
+with a configurable two-second test budget. Native SVG and macro output
+baselines are reviewed for the reduced grids; presentation chunk source
+and image pixels remain unchanged.
+
+Chrome measured the final unedited defaults at 1510 ms for Glass,
+1217 ms for Scene, 1455 ms for RayTrace and 1658 ms for Extrusion.
+The complete desktop/mobile browser check passed, including Run/Reset
+and reference persistence. These are local measurements, not a device
+performance guarantee.
+
+### X_eTaL pin moved to 8c49bd8 (2026-11-15, the user)
+
+XETAL_COMMIT moved from abdd371 (2026-11-02) to 8c49bd8 (2026-11-15,
+X_eTaL main, the commit X_eTaL-games and X_eTaL-extensions moved to
+the same day), 37 commits: the time-traveling debugger, REPL workspace
+commands, applied groups drawn with underlined parentheses (D-11),
+rainbow delimiters (D-12), the Emacs mode, the format-markup fix for
+the games (G21, G22), and the libraries themselves vendored into the
+live demo (D188). Nothing here needed a code change for the new
+compiler: every value, error, expansion, drawn and type baseline
+passed unchanged. What did change is platform, found by running the
+gate on the Mac: the last digit of a logarithm differs between the C
+libraries of macOS and Linux, so Trig's `a_tanh` test line and the
+catenary demo's `a_cosh` line are now printed through a 12-decimal
+rounding of their own (`u:p_laces`) and their baselines hold the
+rounded digits; the Trig page says so. Glass's local reg-rs databases
+(`.tdb`, ignored) from an older reg-rs failed with a missing table and
+were deleted, not a repository change. The presentation check pinned
+each recorded render to the exact language commit, so a pin move would
+have demanded hours of rerendering for images the new evaluator
+reproduces; it now accepts a render made at an ancestor of the pin
+when twelve recomputed probe pixels equal the recorded ones, and the
+manifests keep the commit that made them (docs/rendered-scenes.md).
+
+Two upstream decisions to take a position on, not taken here: the
+style guide (lang-choices section 16, 2026-11-08) now says a function
+of three or more arguments takes a tuple and names its parts in a
+pattern, currying past two arguments being for a partial application
+on purpose; and X_eTaL ships `userlibs/Apply.xtlm`, whose
+`ap:a_pply<` writes the applied-group chain from a `;`-separated code
+string. This repository's rule (docs/tuples.md, 2026-10-08) keeps
+arrays and curried calls unless a tuple adds type safety or notation,
+and RayTrace, Scene and Glass export curried functions of up to nine
+arguments under the GPU v1/v2 contract, whose consumer lowers
+expanded source and has no tuples. Whether to adopt the tuple idiom
+for new exports, add an apply macro here, or ask for Apply to move
+into X_eTaL's standard library is the user's call; the asks table is
+unchanged until then.
