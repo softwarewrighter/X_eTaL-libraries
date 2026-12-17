@@ -1,0 +1,46 @@
+## Lens: reading and changing one part of a nested value, by a path
+## named once. A lens is a pair (getter, setter) for one part of a
+## whole: the getter takes the whole and gives the part, the setter
+## takes a new part on its left and the whole on its right and gives a
+## copy of the whole with that part. Lenses compose (i_n), so a path to
+## a part deep inside is as short to use as one at the top.
+## Import it with an alias of your choice: "le:" u_se< "Lens".
+## Put libs/Lens/src on XETAL_PATH ("just path"); the reference is libs/Lens/docs.
+## Names with l: are exported; those under h: are private to this file.
+
+### Using a lens
+
+## lens g_et s: the part of s the lens reaches.
+l:g_et := { (g_, _) s -> g_ s }
+
+## (lens p_ut v)_ s: a copy of s with v as that part.
+l:p_ut := { (_, p_) v s -> v p_ s }
+
+## (lens o_ver 'f)_ s: a copy of s with f applied to that part.
+l:o_ver := { (g_, p_) f_ s -> (f_ g_ s) p_ s }
+
+### Making lenses
+
+## outer i_n inner: the lens to the part inner reaches in the part
+## outer reaches: lines le:i_n (le:a_t 2) le:i_n price is the price in
+## item 2 of the lines.
+l:i_n := { (g_, p_) (h_, q_) -> ('{ s -> h_ g_ s }, '{ v s -> (v q_ g_ s) p_ s }) }
+
+## a_t k: the lens to what is in box k of a boxed list.
+l:a_t := { k -> ('{ s -> d_isclose k s_elect s }, '{ v s -> s a_mend (k, e_nclose v) }) }
+
+## c_ells k: the lens to the items of a plain array at the positions k,
+## one or many (no position twice); on a matrix, its rows.
+l:c_ells := { k -> ('{ s -> k s_elect s }, '{ v s -> s a_mend (k, v) }) }
+
+## e_very lens: the lens to one number (or character) in every box of a
+## list, all of them together as a plain array.
+l:e_very := { (g_, p_) ->
+  ('{ s -> '{ b -> g_ d_isclose b } e_ach s }, '{ vs s -> vs '{ v b -> e_nclose v p_ d_isclose b } e_ach s })
+}
+
+## e_veryBox lens: as e_very, for a part that is itself an array or a
+## tuple: the parts together are a boxed list.
+l:e_veryBox := { (g_, p_) ->
+  ('{ s -> '{ b -> g_ d_isclose b } m_ap s }, '{ vs s -> vs '{ v b -> e_nclose (d_isclose v) p_ d_isclose b } e_ach s })
+}

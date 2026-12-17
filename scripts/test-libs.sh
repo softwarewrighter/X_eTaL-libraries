@@ -16,6 +16,9 @@
 # XETAL_LIBS_ROOT overrides the repository root (scripts/selftest-libs.sh).
 #   scripts/test-libs.sh [Name...]
 set -euo pipefail
+# No test has keyboard input: a program that reads lines ([]R_EAD) finds
+# the end of input at once, instead of waiting on the caller's terminal.
+exec </dev/null
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 base="${XETAL_LIBS_ROOT:-$root}"
 command -v reg-rs >/dev/null || { echo "test-libs: reg-rs not found on PATH" >&2; exit 127; }

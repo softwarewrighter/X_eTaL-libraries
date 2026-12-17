@@ -82,6 +82,8 @@ Aliases are recommendations: the alias is the importer's choice.
 | Strings | `t:` | case, trim, words, split and join, starts/ends/contains, find, replace, pad, repeat | J strings addon, BQN `strings.bqn`, dfns `ss`, `words`, `dlb`/`dtb` | 1 |
 | Equations | `e:` | sums as printed in papers: the CNN layer's cross-correlation (`e:c_orrelate`), then the equation macros `e:e_q<`, `e:t_ex<`, `e:b_oth<` | the textbook cross-correlation of CNN layers; X_eTaL `docs/spatial.md` (D154) | 12 |
 | Parsing | `pa:` | total parsers for macro authors (split outside brackets, groups, chains, bindings, functions applied, references, a whole-text check), each using all of its text or refusing the call | Equations' own helpers, generalized; X_eTaL `docs/type-check-macros.md` approach 9 | 13 |
+| Args | `ar:` | a program's arguments, the words X_eTaL gives as `[]ARGS`: `f_lag?`, `h_elp?`, `v_alue` (`-n 5` or `-n=5`), `o_r` (a default), `c_ount` (head's `-N`), `r_est` (the operands, everything after `--`) | the common Unix and GNU conventions; X_eTaL QD10 | built (2026-12-02) |
+| Lens | `le:` | a path to one part of a nested value, as a pair (getter, setter) that composes: `g_et`, `p_ut`, `o_ver`, `i_n`, and the lenses `a_t`, `c_ells`, `e_very`, `e_veryBox`; `tg:p_arts<` writes one per named part | Foster et al. 2005; Haskell's `view`, `set`, `over`; a prototype by X_eTaL's agent | built (2026-12-16) |
 | Sets | `se:` | union, intersection, difference, symmetric difference, subset and equality as sets, counts of each item | APL idioms, dfns | 2 |
 | Numbers | `n:` | gcd, lcm, primes (sieve), prime?, factors, divisors, digits, integer square root, Fibonacci | dfns `gcd`, `sieve`, `factors`, `pco` ideas | 2 |
 | Combinatorics | `cb:` | factorial, binomial, combinations (dfns `cmat`), permutations (`pmat`), subsets by `e_ncode`, Cartesian product | dfns `cmat`, `pmat`, APL2 idioms | 2 |
@@ -95,7 +97,7 @@ Aliases are recommendations: the alias is the importer's choice.
 | Graphs | `g:` | adjacency matrices: degrees, reachability (Warshall), shortest paths (min-plus product), BFS levels, components | X_eTaL classics (graphs by inner product) | 3 |
 | Bits | `b:` | to and from binary, popcount, xor, shifts and masks by `e_ncode`/`d_ecode` | APL idioms | 3 |
 | Dates, Polynomials, Graphs (`.xtlm` beside each) | `d:`, `pl:`, `g:` | `d:d_ate<` (date literals checked at compile time), `pl:p_oly<` (maths notation compiled), `g:g_raph<` (a graph's node names defined): domain macros where a function cannot do the job (docs/macros.md) | research.txt; the user's rule (saga 7) | built; ship with X1 |
-| Tags (`.xtlm` only) | `tg:` | `tg:e_num<` (constants for choices, codes that index tables) and `tg:p_arts<` (a tagged tuple's constructor, test, getters, setters and rows): records and enumerations by macro and naming convention, no new language (the user, 2026-10-10; X_eTaL docs/adt.md) | Julia `@enum`, Erlang tagged tuples, TypeScript discriminated unions, APL inverted tables | built (2026-10-10) |
+| Tags (`.xtlm` only) | `tg:` | `tg:e_num<` (constants for choices, codes that index tables) and `tg:p_arts<` (a tagged tuple's constructor, test, getters, setters, lenses and rows): records and enumerations by macro and naming convention, no new language (the user, 2026-10-10; X_eTaL docs/adt.md) | Julia `@enum`, Erlang tagged tuples, TypeScript discriminated unions, APL inverted tables | built (2026-10-10) |
 | Test (`.xtlm`) | `test:` | `test:e_xpect<` and test blocks expanding to Check calls, so a test reads as the code it checks (research.txt's `test:...<`) | research.txt | 4 (blocked) |
 | Trig | `tr:` | what the builtins leave out in closed form: `t_an`, `a_sin`, `a_cos`, `a_tan2`, the hyperbolics, `d_egrees`/`r_adians`, `h_ypot` | X_eTaL-ML docs/xetal-libraries-asks.md E4 | 18 (done) |
 | Special | `sp:` | functions with no closed form: `e_rf`/`e_rfc`, `g_amma`/`l_gamma`, `b_eta`, the standard normal CDF and quantile | X_eTaL-ML docs/xetal-libraries-asks.md E5; Abramowitz and Stegun, Lanczos | 19 (planned) |
@@ -173,6 +175,19 @@ it stood then:
 
 ## Planned work
 
+- **Args: a program's arguments (built 2026-12-02, the user).** Proposed
+  as Flags the same day, then built as Args (`libs/Args`, `ar:`), the
+  name the user used: plain functions over a list of words, as X_eTaL
+  gives a program's arguments (`[]ARGS`, QD10, step 248, 27387883):
+  `f_lag?`, `h_elp?`, `v_alue` (`-n 5` and `-n=5`), `o_r` (a default),
+  `c_ount` (head's `-N`), `r_est` (the operands; options are read only
+  before `--`). Tested with written-out lists, so it runs at the
+  current pin; its demo will read `[]ARGS` itself once `XETAL_COMMIT`
+  moves past 27387883 (`just bump`). Left open: bundled short flags
+  (`-abc`), repeated options, and a usage text from a spec. A macro
+  declaring the options as named definitions would pass the macro
+  rule, and waits until programs use these functions.
+
 Asked by the blog's agent (2026-10-19, writing about continuous
 equations; relayed by X_eTaL's local session):
 
@@ -232,6 +247,18 @@ no saga (a library extension, not a new library):
 At the same time XETAL_COMMIT moved to X_eTaL main (the user's choice)
 and every library's private helpers were written `h:` (X_eTaL PN2,
 `xetal migrate`).
+
+2026-12-12, two speed asks, each one step of the matrix-subspaces
+saga taken ahead of its current step 019:
+
+- X_eTaL-WSP's L1 (its `docs/asks.md`; step 023): Random's Philox on
+  X_eTaL's built-in `b_itXor`, which landed for this repo's ask X24;
+  32,000 draws 6.21 s to 0.41 s. Bits' and, or and xor wrap the
+  built-ins too.
+- X_eTaL-data-structures' XL1 (its `docs/xetal-libraries-asks.md`;
+  step 024): Numbers' `g_cd` (and `l_cm`) runs Euclid on every pair at
+  once; 128,000 pairs 1.61 s to 0.24 s. Its Rational can drop its
+  private copy.
 
 ## Saga 12 -- equations (done, archived)
 

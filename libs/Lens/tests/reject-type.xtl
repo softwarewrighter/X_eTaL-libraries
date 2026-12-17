@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# A part keeps its type: a number put among texts is a type error.
+"le:" u_se< "Lens"
+((le:a_t 2) le:p_ut 5)_ "ab" "cde"

@@ -1,7 +1,7 @@
 error[panic]: Random Philox key requires two words
-  --> ../src/Random.xtl:91:43
+  --> ../src/Random.xtl:89:43
    |
-91 |   n_ot (1 r_eshape 2) m_atch s_hape key ? @ p_anic< "Random Philox key requires two words"
+89 |   n_ot (1 r_eshape 2) m_atch s_hape key ? @ p_anic< "Random Philox key requires two words"
    |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   ::: panic-rl7-philox-key-shape.xtl:3:2
    |

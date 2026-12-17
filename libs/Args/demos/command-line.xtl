@@ -1,0 +1,22 @@
+#!/usr/bin/env xetal
+## A head-like command line read with Args: -N lines (10 by default),
+## --sep between them, -h or --help for the usage, and one FILE.
+## In a program run from the terminal the words are []ARGS (X_eTaL at
+## 27387883 or later: `xetal run prog.xtl -3 notes.txt`); here two
+## command lines are written out so the demo runs at any pin.
+"ar:" u_se< "Args"
+
+## u:r_ead w: what a head-like program makes of the words w.
+u:r_ead := { w ->
+  ar:h_elp? w ? "usage: head [-N] [--sep S] FILE"
+  f := (e_nclose "--sep") ar:r_est w
+  1 != t_ally f ? "error: give one FILE"
+  n := 10 ar:c_ount w
+  s := ("--sep", "|") ar:o_r w
+  "lines " c_at (f_ormat n) c_at ", separator " c_at s c_at ", file " c_at d_isclose f_irst f
+}
+
+u:r_ead "-3" "--sep" "/" "notes.txt"
+u:r_ead 1 t_ake "notes.txt" ""
+u:r_ead "notes.txt" "--help"
+u:r_ead "-3" "a.txt" "b.txt"

@@ -16,3 +16,5 @@ b:m_ask 8
 b:g_ray o_ffsets 8
 b:u_ngray b:g_ray o_ffsets 8
 6 b:x_or 1 2 3                         # one number with each
+0 4294967295 b:x_or 4294967295 0              # all 32 bits, either side
+(2 ^ 62) b:x_or 1                             # the top of the range

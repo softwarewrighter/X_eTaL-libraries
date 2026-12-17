@@ -1,0 +1,6 @@
+l:f_lag? : Truthy a => Char -> Box Char -> a
+l:h_elp? : Truthy a => Box Char -> a
+l:v_alue : Char -> Box Char -> Char
+l:o_r : (Char, Char) -> Box Char -> Char
+l:c_ount : Int -> Box Char -> Int
+l:r_est : Box Char -> Box Char -> Box Char

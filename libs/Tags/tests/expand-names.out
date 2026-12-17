@@ -41,6 +41,10 @@ u:s_etBoxB := { g3:new (g1:tag, tag, new, a, b) ->
   _ := g3:new m_atch b
   (g1:tag, tag, new, a, g3:new)
 }
+boxTag := ('u:b_oxTag, 'u:s_etBoxTag)
+boxNew := ('u:b_oxNew, 'u:s_etBoxNew)
+boxA := ('u:b_oxA, 'u:s_etBoxA)
+boxB := ('u:b_oxB, 'u:s_etBoxB)
 u:b_oxRows := { g4:which (g1:tag, tag, new, a, b) ->
   (g1:tag, g4:which s_elect tag, g4:which s_elect new, g4:which s_elect a,
     g4:which s_elect b)

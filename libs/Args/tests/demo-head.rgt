@@ -1,0 +1,3 @@
+command = "../../../scripts/xt run ../demos/head.xtl"
+exit_code = 0
+desc = "head.xtl with no words: the usage"

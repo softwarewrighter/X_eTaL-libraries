@@ -35,6 +35,9 @@ u:s_etScoresPoints := { g3:new (g1:tag, player, round, points) ->
   _ := g3:new m_atch points
   (g1:tag, player, round, g3:new)
 }
+scoresPlayer := ('u:s_coresPlayer, 'u:s_etScoresPlayer)
+scoresRound := ('u:s_coresRound, 'u:s_etScoresRound)
+scoresPoints := ('u:s_coresPoints, 'u:s_etScoresPoints)
 u:s_coresRows := { g4:which (g1:tag, player, round, points) ->
   (g1:tag, g4:which s_elect player, g4:which s_elect round, g4:which s_elect
     points)

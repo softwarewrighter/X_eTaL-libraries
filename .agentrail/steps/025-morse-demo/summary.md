@@ -1,0 +1,1 @@
+Strings demo morse.xtl: Morse both ways from typed lines, copy and paste round trip. The live demo has an input field for any program that reads lines ([]R_EAD): site/src/session.rs on xetal_play::Interactive, native tests, checked in Chrome. scripts/test-libs.sh closes stdin. just gate passes.

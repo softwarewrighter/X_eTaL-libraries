@@ -22,6 +22,8 @@ u:s_etStateK := { g3:new (g1:tag, w, k) ->
   _ := g3:new m_atch k
   (g1:tag, w, g3:new)
 }
+stateW := ('u:s_tateW, 'u:s_etStateW)
+stateK := ('u:s_tateK, 'u:s_etStateK)
 u:s_tateRows := { g4:which (g1:tag, w, k) -> (g1:tag, g4:which s_elect w, g4:which s_elect k) }
 p_rint! "this never prints"
 "three" u:s_etStateK u:s_tate (1.0, 0)

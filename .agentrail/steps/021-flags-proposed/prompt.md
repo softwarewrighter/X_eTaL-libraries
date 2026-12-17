@@ -1,0 +1,1 @@
+Record the Flags library proposal (docs/plan.md, Planned work) made for X_eTaL's []ARGS (QD10, step 248).

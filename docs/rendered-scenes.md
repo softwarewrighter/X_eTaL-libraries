@@ -107,11 +107,15 @@ commit must precede the pin, and the current evaluator recomputes
 twelve pixels of the recorded program, three four-pixel windows where
 the recorded image changes (the first, middle and last such windows in
 frame order), which must equal the recorded PNG's. A library source
-change still requires a new render. The one exception is a change that only renames
-local names (2026-11-29: the underline lint fix of Glass, Random,
-RayTrace and Scene, `step_` to `s_tep`): it re-records those sources'
-digests in `library_sources`, and the probe pixels, computed from the
-renamed sources, confirm the image. Pending offline images are
+change does not require a new render when the probe pixels, computed
+from the changed sources, still equal the recorded image's: the change
+re-records only those sources' digests in `library_sources` (and says
+so in its commit), and the probes confirm the image on every check.
+A change the probes disagree with requires a new render. Examples: the
+underline lint fix of Glass, Random, RayTrace and Scene (`step_` to
+`s_tep`, rename only), and Strings' `u_nwords` and wider blanks (the
+scenes' macros import Strings but none of their text holds a carriage
+return, vertical tab or form feed). Pending offline images are
 reported explicitly. Before the presentation
 work is complete, `just check-presentations --require-all` must pass for
 all four scenes in the table.

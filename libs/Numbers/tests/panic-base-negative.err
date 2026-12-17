@@ -1,7 +1,7 @@
 error[panic]: b_ase writes whole numbers 0 or more, not -5
-  --> ../src/Numbers.xtl:69:11
+  --> ../src/Numbers.xtl:86:11
    |
-69 |   n < 0 ? @ p_anic< "b_ase writes whole numbers 0 or more, not {n}"
+86 |   n < 0 ? @ p_anic< "b_ase writes whole numbers 0 or more, not {n}"
    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   ::: panic-base-negative.xtl:5:1
    |

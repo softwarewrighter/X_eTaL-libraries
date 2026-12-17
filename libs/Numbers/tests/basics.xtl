@@ -19,3 +19,8 @@ n:d_igits 0
 16 n:b_ase 255
 n:f_ib 12
 n:i_sqrt 15 16 17 1000000            # (the example on the page)
+0 n:g_cd 0                           # 0
+-12 12 0 n:g_cd 18 -18 -5            # signs do not matter: 6 6 5
+(2 3 r_eshape 4 6 9 10 15 21) n:g_cd 6   # a matrix keeps its shape
+t_ally (0 r_eshape 0) n:g_cd 0 r_eshape 0   # no pairs: 0
+-4 n:l_cm 6                          # 12

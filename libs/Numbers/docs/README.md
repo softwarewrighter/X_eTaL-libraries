@@ -85,8 +85,14 @@ Fibonacci numbers add.
   `error[integer-overflow]` (big integers are ask X6).
 - `n:p_rimes` strikes multiples one prime at a time up to the square
   root of `n` (one recursion per prime); `n:f_actors` divides out one
-  factor at a time; `n:p_rime?` and `n:g_cd` work item by item with
-  `e_ach`. All are fine for numbers up to millions.
+  factor at a time; `n:p_rime?` works item by item with `e_ach`. All
+  are fine for numbers up to millions.
+- `n:g_cd` (and `n:l_cm`) runs Euclid on every pair at once, one step
+  of every unfinished pair a round, so the rounds are the slowest
+  pair's steps: 128,000 pairs in 0.24 s and 1,024,000 in 1.42 s
+  (`xetal run` natively, an Apple Silicon Mac, starting xetal
+  included; one pair at a time through `e_ach` they took 1.61 s and
+  12.10 s).
 
 ## Provenance
 

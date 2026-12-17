@@ -5,6 +5,7 @@
 pub mod drawn;
 pub mod math;
 pub mod render;
+pub mod session;
 pub mod store;
 
 /// A library as the site shows it.
@@ -69,7 +70,7 @@ include!(concat!(env!("OUT_DIR"), "/catalog.rs"));
 pub const GROUPS: &[(&str, &[&str])] = &[
     (
         "Foundations",
-        &["Check", "Strings", "Lists", "Sets", "Tags", "Parsing", "Ranges"],
+        &["Check", "Strings", "Lists", "Sets", "Tags", "Parsing", "Ranges", "Args", "Lens"],
     ),
     (
         "Data",

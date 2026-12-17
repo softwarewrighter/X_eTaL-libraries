@@ -7,11 +7,12 @@ use std::rc::Rc;
 
 use wasm_bindgen::closure::Closure;
 use wasm_bindgen::JsCast;
-use web_sys::HtmlTextAreaElement;
+use web_sys::{HtmlInputElement, HtmlTextAreaElement};
 use yew::prelude::*;
 
 use xetal_libraries_site::drawn::program;
 use xetal_libraries_site::render::decorated;
+use xetal_libraries_site::session::{reads_lines, Session, State};
 use xetal_libraries_site::{default_demo, reference_demo, expansion, expansion_marked, library, Library, FEATURED_SCENES, GROUPS, LIBRARIES};
 
 /// A program in its rendered form, as a block, its equations drawn as
@@ -71,7 +72,20 @@ struct Output {
     err: String,
     pictures: Vec<String>,
     ran: bool,
+    /// The program waits for a typed line: show the input field.
+    waiting: bool,
     elapsed_ms: Option<f64>,
+}
+
+/// Run a session on until it wants a line or ends, and what to show then.
+fn advanced(session: &mut Session) -> Output {
+    let state = session.advance();
+    let base = Output { out: session.text(), ran: true, ..Output::default() };
+    match state {
+        State::Waiting => Output { waiting: true, ..base },
+        State::Unsupported => Output { err: "this page gives a program typed lines ([]R_EAD), not single keys or events: run it in a terminal".into(), ..base },
+        State::Done(run) => Output { err: run.err, pictures: run.pictures, ..base },
+    }
 }
 
 #[function_component(App)]
@@ -86,6 +100,18 @@ pub fn app() -> Html {
     let editing = use_state(|| false);
     let expanded = use_state(|| false);
     let library_menu = use_state(|| false);
+    // The run in progress of a program that reads typed lines.
+    let session: Rc<RefCell<Option<Session>>> = use_mut_ref(|| None);
+    let line_input = use_node_ref();
+    {
+        // Ready to type as soon as the program asks.
+        let line_input = line_input.clone();
+        use_effect_with(output.waiting, move |waiting| {
+            if let (true, Some(input)) = (*waiting, line_input.cast::<HtmlInputElement>()) {
+                let _ = input.focus();
+            }
+        });
+    }
     // The landing page: shown when the address names no library.
     let home = use_state(|| library(hash_now().split('/').next().unwrap_or("")).is_none());
     // Source decoration and macro inspection load libraries. Output-only updates
@@ -151,13 +177,37 @@ pub fn app() -> Html {
     }
 
     let run = {
-        let (text, output, seed) = (text.clone(), output.clone(), seed.clone());
+        let (text, output, seed, session) = (text.clone(), output.clone(), seed.clone(), session.clone());
         Callback::from(move |_| {
+            *session.borrow_mut() = None;
+            if reads_lines(&text) {
+                output.set(match Session::start(&text, *seed) {
+                    Ok(mut started) => {
+                        let shown = advanced(&mut started);
+                        *session.borrow_mut() = Some(started);
+                        shown
+                    }
+                    Err(run) => Output { out: run.out, err: run.err, ran: true, ..Output::default() },
+                });
+                return;
+            }
             let clock = web_sys::window().and_then(|w| w.performance());
             let start = clock.as_ref().map(|c| c.now());
             let r = xetal_play::run(&text, *seed);
             let elapsed_ms = start.zip(clock.as_ref()).map(|(start, clock)| clock.now() - start);
-            output.set(Output { out: r.out, err: r.err, pictures: r.pictures, ran: true, elapsed_ms });
+            output.set(Output { out: r.out, err: r.err, pictures: r.pictures, ran: true, waiting: false, elapsed_ms });
+        })
+    };
+    let enter_line = {
+        let (output, session, line_input) = (output.clone(), session.clone(), line_input.clone());
+        Callback::from(move |e: SubmitEvent| {
+            e.prevent_default();
+            let Some(input) = line_input.cast::<HtmlInputElement>() else { return };
+            if let Some(session) = session.borrow_mut().as_mut() {
+                session.feed(&input.value());
+                input.set_value("");
+                output.set(advanced(session));
+            }
         })
     };
     let reroll = {
@@ -386,6 +436,14 @@ pub fn app() -> Html {
                     if output.ran {
                         { output_html(&output.out) }
                         if !output.err.is_empty() { <pre class="err">{ &output.err }</pre> }
+                        if output.waiting {
+                            <form class="line-input" onsubmit={enter_line}>
+                                <label for="line">{ "Input" }</label>
+                                <input id="line" ref={line_input} type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                                    placeholder="Type or paste a line, then Enter" />
+                                <button type="submit">{ "Enter" }</button>
+                            </form>
+                        }
                     }
                 </div>
             }

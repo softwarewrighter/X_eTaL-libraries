@@ -1,0 +1,9 @@
+error[args]: -n needs a value
+  --> ../src/Args.xtl:48:3
+   |
+48 |   "args" []S_IGNAL f c_at " needs a value"
+   |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: reject-value.xtl:4:1
+   |
+ 4 | "-n" ar:v_alue "f.txt" "-n"
+   | --------------------------- called from the program here

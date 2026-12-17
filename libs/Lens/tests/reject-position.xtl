@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+# A position that is not there is an error when the lens is used.
+"le:" u_se< "Lens"
+(le:a_t 3) le:g_et "ab" "cde"
