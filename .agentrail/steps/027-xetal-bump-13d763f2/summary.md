@@ -1,0 +1,1 @@
+XETAL_COMMIT b43a5346 to 13d763f2: X25 landed (a_t's type), tuple text printed quoted; all 32 libraries re-run, eight Lens and Tags baselines re-blessed after review, Lens, Tags and Parsing pages updated; warnings and gate pass.
