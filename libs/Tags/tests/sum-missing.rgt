@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run sum-missing.xtl"
+exit_code = 1

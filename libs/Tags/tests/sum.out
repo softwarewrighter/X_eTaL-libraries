@@ -1,0 +1,12 @@
+(Packet, 2, hello, 3)
+(Packet, 1, , 0)
+ok: codes by position
+ok: the kind of each
+ok: tagged Packet
+ok: case on data
+ok: case on open
+ok: case on close
+ok: a case giving numbers
+ok: a cycle by case
+ok: one variant
+9 checks, all passed

@@ -1,0 +1,5 @@
+#!/usr/bin/env xetal
+# Tags: a field without a type is refused when the program is compiled.
+"tg:" u_se< "Tags"
+p_rint! "this never prints"
+@ tg:s_um< "Packet: open | data bytes | close"

@@ -1,0 +1,7 @@
+#!/usr/bin/env xetal
+# Tags: a handler of the wrong type (data's handler adds to its bytes as
+# a number) is refused when the program is compiled: nothing runs.
+"tg:" u_se< "Tags"
+@ tg:s_um< "Packet: open | data bytes:Char | close"
+p_rint! "this never prints"
+({ @ -> 0 }, { b -> b + 1 }, { @ -> 0 }) u:p_acketCase u:d_ata "hi"

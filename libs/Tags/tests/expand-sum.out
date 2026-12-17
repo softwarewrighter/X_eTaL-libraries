@@ -1,0 +1,73 @@
+#!/usr/bin/env xetal
+# Tags: a choice that carries data (s_um<): its codes, constructors, test,
+# kind and case, each variant's handler given that variant's fields.
+"tg:" u_se< "Tags"
+"k:" u_se< "Check"
+OPEN := 1
+DATA := 2
+CLOSE := 3
+PACKET := "Packet"
+u:o_pen := { @ -> (PACKET, 1, "", 0) }
+u:d_ata := { (bytes, port) -> (PACKET, 2, bytes, port) }
+u:c_lose := { @ -> (PACKET, 3, "", 0) }
+u:p_acket? := { (g1:tag, _, _, _) -> g1:tag m_atch PACKET }
+u:p_acketKind := { (g1:tag, g2:code, _, _) ->
+  n_ot g1:tag m_atch PACKET ? "wrong-kind" []S_IGNAL "expected a Packet"
+  g2:code
+}
+u:p_acketCase := { (g3:open, g4:data, g5:close) (g1:tag, g2:code, bytes, port) ->
+  n_ot g1:tag m_atch PACKET ? "wrong-kind" []S_IGNAL "expected a Packet"
+  g2:code = 1 ? (g3:open)_ @
+  g2:code = 2 ? (g4:data)_ (bytes, port)
+  (g5:close)_ @
+}
+o := u:o_pen @
+d := u:d_ata ("hello", 3)
+c := u:c_lose @
+d                                     # every field, the missing ones their default
+o
+c1 := "codes by position" k:t_est (OPEN c_at DATA c_at CLOSE) k:i_s 1 2 3
+c2 := "the kind of each" k:t_est ((u:p_acketKind o) c_at (u:p_acketKind d) c_at u:p_acketKind c) k:i_s OPEN c_at DATA c_at CLOSE
+c3 := "tagged Packet" k:t_est (u:p_acket? d) k:i_s 0 = 0
+# one handler per variant, in the order declared; each gets its own fields
+show := ({ @ -> "<open>" }, { (b, p) -> b c_at " on " c_at f_ormat p }, { @ -> "<close>" })
+c4 := "case on data" k:t_est (show u:p_acketCase d) k:i_s "hello on 3"
+c5 := "case on open" k:t_est (show u:p_acketCase o) k:i_s "<open>"
+c6 := "case on close" k:t_est (show u:p_acketCase c) k:i_s "<close>"
+size := ({ @ -> 0 }, { (b, p) -> t_ally b }, { @ -> 0 })
+c7 := "a case giving numbers" k:t_est (size u:p_acketCase d) k:i_s 5
+RED := 1
+AMBER := 2
+GREEN := 3
+LIGHT := "Light"
+u:r_ed := { @ -> (LIGHT, 1) }
+u:a_mber := { @ -> (LIGHT, 2) }
+u:g_reen := { @ -> (LIGHT, 3) }
+u:l_ight? := { (g6:tag, _) -> g6:tag m_atch LIGHT }
+u:l_ightKind := { (g6:tag, g7:code) ->
+  n_ot g6:tag m_atch LIGHT ? "wrong-kind" []S_IGNAL "expected a Light"
+  g7:code
+}
+u:l_ightCase := { (g8:red, g9:amber, g10:green) (g6:tag, g7:code) ->
+  n_ot g6:tag m_atch LIGHT ? "wrong-kind" []S_IGNAL "expected a Light"
+  g7:code = 1 ? (g8:red)_ @
+  g7:code = 2 ? (g9:amber)_ @
+  (g10:green)_ @
+}   # no fields: an enum with a case
+next := ({ @ -> u:g_reen @ }, { @ -> u:r_ed @ }, { @ -> u:a_mber @ })
+c8 := "a cycle by case" k:t_est (u:l_ightKind next u:l_ightCase u:r_ed @) k:i_s GREEN
+CIRCLE := 1
+SHAPE := "Shape"
+u:c_ircle := { r -> (SHAPE, 1, r) }
+u:s_hape? := { (g11:tag, _, _) -> g11:tag m_atch SHAPE }
+u:s_hapeKind := { (g11:tag, g12:code, _) ->
+  n_ot g11:tag m_atch SHAPE ? "wrong-kind" []S_IGNAL "expected a Shape"
+  g12:code
+}
+u:s_hapeCase := { g13:circle (g11:tag, g12:code, r) ->
+  n_ot g11:tag m_atch SHAPE ? "wrong-kind" []S_IGNAL "expected a Shape"
+  (g13:circle)_ r
+}         # one variant, one field: no tuples
+c9 := "one variant" k:t_est ('{ r -> 3.0 * r * r } u:s_hapeCase u:c_ircle 2.0) k:n_ear 12.0
+k:r_eport c1 k:a_nd c2 k:a_nd c3 k:a_nd c4 k:a_nd c5 k:a_nd c6 k:a_nd c7 k:a_nd c8 k:a_nd c9
+

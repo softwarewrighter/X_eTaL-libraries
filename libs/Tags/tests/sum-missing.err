@@ -1,0 +1,5 @@
+error[type-mismatch]: expected a tuple of 3, found a tuple of 2
+ --> sum-missing.xtl:7:1
+  |
+7 | ({ @ -> 0 }, { b -> t_ally b }) u:p_acketCase u:d_ata "hi"
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run badsum.xtl"
+exit_code = 1

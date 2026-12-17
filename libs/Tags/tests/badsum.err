@@ -1,0 +1,5 @@
+error[bad-sum]: bytes is not a field: name:Type, the type Int, Float, Char or Bool
+ --> badsum.xtl:5:12
+  |
+5 | @ tg:s_um< "Packet: open | data bytes | close"
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
