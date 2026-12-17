@@ -10,9 +10,13 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-12-17
+
+- 09:25 `docs` CHANGES.md: step 027's closing entry moved under its own day.
+- 09:10 `chore` Step 027 xetal-bump-13d763f2 closed; 019 stays the current step.
+
 ## 2026-12-16
 
-- 09:10 `chore` Step 027 xetal-bump-13d763f2 closed; 019 stays the current step.
 - 19:58 `vendor` XETAL_COMMIT b43a534 to 13d763f (X_eTaL main 2026-12-16: a nested function's type no longer shows `Never`, D252, this repo's ask X25; a tuple's text parts print quoted, D251; the Byte type and files of bytes). All 32 libraries re-run: eight baselines re-blessed after review, Lens' `types` (`a_t : (Any a, Any b) => Int -> (Box a -> a, b -> Box b -> Box b)`) and seven programs of Lens and Tags where only quotes and the width of the boxes around them changed (checked by comparing with quotes, blanks and rules removed). The Lens, Tags and Parsing pages show the new printing; Lens' page loses its `Never` limit; X25 landed.
 - 19:10 `chore` Step 026 lens-library closed (the full gate passed after the push); 019 stays the current step.
 - 19:01 `feat` Lens (`le:`), a new library (the user, from a prototype by X_eTaL's agent): a path to one part of a nested value, as a pair (getter, setter) that composes. `lens le:g_et s`, `(lens le:p_ut v)_ s`, `(lens le:o_ver 'f)_ s`, `outer le:i_n inner`; the lenses `le:a_t k` (a box of a list), `le:c_ells k` (items of a plain array), `le:e_very lens` and `le:e_veryBox lens` (a part of every box, together as a plain array or a boxed list). Tests basics, laws (the three lens laws, with Check), reject-type, reject-count, reject-position; types pinned; demo order; docs/README.md; the site's Foundations group; README and plan catalogs. Tags' `tg:p_arts<` also writes a lens for each named part (`stateW` beside `u:s_tateW` and `u:s_etStateW`): eight expansion baselines re-blessed after review (only those lines added; no program's output changed). Ask X25 filed: `a_t`'s type is printed with `Never`, being fixed in X_eTaL.
