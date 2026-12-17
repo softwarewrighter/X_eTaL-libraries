@@ -70,7 +70,7 @@ include!(concat!(env!("OUT_DIR"), "/catalog.rs"));
 pub const GROUPS: &[(&str, &[&str])] = &[
     (
         "Foundations",
-        &["Check", "Strings", "Lists", "Sets", "Tags", "Parsing", "Ranges", "Args"],
+        &["Check", "Strings", "Lists", "Sets", "Tags", "Parsing", "Ranges", "Args", "Lens"],
     ),
     (
         "Data",

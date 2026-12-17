@@ -58,7 +58,8 @@ library's page.
 | | [Sets](libs/Sets/README.md) | `se:` | union, intersection, difference, subset, counts |
 | | [Parsing](libs/Parsing/README.md) | `pa:` | total parsers for macro authors: a notation in a string, its pieces out or a refusal, nothing dropped |
 | | [Args](libs/Args/README.md) | `ar:` | a program's arguments (`[]ARGS`): flags, options with values and defaults, a `-N` count, `-h` and `--help`, the operands left |
-| | [Tags](libs/Tags/README.md) | `tg:` | macros only: named choices (codes that index tables) and tagged tuples with getters and setters |
+| | [Tags](libs/Tags/README.md) | `tg:` | macros only: named choices (codes that index tables) and tagged tuples with getters, setters and lenses |
+| | [Lens](libs/Lens/README.md) | `le:` | a path to one part of a nested value (tuples, boxed lists, arrays), named once, then used to read, replace or update it |
 | | [Ranges](libs/Ranges/README.md) | `rg:` | macros only: a list of stepped ranges written as a paper would, each bound to a name |
 | Data | [Csv](libs/Csv/README.md) | `cs:` | comma-separated values: fields, tables, columns, back to text |
 | | [Grouping](libs/Grouping/README.md) | `gr:` | counts, sums, means and any function per key |

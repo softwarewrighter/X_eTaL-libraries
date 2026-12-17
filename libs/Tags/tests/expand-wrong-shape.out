@@ -22,6 +22,8 @@ u:s_etStateK := { g3:new (g1:tag, w, k) ->
   _ := g3:new m_atch k
   (g1:tag, w, g3:new)
 }
+stateW := ('u:s_tateW, 'u:s_etStateW)
+stateK := ('u:s_tateK, 'u:s_etStateK)
 u:s_tateRows := { g4:which (g1:tag, w, k) -> (g1:tag, g4:which s_elect w, g4:which s_elect k) }
 POINT := "Point"
 u:p_oint := { (x, y, z) -> (POINT, x, y, z) }
@@ -53,6 +55,9 @@ u:s_etPointZ := { g7:new (g5:tag, x, y, z) ->
   _ := g7:new m_atch z
   (g5:tag, x, y, g7:new)
 }
+pointX := ('u:p_ointX, 'u:s_etPointX)
+pointY := ('u:p_ointY, 'u:s_etPointY)
+pointZ := ('u:p_ointZ, 'u:s_etPointZ)
 u:p_ointRows := { g8:which (g5:tag, x, y, z) ->
   (g5:tag, g8:which s_elect x, g8:which s_elect y, g8:which s_elect z)
 }

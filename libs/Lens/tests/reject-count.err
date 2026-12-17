@@ -1,0 +1,9 @@
+error[shape-mismatch]: shapes differ: 3 and 2
+  --> ../src/Lens.xtl:39:59
+   |
+39 |   ('{ s -> '{ b -> g_ d_isclose b } e_ach s }, '{ vs s -> vs '{ v b -> e_nclose v p_ d_isclose b } e_ach s })
+   |                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: reject-count.xtl:5:1
+   |
+ 5 | ((le:e_very count) le:p_ut 1 2 3)_ (e_nclose ("pen", 2)) c_at e_nclose ("ink", 5)
+   | --------------------------------------------------------------------------------- called from the program here

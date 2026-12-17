@@ -1,0 +1,9 @@
+error[index]: index 3 is outside 1..2
+  --> ../src/Lens.xtl:30:36
+   |
+30 | l:a_t := { k -> ('{ s -> d_isclose k s_elect s }, '{ v s -> s a_mend (k, e_nclose v) }) }
+   |                                    ^^^^^^^^^^^
+  ::: reject-position.xtl:4:2
+   |
+ 4 | (le:a_t 3) le:g_et "ab" "cde"
+   |  ---------------------------- called from the program here

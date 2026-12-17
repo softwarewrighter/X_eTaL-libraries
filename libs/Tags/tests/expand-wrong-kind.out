@@ -14,6 +14,7 @@ u:s_etMetersV := { g3:new (g1:tag, v) ->
   _ := g3:new m_atch v
   (g1:tag, g3:new)
 }
+metersV := ('u:m_etersV, 'u:s_etMetersV)
 u:m_etersRows := { g4:which (g1:tag, v) -> (g1:tag, g4:which s_elect v) }
 FEET := "Feet"
 u:f_eet := { v -> (FEET, v) }
@@ -27,6 +28,7 @@ u:s_etFeetV := { g7:new (g5:tag, v) ->
   _ := g7:new m_atch v
   (g5:tag, g7:new)
 }
+feetV := ('u:f_eetV, 'u:s_etFeetV)
 u:f_eetRows := { g8:which (g5:tag, v) -> (g5:tag, g8:which s_elect v) }
 u:m_etersV u:m_eters 2.5
 u:m_etersV u:f_eet 2.5

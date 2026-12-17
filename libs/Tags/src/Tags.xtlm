@@ -70,6 +70,12 @@ h:o_nly := { (tg, pt) (i, n) -> tg h:p_attern '{ j -> j = i ? pt; "_" } m_ap r_a
 ## The check a getter or setter makes of its argument's tag, named tg.
 h:c_heck := { tg k -> "n_ot " c_at tg c_at " m_atch " c_at (h:c_onstant k) c_at " ? \"wrong-kind\" []S_IGNAL \"expected a " c_at k c_at "\"" }
 
+## Part i's lens, for the Lens library: stateW := ('u:s_tateW, 'u:s_etStateW).
+h:l_ens := { k n ->
+  c := h:c_apital n
+  (t:l_ower 1 t_ake k) c_at (1 d_rop k) c_at c c_at " := ('" c_at (k h:f_unction c) c_at ", 'u:s_et" c_at k c_at c c_at ")"
+}
+
 ### The macros
 
 ## @ tg:e_num< "Color: black red green": a constant per choice, its code
@@ -110,7 +116,8 @@ h:s_etter := { (k, tg, nw) (i, ns) ->
 ## STATE := "State", the tag; u:s_tate (w, m, v, k), the tagged tuple
 ## (STATE, w, m, v, k); u:s_tate? s, whether s is tagged State; per part
 ## a getter, u:s_tateW s, and a setter, x u:s_etStateW s, giving s with
-## that part x (of the part's type); and i u:s_tateRows s, the items i of
+## that part x (of the part's type), and a lens, stateW, the two as a
+## pair for the Lens library; and i u:s_tateRows s, the items i of
 ## every part, when the parts are the columns of a table. A getter or
 ## setter given another kind stops with error[wrong-kind] when it runs.
 ## A malformed declaration stops the compiler: error[bad-parts].
@@ -136,7 +143,8 @@ m:p_arts< := { @ t ->
   is := (k h:f_unction "?") c_at " := { " c_at (tg h:p_attern n r_eshape e_nclose "_") c_at " -> " c_at tg c_at " m_atch " c_at c c_at " }"
   gets := '{ i -> (k, tg, pt) h:g_etter (i, ns) } m_ap r_ange n
   sets := '{ i -> (k, tg, nw) h:s_etter (i, ns) } m_ap r_ange n
+  lenses := '{ m -> k h:l_ens d_isclose m } m_ap ns
   cols := ", " t:j_oin '{ m -> wh c_at " s_elect " c_at d_isclose m } m_ap ns
   rows := (k h:f_unction "Rows") c_at " := { " c_at wh c_at " " c_at (tg h:p_attern ns) c_at " -> (" c_at tg c_at ", " c_at cols c_at ") }"
-  "\n" t:j_oin (e_nclose tag) c_at (e_nclose make) c_at (e_nclose is) c_at gets c_at sets c_at e_nclose rows
+  "\n" t:j_oin (e_nclose tag) c_at (e_nclose make) c_at (e_nclose is) c_at gets c_at sets c_at lenses c_at e_nclose rows
 }
