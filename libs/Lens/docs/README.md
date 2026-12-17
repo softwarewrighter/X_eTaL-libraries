@@ -41,7 +41,7 @@ with a letter for the new part's type of its own.
 | `(lens le:p_ut v)_ s` | `(a, b -> c -> d) -> b -> c -> d` | a copy of `s` with `v` as that part |
 | `(lens le:o_ver 'f)_ s` | `(a -> b, c -> a -> d) -> (b -> c) -> a -> d` | a copy of `s` with `f` applied to that part |
 | `outer le:i_n inner` | `(a -> b, c -> a -> d) -> (b -> e, f -> b -> c) -> (a -> e, f -> a -> d)` | the lens to the part `inner` reaches in the part `outer` reaches |
-| `le:a_t k` | `Int -> (Box a -> a, a -> Box a -> Box a)` | what is in box `k` of a boxed list |
+| `le:a_t k` | `Int -> (Box a -> a, b -> Box b -> Box b)` | what is in box `k` of a boxed list |
 | `le:c_ells k` | `Int -> (a -> a, b -> b -> b)` | the items of a plain array at the positions `k`, one or many; a matrix's rows |
 | `le:e_very lens` | `(a -> b, c -> d -> e) -> (Box a -> b, c -> Box d -> Box e)` | one number (or character) in every box of a list, together as a plain array |
 | `le:e_veryBox lens` | `(a -> b, c -> d -> e) -> (Box a -> Box b, Box c -> Box d -> Box e)` | the same for a part that is an array or a tuple: the parts as a boxed list |
@@ -78,14 +78,14 @@ Salem
       second le:g_et order
 5
       (second le:o_ver '{ c -> c * 10 })_ order
-(1: ann
-, 2: (Elm St, Salem)
+(1: "ann"
+, 2: ("Elm St", "Salem")
 , 3:
- .>-----------------------.
- | .--------. .---------. |
- | |(pen, 2)| |(ink, 50)| |
- | 'e-------' 'e--------' |
- 'e-----------------------'
+ .>---------------------------.
+ | .----------. .-----------. |
+ | |("pen", 2)| |("ink", 50)| |
+ | 'e---------' 'e----------' |
+ 'e---------------------------'
 )
       counts := lines le:i_n le:e_very count
       counts le:g_et order
@@ -131,9 +131,6 @@ value in another part than the getter reads breaks the first law.
   `("pen", 2.5)`. Write a second lens for the second type.
 - `le:c_ells` with one position twice breaks the first law when the two
   new items differ.
-- The type of `le:a_t` is printed with `Never` for its items at this
-  X_eTaL (ask X25, [docs/xetal-asks.md](../../../docs/xetal-asks.md));
-  it runs, and its uses are checked, as the table says.
 - An update that keeps the old whole copies each list on the path. A
   chain of updates that keeps only the last one does not: 200 updates
   of one item in a list of 200,000 took no measurable time, as with

@@ -1,5 +1,5 @@
-(Packet, 2, hello, 3)
-(Packet, 1, , 0)
+("Packet", 2, "hello", 3)
+("Packet", 1, "", 0)
 ok: codes by position
 ok: the kind of each
 ok: tagged Packet

@@ -2,7 +2,7 @@ l:g_et : (Any a, Any b, Any c) => (a -> b, c) -> a -> b
 l:p_ut : (Any a, Any b, Any c, Any d) => (a, b -> c -> d) -> b -> c -> d
 l:o_ver : (Any a, Any b, Any c, Any d) => (a -> b, c -> a -> d) -> (b -> c) -> a -> d
 l:i_n : (Any a, Any b, Any c, Any d, Any e, Any f) => (a -> b, c -> a -> d) -> (b -> e, f -> b -> c) -> (a -> e, f -> a -> d)
-l:a_t : Int -> (Box Never -> Never, Never -> Box Never -> Box Never)
+l:a_t : (Any a, Any b) => Int -> (Box a -> a, b -> Box b -> Box b)
 l:c_ells : Int -> (a -> a, b -> b -> b)
 l:e_very : (Any a, Any d, Any e) => (a -> b, c -> d -> e) -> (Box a -> b, c -> Box d -> Box e)
 l:e_veryBox : (Any a, Any b, Any c, Any d, Any e) => (a -> b, c -> d -> e) -> (Box a -> Box b, Box c -> Box d -> Box e)

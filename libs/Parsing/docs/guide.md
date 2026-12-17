@@ -86,7 +86,7 @@ reads it directly:
 
 ```
       ("bad-range right", "a loop variable (for)", e_nclose "for") pa:b_inding "for i:=0..10"
-(for, i, 0, 10)
+("for", "i", "0", "10")
 ```
 
 four texts back: the word, the index, the low bound, the high bound.
@@ -189,7 +189,7 @@ checks and `pa:a_pplied` takes apart into (name, arguments):
       pa:a_pplied? "len(A)"
 1
       "bad-range right" pa:a_pplied "len(A)"
-(1: len
+(1: "len"
 , 2:
  .>----.
  | .>. |
@@ -227,7 +227,7 @@ brackets that must end the text (its own refusal, separate from
 
 ```
       "bad-range right" pa:r_eference "A[0]"
-(1: A
+(1: "A"
 , 2:
  .>----.
  | .>. |

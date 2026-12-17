@@ -1,0 +1,1 @@
+Move XETAL_COMMIT from b43a5346 to X_eTaL main at 13d763f2 or later (the Never fix, ask X25; text inside tuples printed quoted, D251). Run every library's baselines, review and re-bless only expected changes, update the pages' examples, mark X25 landed, drop the Never note from Lens' page, gate, publish.

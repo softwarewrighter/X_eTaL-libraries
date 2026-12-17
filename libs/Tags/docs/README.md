@@ -74,11 +74,11 @@ From `../tests/basics.xtl`:
 ```
       s := u:s_tate (8.0 4.0, 0.0 0.0, 0.0 0.0, 0)
       s
-(State, 8.0 4.0, 0.0 0.0, 0.0 0.0, 0)
+("State", 8.0 4.0, 0.0 0.0, 0.0 0.0, 0)
       u:s_tateW s
 8.0 4.0
       (1 + u:s_tateK s) u:s_etStateK s
-(State, 8.0 4.0, 0.0 0.0, 0.0 0.0, 1)
+("State", 8.0 4.0, 0.0 0.0, 0.0 0.0, 1)
 ```
 
 ### Choices that carry data: s_um<
