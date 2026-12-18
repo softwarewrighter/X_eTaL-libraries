@@ -1,0 +1,1 @@
+Glass/cap-convergence presentation registered: 640x480, 64 spp, Philox (pixel, sample) path keys replacing consecutive keys that banded under the minimal-standard sampler; Glass and demo unchanged; other four manifests re-record renderer digest only; check-presentations --require-all and just gate pass. Commit 1a852a9. Step 028 (site Web Worker) added.
