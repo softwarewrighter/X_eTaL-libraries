@@ -1,0 +1,8 @@
+number = 28
+slug = "site-run-worker"
+status = "pending"
+description = "User request 2026-12-17: the live site must not freeze the tab. Run (site/src..."
+role = "production"
+context_files = []
+created_at = "2026-12-17T15:52:53"
+commits = []

@@ -28,24 +28,37 @@ states its native resolution and sample count in its caption.
 | Extrusion/logo | 800 by 200 | 4 |
 | RayTrace/diagnostic | 640 by 426 | 4 |
 | Glass/example | 640 by 360 | 64 |
+| Glass/cap-convergence | 640 by 480 | 64 |
 
-The glass presentation selects the top 360 rows of its 640 by 480
+The Glass/example presentation selects the top 360 rows of its 640 by 480
 camera raster, retaining the complete sphere, panel and shadow while
 omitting extra lower foreground. Ray coordinates and samples are
 unchanged; this is a native camera window, with no image scaling.
 The manifest records both camera dimensions and output dimensions.
 
 Glass/example is the presentation-backed lens/area scene. The former
-basic example is now Glass/cap-convergence, a numerical diagnostic. A partial
-64-sample presentation exposed spatial bands from its legacy path-key
-mapping, so that image is held back for a sampling correction. The
-Philox-based default example is the presentation scene for glass. Older
-links to #Glass/lens-area still open that same scene.
+basic example is now Glass/cap-convergence, a numerical diagnostic with a
+presentation of its own. The Philox-based example stays the library's
+default. Older links to #Glass/lens-area still open that same scene.
+
+The cap-convergence presentation does not number its paths 0, 1, 2, ... as
+the small demo does. `gl:u_niform` multiplies the path key by a constant,
+so consecutive keys give evenly spaced samples, and a first 64-sample
+render showed them as vertical bands. The presentation takes each path's
+key from Random's Philox instead: the word for [pixel, sample,
+4294967295, 0] under seed 123, modulo 2147483646, the size of
+`gl:u_niform`'s key range. Each path then starts at an unrelated state of
+the same generator. The modulus favors 4 of the keys by one part in two,
+too few to show. On a 128 by 96 crop of the sphere at 64 samples per
+pixel, the correlation of one pixel's noise with the next one's fell from
+0.84 to -0.04 down and from -0.76 to -0.05 across, with the same mean
+(92.1 and 92.0 of 255). Glass, its
+`gl:u_niform` and the demo's recorded numbers are unchanged.
 
 Film samples use a centered square subpixel grid. X_eTaL averages
 linear RGB before RayTrace applies exposure and the sRGB transfer.
 The lens/area program retains deterministic Philox lens and transport
-samples. The legacy basic-glass diagnostic is unchanged.
+samples.
 The presentation lens/area path cap is 16, versus 4 in the quick demo.
 This does not add caustics, dispersion or bloom. Finite sampling can
 still leave noise, especially around glass and soft shadows.
@@ -68,6 +81,7 @@ just presentation-scene Scene/logo
 just presentation-scene Extrusion/logo
 just presentation-scene RayTrace/diagnostic
 just presentation-scene Glass/example
+just presentation-scene Glass/cap-convergence
 just check-presentations --require-all
 ```
 
@@ -115,10 +129,14 @@ A change the probes disagree with requires a new render. Examples: the
 underline lint fix of Glass, Random, RayTrace and Scene (`step_` to
 `s_tep`, rename only), and Strings' `u_nwords` and wider blanks (the
 scenes' macros import Strings but none of their text holds a carriage
-return, vertical tab or form feed). Pending offline images are
+return, vertical tab or form feed). Likewise a change to the
+render script that leaves a scene's chunk programs unchanged (every
+recorded chunk source hash still matches) re-records only its
+`renderer_sha256`, as the Glass/cap-convergence keys did for the
+other four scenes. Pending offline images are
 reported explicitly. Before the presentation
 work is complete, `just check-presentations --require-all` must pass for
-all four scenes in the table.
+all five scenes in the table.
 
 The existing small SVG pictures remain exact native/browser regression
 fixtures. The site tests execute these small demos and compare their

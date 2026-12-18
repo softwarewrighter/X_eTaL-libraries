@@ -17,7 +17,7 @@ import zlib
 ROOT = Path(__file__).resolve().parent.parent
 SCENES = {"Scene/logo": (640, 320, 2), "Extrusion/logo": (800, 200, 2),
           "RayTrace/diagnostic": (640, 426, 2),
-          "Glass/example": (640, 360, 8)}
+          "Glass/example": (640, 360, 8), "Glass/cap-convergence": (640, 480, 8)}
 SCENE_ALIASES = {"Glass/lens-area": "Glass/example"}
 
 
@@ -103,7 +103,13 @@ qualitylinear := (((((((area gl:r_enderArea 0.00001 100.0 1e-10 0.000001)_ 2 3 r
     elif scene == "Glass/cap-convergence":
         source += "qualityorigins := qualityeye\nqualitydirections := qualitypinhole\n"
         source += "qualitymedium := imageWorld gl:m_ediums qualityorigins\n"
-        source += "qualitykeys := qualitysamples + qualityspp * qualitypixels\n"
+        # gl:u_niform is a minimal-standard generator: consecutive path keys give
+        # evenly spaced samples, seen as vertical bands. A Philox word for each
+        # (pixel, sample), taken into its key range, starts every path at an
+        # unrelated state; gl:u_niform itself is unchanged.
+        source = source.replace('"rt:" u_se< "RayTrace"\n', '"rt:" u_se< "RayTrace"\n"r:" u_se< "Random"\n', 1)
+        source += "qualityidentities := o_\\ (4 c_at qualityn) r_eshape qualitypixels c_at qualitysamples c_at (qualityn r_eshape 4294967295) c_at qualityn r_eshape 0\n"
+        source += "qualitykeys := (123 r:s_ampleKeys qualityidentities) m_od 2147483646\n"
         source += "qualitylinear := (((((((imageWorld gl:r_ender clip)_ environment)_ qualityorigins)_ qualitydirections)_ qualitymedium)_ qualitykeys)_ 123 16)\n"
     else:
         source += "qualityorigins := qualityeye\nqualitydirections := qualitypinhole\n"

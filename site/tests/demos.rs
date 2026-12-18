@@ -18,7 +18,7 @@ fn graphics_libraries_open_on_finished_scenes() {
     }
     let glass = library("Glass").unwrap();
     let diagnostic = glass.demos.iter().position(|d| d.name == "cap-convergence").unwrap();
-    assert_eq!(reference_demo(glass, diagnostic).unwrap().name, "example");
+    assert_eq!(reference_demo(glass, diagnostic).unwrap().name, "cap-convergence");
     let strings = library("Strings").unwrap();
     assert_eq!(default_demo(strings), 0);
     assert!(reference_demo(strings, 0).is_none());

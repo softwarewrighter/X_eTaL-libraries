@@ -99,7 +99,7 @@ def check(base, driver, binary=None, max_preview_ms=2000):
         reference_visible()
         screenshot("desktop-glass")
         navigate("#Glass/cap-convergence")
-        wait("return document.querySelector('.preview-label a')?.textContent === 'example.xtl'")
+        wait("return document.querySelector('.chip.current')?.textContent === 'cap-convergence.xtl' && !document.querySelector('.preview-label a')")
         reference_visible()
         assert js("return !document.querySelector('.program-source').open"), "diagnostic source starts collapsed"
         navigate("#RayTrace")

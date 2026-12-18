@@ -12,6 +12,8 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-17
 
+- 21:20 `feat` Glass/cap-convergence presentation, 640 by 480 at 64 samples per pixel: the render keys each path by a Philox word of (pixel, sample) instead of consecutive numbers, which banded under the minimal-standard sampler; Glass and its demo unchanged. The other four manifests re-record only the render script's digest. Step 028 (site runs in a Web Worker) added.
+- 16:40 `refactor` Branch gpu/8bd438d-underline (dc65b9e, X_eTaL-gpu ask RL12): e7cfcfd's underline renames on 8bd438d without RL7, for the GPU repository's pin; not merged into main.
 - 09:25 `docs` CHANGES.md: step 027's closing entry moved under its own day.
 - 09:10 `chore` Step 027 xetal-bump-13d763f2 closed; 019 stays the current step.
 

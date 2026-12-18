@@ -177,6 +177,13 @@ stream has no global state and replays the same prefix for any ray chunk.
 It is a diagnostic sampler, with no promise of independent streams or
 low-discrepancy pixel/lens samples. Changing seed changes the paths.
 
+Consecutive IDs give evenly spaced samples: their first values differ by
+a constant, modulo 1. Numbered 0, 1, 2, ... across an image, they show as
+bands. For an image, give each path a scattered ID instead, such as
+`(seed r:s_ampleKeys identities) m_od 2147483646` (Random's Philox, one
+row [pixel, sample, 4294967295, 0] per path), as the cap-convergence
+presentation does, or use the counter-sampled transport below.
+
 Preflight and mixed primitive lookup are CPU reference operations, not
 an acceleration structure. State memory stays bounded by input scene
 arrays and per-ray arrays. Work scales with cap, ray/primitive/light

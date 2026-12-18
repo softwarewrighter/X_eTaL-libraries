@@ -1320,3 +1320,18 @@ expanded source and has no tuples. Whether to adopt the tuple idiom
 for new exports, add an apply macro here, or ask for Apply to move
 into X_eTaL's standard library is the user's call; the asks table is
 unchanged until then.
+
+### Cap-convergence presentation (2026-12-17, step 019)
+
+The held legacy diagnostic now has its own presentation: Glass/cap-
+convergence, 640 by 480 at 64 samples per pixel. The bands came from
+the keys, not from `gl:u_niform`: the render numbered paths 0, 1, 2,
+..., and the minimal-standard generator turns consecutive keys into
+evenly spaced samples. The render program now keys each path by a
+Philox word of (pixel, sample), taken into the generator's key range;
+Glass, its sampler and the demo's numeric baselines are unchanged.
+On a 128 by 96 crop of the sphere the residual correlation with the
+pixel below fell from 0.84 to -0.04 and with the pixel beside from
+-0.76 to -0.05, at the same mean (92.1 and 92.0 of 255). The other
+four manifests' chunk sources are unchanged; only their recorded
+renderer digest moved. Glass/example stays the library's default.
