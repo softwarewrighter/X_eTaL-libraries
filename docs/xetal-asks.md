@@ -38,6 +38,7 @@ or example, and the workaround in use.
 | X23 | open | bug | An empty result typed `Char` that is a numeric empty at run time: `f_ormat` of an empty number vector (typed `a -> Char`), `e_nlist` of no boxes, and `0 t_ake []D`, `10 d_rop []D`, `"" c_at e` (which takes the empty kind from the right) all give the numeric empty (`d_isplay` draws `~`); a `s_tring` conversion would be `f_ormat` once it keeps its type | Strings (`u_nwords`) | `c_at ""` on the right forces a Char empty |
 | X24 | landed (X_eTaL b43a5346, step 278, B34/D248: b_itAnd, b_itOr, b_itXor, b_itNot, s_hiftLeft, s_hiftLeftWrap, s_hiftRight; pinned b43a5346) | speed | Bitwise operations on whole Int arrays (and, or, xor, not, shifts): X_eTaL has none, so a library emulates them, and Bits' `b:x_or` (63 bit columns per number, `e_ncode`, compare, `d_ecode`) is about 14 times slower than plain arithmetic of the same size: ten xors of 32,000 words take 1.48 s, ten mods and products 0.10 s | Bits (`x_or`, `g_ray`, `u_ngray`), Random (`p_hilox`, `s_amples`: 40 xors a batch, about 0.19 ms a draw; X_eTaL-WSP's ask L1) | Bits keeps its emulation; Random's Philox is to xor 32-bit words a byte at a time through a 65,536-entry table (about 6 times faster, same words) |
 | X25 | landed (X_eTaL 13d763f2, step 284, T11/D252; pinned 13d763f2) | bug | The type of a function giving a pair of functions on a boxed list was printed with `Never` where a type variable belongs: Lens' `a_t` ran, and its uses were checked, but its type read `Int -> (Box Never -> Never, Never -> Box Never -> Box Never)` | Lens (`a_t`) | none needed |
+| X26 | open | feature | `.xtln` read and written in memory, not only in files: `text []X_READ example` (the value of an entry-free `.xtln` text, typed by the example as `[]X_GET` types it, with its checks and errors) and `[]X_SHOW value` (the canonical text `[]X_PUT` writes). With them a library converts JSON, TOML or YAML to a typed value through `.xtln` text, and the language's one typed reader does every check | the planned format library (JSON, TOML, YAML; serde's role) | a scratch file: `text []N_PUT f` then `(f, "e") []X_GET example`, and `f []X_PUT ("e", v)` then `[]N_GET f` |
 
 Checked 2026-11-29 against X_eTaL's ledger at the pin (`docs/asks.toml`
 and `docs/X_eTaL-libraries-asks.md` in bcdd353): X17 moved to landed
@@ -419,3 +420,34 @@ prototype of Lens.
 
 Landed at 13d763f2 (pinned): `(Any a, Any b) => Int -> (Box a -> a, b ->
 Box b -> Box b)`.
+
+### X26: `.xtln` in memory
+
+`[]X_GET`, `[]X_PUT` and `[]X_TEXT` work on files only. A library that
+reads JSON, TOML or YAML (X_eTaL's `demos/xtln/` converters read each
+into a node table and write it as `.xtln` text) can give that text a
+type only by writing it to a file and reading it back:
+
+```
+text := "db := ((\"host\", \"x.local\"), (\"port\", 5432))\n"
+_ := text []N_PUT "scratch.xtln"
+("scratch.xtln", "db") []X_GET (("host", ""), ("port", 0))
+```
+
+gives `(("host", "x.local"), ("port", 5432))` at 13d763f2, and the
+other way `"scratch.xtln" []X_PUT ("db", v)` then `[]N_GET
+"scratch.xtln"`. A file is wrong for a library: the live demo has no
+disk, two calls at once would share the path, and the file outlives
+the call.
+
+Asked for: `text []X_READ example`, the value written in `.xtln` text
+(one value, no entry name), with `[]X_GET`'s rules: the type fixed
+where the program is compiled, the example's shape and field names
+checked, errors naming what differs, nothing in the text run; and
+`[]X_SHOW value`, the canonical text `[]X_PUT` writes for it. Names
+and the exact form are X_eTaL's to decide.
+
+Why it matters: Rust's serde gives a typed value from JSON by
+deriving code for each type. Here the typed reader already exists in
+the language; these two let every format reach it, so no library has
+to check types a second time.

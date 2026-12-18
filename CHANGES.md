@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-17
 
+- 21:45 `docs` Ask X26 filed: `.xtln` read and written in memory (`[]X_READ`, `[]X_SHOW`), so JSON, TOML and YAML reach a typed value through the language's own reader; the workaround is a scratch file.
 - 21:42 `chore` Step 019 legacy-glass-sampling closed (1a852a9); 028 site-run-worker is current.
 - 21:20 `feat` Glass/cap-convergence presentation, 640 by 480 at 64 samples per pixel: the render keys each path by a Philox word of (pixel, sample) instead of consecutive numbers, which banded under the minimal-standard sampler; Glass and its demo unchanged. The other four manifests re-record only the render script's digest. Step 028 (site runs in a Web Worker) added.
 - 16:40 `refactor` Branch gpu/8bd438d-underline (dc65b9e, X_eTaL-gpu ask RL12): e7cfcfd's underline renames on 8bd438d without RL7, for the GPU repository's pin; not merged into main.
