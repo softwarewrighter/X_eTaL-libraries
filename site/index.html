@@ -6,6 +6,9 @@
   <title>X_eTaL libraries</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link data-trunk rel="rust" data-bin="xetal-libraries-site" />
+  <!-- Programs run in X_eTaL's runner, a Web Worker, so a long run never freezes the page. -->
+  <link data-trunk rel="rust" href="../work/xetal/components/web/crates/xetal-runner/Cargo.toml" data-bin="xetal-runner"
+        data-type="worker" data-loader-shim />
   <link data-trunk rel="copy-file" href="../images/xetal-logo.png" />
   <link data-trunk rel="copy-file" href="../images/favicon.svg" />
   <link data-trunk rel="css" href="style.css" />

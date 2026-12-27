@@ -77,13 +77,16 @@ def check(base, driver, binary=None, max_preview_ms=2000):
             wait(f"return document.querySelector('section > h2')?.textContent.startsWith({json.dumps(lib)}) && document.querySelector('.chip.current')?.textContent === {json.dumps(demo + '.xtl')}")
             reference_visible()
             before = js("return document.querySelector('.reference-preview img').src")
-            elapsed = request("POST", prefix + "/execute/async", {
+            # Runs go to a worker: the click returns at once and the page keeps
+            # painting, so the budget is the run's own time, as the page shows it.
+            request("POST", prefix + "/execute/async", {
                 "script": "const done=arguments[arguments.length-1]; const start=performance.now(); document.querySelector('button.run').click(); requestAnimationFrame(()=>requestAnimationFrame(()=>done(performance.now()-start)));",
                 "args": []})
             wait("return document.querySelector('.quick-output svg') !== null && document.querySelector('.run-timing') !== null")
             assert js("return document.querySelector('.reference-preview img').src") == before, "default Run preserves the presentation"
+            elapsed = 1000 * float(js("return document.querySelector('.run-timing').textContent.match(/[0-9.]+/)[0]"))
             timings[name] = round(elapsed, 1)
-            print(f"ok: actual default {name}: {elapsed:.0f} ms click-to-paint; " + js("return document.querySelector('.run-timing').textContent"), flush=True)
+            print(f"ok: actual default {name}: {elapsed:.0f} ms run; " + js("return document.querySelector('.run-timing').textContent"), flush=True)
         (output / "preview-latency.json").write_text(json.dumps(timings, indent=2) + "\n")
         slow = {name: ms for name, ms in timings.items() if ms >= max_preview_ms}
         assert not slow, f"actual default previews exceed {max_preview_ms:.0f} ms: {slow}"
@@ -102,6 +105,16 @@ def check(base, driver, binary=None, max_preview_ms=2000):
         wait("return document.querySelector('.chip.current')?.textContent === 'cap-convergence.xtl' && !document.querySelector('.preview-label a')")
         reference_visible()
         assert js("return !document.querySelector('.program-source').open"), "diagnostic source starts collapsed"
+        # The diagnostic runs for minutes in the worker: the page stays
+        # responsive (a timer fires on time), shows that it runs, and Stop ends it.
+        button("Run diagnostic")
+        wait("return document.querySelector('.running .spinner') !== null && document.querySelector('button.stop') !== null")
+        lag = request("POST", prefix + "/execute/async", {
+            "script": "const done=arguments[arguments.length-1]; const a=performance.now(); setTimeout(()=>done(performance.now()-a-200), 200);",
+            "args": []})
+        assert lag < 200, f"page responsive while the diagnostic runs (timer {lag:.0f} ms late)"
+        button("Stop")
+        wait("return !document.querySelector('.running') && document.querySelector('pre.err')?.textContent.includes('stopped')")
         navigate("#RayTrace")
         wait("return document.querySelector('.chip.current')?.textContent === 'diagnostic.xtl'")
         reference_visible()

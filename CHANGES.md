@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-12-27
+
+- 11:30 `feat` Site runs in X_eTaL's runner, a Web Worker: a long run no longer freezes the tab; a spinner, the time so far, streamed output and Stop; one worker kept and warmed when the page loads (ask X27 filed for the runner's hook); the page falls back to running programs itself. Step 029 (cap-convergence lower-noise render) added.
+
 ## 2026-12-17
 
 - 21:45 `docs` Ask X26 filed: `.xtln` read and written in memory (`[]X_READ`, `[]X_SHOW`), so JSON, TOML and YAML reach a typed value through the language's own reader; the workaround is a scratch file.

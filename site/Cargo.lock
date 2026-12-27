@@ -1481,6 +1481,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "xetal-collection"
+version = "0.1.0"
+dependencies = [
+ "xetal-macro",
+]
+
+[[package]]
 name = "xetal-complexity"
 version = "0.1.0"
 dependencies = [
@@ -1686,6 +1693,7 @@ dependencies = [
  "xetal-macro",
  "xetal-play",
  "xetal-program",
+ "xetal-runner",
  "xetal-store",
  "xetal-view",
  "xetal-webclock",
@@ -1992,6 +2000,22 @@ dependencies = [
  "xetal-array",
  "xetal-base",
  "xetal-value",
+]
+
+[[package]]
+name = "xetal-runner"
+version = "0.1.0"
+dependencies = [
+ "js-sys",
+ "wasm-bindgen",
+ "web-sys",
+ "xetal-clock",
+ "xetal-collection",
+ "xetal-play",
+ "xetal-store",
+ "xetal-tty",
+ "xetal-webclock",
+ "yew",
 ]
 
 [[package]]

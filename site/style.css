@@ -57,6 +57,10 @@ textarea.editor { width: 100%; font-size: 0.92rem; line-height: 1.4; padding: 12
 .line-input input { flex: 1; min-width: 0; font: inherit; font-family: var(--mono); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
 .hint { color: var(--muted); font-size: 0.85rem; }
 .run-timing { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.running { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; }
+.spinner { width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
 pre.err { color: var(--err); }
 .pictures svg { width: 100%; max-width: 768px; height: auto; margin: 6px 0; }
 .pictures figure { margin: 12px 0; }

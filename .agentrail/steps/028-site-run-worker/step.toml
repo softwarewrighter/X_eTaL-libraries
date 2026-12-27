@@ -1,6 +1,6 @@
 number = 28
 slug = "site-run-worker"
-status = "pending"
+status = "in-progress"
 description = "User request 2026-12-17: the live site must not freeze the tab. Run (site/src..."
 role = "production"
 context_files = []

@@ -1335,3 +1335,25 @@ pixel below fell from 0.84 to -0.04 and with the pixel beside from
 -0.76 to -0.05, at the same mean (92.1 and 92.0 of 255). The other
 four manifests' chunk sources are unchanged; only their recorded
 renderer digest moved. Glass/example stays the library's default.
+
+### Runs in a Web Worker (2026-12-27, step 028)
+
+Run used to run the program on the page's own thread, so a long run
+(Glass/cap-convergence's diagnostic, about 4.5 minutes) froze the tab
+and Chrome offered to kill it. Runs now go to X_eTaL's runner
+(`xetal-runner`), a Web Worker built by trunk beside the site: the
+page keeps painting (a timer fired within 5 ms of schedule through a
+whole diagnostic run), shows a spinner and the time so far, streams
+the output, and Stop ends the run. Typed input (`[]R_EAD`) reaches the
+worker as the runner's line messages. If a worker cannot start, the
+page runs programs itself as before.
+
+The runner's own hook starts a worker per run; the site keeps one
+worker, warmed with a short program when the page loads (ask X27
+names this). With it a featured small test took 4.5 to 5.0 s on a
+loaded machine, where the published page took 5.9 to 6.7 s in the
+same tab at the same time (decided with the user: a few seconds with
+a responsive page is acceptable). The scene-page check now reads the
+run's own time and checks that the page stays responsive during the
+diagnostic and that Stop ends it.
+

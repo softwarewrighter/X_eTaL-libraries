@@ -39,6 +39,7 @@ or example, and the workaround in use.
 | X24 | landed (X_eTaL b43a5346, step 278, B34/D248: b_itAnd, b_itOr, b_itXor, b_itNot, s_hiftLeft, s_hiftLeftWrap, s_hiftRight; pinned b43a5346) | speed | Bitwise operations on whole Int arrays (and, or, xor, not, shifts): X_eTaL has none, so a library emulates them, and Bits' `b:x_or` (63 bit columns per number, `e_ncode`, compare, `d_ecode`) is about 14 times slower than plain arithmetic of the same size: ten xors of 32,000 words take 1.48 s, ten mods and products 0.10 s | Bits (`x_or`, `g_ray`, `u_ngray`), Random (`p_hilox`, `s_amples`: 40 xors a batch, about 0.19 ms a draw; X_eTaL-WSP's ask L1) | Bits keeps its emulation; Random's Philox is to xor 32-bit words a byte at a time through a 65,536-entry table (about 6 times faster, same words) |
 | X25 | landed (X_eTaL 13d763f2, step 284, T11/D252; pinned 13d763f2) | bug | The type of a function giving a pair of functions on a boxed list was printed with `Never` where a type variable belongs: Lens' `a_t` ran, and its uses were checked, but its type read `Int -> (Box Never -> Never, Never -> Box Never -> Box Never)` | Lens (`a_t`) | none needed |
 | X26 | open | feature | `.xtln` read and written in memory, not only in files: `text []X_READ example` (the value of an entry-free `.xtln` text, typed by the example as `[]X_GET` types it, with its checks and errors) and `[]X_SHOW value` (the canonical text `[]X_PUT` writes). With them a library converts JSON, TOML or YAML to a typed value through `.xtln` text, and the language's one typed reader does every check | the planned format library (JSON, TOML, YAML; serde's role) | a scratch file: `text []N_PUT f` then `(f, "e") []X_GET example`, and `f []X_PUT ("e", v)` then `[]N_GET f` |
+| X27 | open | feature | `xetal-runner`'s page hook (`use_runs`) keeps one worker between runs and lets a page warm it, or makes `worker_url` public so a page's own hook can: today it starts a new worker for every run, and a new worker's WebAssembly runs on baseline code until its hot functions are optimized | the live site (`site/src/runs.rs`) | the site's own hook, `site/src/runs.rs`: one worker started with the page, a warm-up program run first with its output dropped, replaced only after Stop; it copies `worker_url`'s loader shim |
 
 Checked 2026-11-29 against X_eTaL's ledger at the pin (`docs/asks.toml`
 and `docs/X_eTaL-libraries-asks.md` in bcdd353): X17 moved to landed
@@ -451,3 +452,24 @@ Why it matters: Rust's serde gives a typed value from JSON by
 deriving code for each type. Here the typed reader already exists in
 the language; these two let every format reach it, so no library has
 to check types a second time.
+
+### X27: one warm worker for a page's runs
+
+`xetal-runner` gives a page its worker, its protocol and its output
+reducer, and its hook `use_runs` starts a new `Worker` for every run
+(`session.rs`, at 13d763f2). A new worker's WebAssembly starts on the
+browser's baseline code: on the live site a featured scene's small
+test took about 5 s in a fresh worker and about 1 s on the page
+itself, measured in one tab, before the site kept its worker.
+
+The site now has its own hook (`site/src/runs.rs`): one worker
+started when the page loads, a short warm-up program (an import of
+Glass and a loop through the evaluator) run first with its output
+dropped, the worker replaced only after Stop or a failure. To reach
+the worker it copies `worker_url`'s loader shim, since that function
+is `pub(crate)`.
+
+Asked for: `use_runs` (or a variant) that keeps its worker between
+runs and accepts a warm-up request, or a public `worker_url`, so the
+site can use the runner's hook and drop its copy. Names and the form
+are X_eTaL's to decide.

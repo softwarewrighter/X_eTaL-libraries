@@ -1,6 +1,7 @@
 //! The browser app: run with trunk (just serve, just pages).
 
 mod app;
+mod runs;
 
 fn main() {
     console_error_panic_hook::set_once();

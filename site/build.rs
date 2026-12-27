@@ -14,6 +14,13 @@ const REPO: &str = "https://github.com/softwarewrighter/X_eTaL-libraries/blob/ma
 fn main() {
     let libs = Path::new(env!("CARGO_MANIFEST_DIR")).join("../libs");
     println!("cargo:rerun-if-changed={}", libs.display());
+    // A build id for the worker's files (src/runs.rs): the page loads them
+    // through URLs carrying it, so no browser runs a new page with a cached
+    // old worker. Trunk does not hash the worker's names; the id is the
+    // build's time, new whenever the libraries or the X_eTaL pin change.
+    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+    println!("cargo:rustc-env=XETAL_SITE_BUILD={secs}");
+    println!("cargo:rerun-if-changed={}", Path::new(env!("CARGO_MANIFEST_DIR")).join("../XETAL_COMMIT").display());
     let mut names: Vec<PathBuf> = fs::read_dir(&libs)
         .expect("libs/")
         .flatten()

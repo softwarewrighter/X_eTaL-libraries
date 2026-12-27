@@ -13,7 +13,33 @@ use yew::prelude::*;
 use xetal_libraries_site::drawn::program;
 use xetal_libraries_site::render::decorated;
 use xetal_libraries_site::session::{reads_lines, Session, State};
+use xetal_libraries_site::store::library_files;
+use xetal_runner::{Mode, Request};
+
+use crate::runs::use_runs;
 use xetal_libraries_site::{default_demo, reference_demo, expansion, expansion_marked, library, Library, FEATURED_SCENES, GROUPS, LIBRARIES};
+
+/// The page's clock, in milliseconds.
+fn now_ms() -> f64 {
+    web_sys::window().and_then(|w| w.performance()).map(|p| p.now()).unwrap_or(0.0)
+}
+
+/// Output without the terminal's color codes (the worker colors what a
+/// program writes to standard error).
+fn plain(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut chars = text.chars();
+    while let Some(c) = chars.next() {
+        if c == '\x1b' {
+            for d in chars.by_ref() {
+                if d.is_ascii_alphabetic() { break; }
+            }
+        } else {
+            out.push(c);
+        }
+    }
+    out
+}
 
 /// A program in its rendered form, as a block, its equations drawn as
 /// math (drawn::program).
@@ -96,6 +122,12 @@ pub fn app() -> Html {
     let tab = use_state(|| Tab::Demos);
     let text = use_state(|| start.0.demos.get(start.1).map(|d| d.source.to_string()).unwrap_or_default());
     let output = use_state(Output::default);
+    // Runs in the worker (X_eTaL's runner): the page stays responsive,
+    // shows how long a run has taken, and Stop ends it.
+    let runs = use_runs();
+    let started = use_state(|| None::<f64>);
+    let tick = use_state(|| 0.0f64);
+    let elapsed = use_state(|| None::<f64>);
     let seed = use_state(|| 1u64);
     let editing = use_state(|| false);
     let expanded = use_state(|| false);
@@ -106,7 +138,7 @@ pub fn app() -> Html {
     {
         // Ready to type as soon as the program asks.
         let line_input = line_input.clone();
-        use_effect_with(output.waiting, move |waiting| {
+        use_effect_with(output.waiting || runs.output.waiting, move |waiting| {
             if let (true, Some(input)) = (*waiting, line_input.cast::<HtmlInputElement>()) {
                 let _ = input.focus();
             }
@@ -130,7 +162,9 @@ pub fn app() -> Html {
     let shown: Rc<RefCell<String>> = use_mut_ref(|| hash_of(start.0, start.1));
     let choose = {
         let (lib, demo, text, output, shown, home, library_menu, editing, expanded) = (lib.clone(), demo.clone(), text.clone(), output.clone(), shown.clone(), home.clone(), library_menu.clone(), editing.clone(), expanded.clone());
+        let clear = runs.clear.clone();
         move |l: &'static Library, i: usize| {
+            clear.emit(());
             home.set(false);
             library_menu.set(false);
             editing.set(false);
@@ -176,9 +210,11 @@ pub fn app() -> Html {
         });
     }
 
-    let run = {
-        let (text, output, seed, session) = (text.clone(), output.clone(), seed.clone(), session.clone());
-        Callback::from(move |_| {
+    // On the page's own thread: only when the browser cannot start a worker.
+    let run_here = {
+        let (text, output, seed, session, clear) = (text.clone(), output.clone(), seed.clone(), session.clone(), runs.clear.clone());
+        Callback::from(move |_: ()| {
+            clear.emit(());
             *session.borrow_mut() = None;
             if reads_lines(&text) {
                 output.set(match Session::start(&text, *seed) {
@@ -198,12 +234,56 @@ pub fn app() -> Html {
             output.set(Output { out: r.out, err: r.err, pictures: r.pictures, ran: true, waiting: false, elapsed_ms });
         })
     };
+    let run = {
+        let (text, output, seed, start, started, elapsed, unavailable, run_here) =
+            (text.clone(), output.clone(), seed.clone(), runs.start.clone(), started.clone(), elapsed.clone(), runs.unavailable, run_here.clone());
+        Callback::from(move |_: MouseEvent| {
+            if unavailable {
+                return run_here.emit(());
+            }
+            output.set(Output::default());
+            elapsed.set(None);
+            started.set(Some(now_ms()));
+            start.emit(Request { src: (*text).clone(), seed: *seed, mode: Mode::Run, boxed: false, frames: false, files: library_files() });
+        })
+    };
+    let stop = {
+        let stop = runs.stop.clone();
+        Callback::from(move |_: MouseEvent| stop.emit(()))
+    };
+    {
+        // While a run goes on, the time it has taken, four times a second.
+        let (tick, started, elapsed) = (tick.clone(), started.clone(), elapsed.clone());
+        use_effect_with(runs.output.running, move |running| {
+            let timer = running.then(|| {
+                let t = tick.clone();
+                let every = Closure::<dyn Fn()>::new(move || t.set(now_ms()));
+                let id = web_sys::window().and_then(|w| w.set_interval_with_callback_and_timeout_and_arguments_0(every.as_ref().unchecked_ref(), 250).ok());
+                (every, id)
+            });
+            if !*running {
+                if let Some(s) = *started {
+                    elapsed.set(Some(now_ms() - s));
+                    started.set(None);
+                }
+            }
+            move || {
+                if let (Some((_every, Some(id))), Some(w)) = (timer, web_sys::window()) {
+                    w.clear_interval_with_handle(id);
+                }
+            }
+        });
+    }
     let enter_line = {
         let (output, session, line_input) = (output.clone(), session.clone(), line_input.clone());
+        let (type_line, worker_waiting) = (runs.type_line.clone(), runs.output.waiting);
         Callback::from(move |e: SubmitEvent| {
             e.prevent_default();
             let Some(input) = line_input.cast::<HtmlInputElement>() else { return };
-            if let Some(session) = session.borrow_mut().as_mut() {
+            if worker_waiting {
+                type_line.emit(input.value());
+                input.set_value("");
+            } else if let Some(session) = session.borrow_mut().as_mut() {
                 session.feed(&input.value());
                 input.set_value("");
                 output.set(advanced(session));
@@ -224,7 +304,9 @@ pub fn app() -> Html {
     };
     let reset = {
         let (lib, demo, text, output, editing, expanded) = (lib.clone(), demo.clone(), text.clone(), output.clone(), editing.clone(), expanded.clone());
+        let clear = runs.clear.clone();
         Callback::from(move |_| {
+            clear.emit(());
             text.set(lib.demos.get(*demo).map(|d| d.source.to_string()).unwrap_or_default());
             output.set(Output::default());
             editing.set(false);
@@ -235,8 +317,9 @@ pub fn app() -> Html {
         })
     };
     let edit = {
-        let (text, output) = (text.clone(), output.clone());
+        let (text, output, clear) = (text.clone(), output.clone(), runs.clear.clone());
         Callback::from(move |e: InputEvent| {
+            clear.emit(());
             let area: HtmlTextAreaElement = e.target_unchecked_into();
             text.set(area.value());
             output.set(Output::default());
@@ -346,6 +429,12 @@ pub fn app() -> Html {
     };
 
     let l: &'static Library = *lib;
+    let running = runs.output.running;
+    let output = match runs.output.run.as_ref() {
+        Some(r) => Output { out: plain(&r.out), err: r.err.clone(), pictures: r.pictures.clone(), ran: true, waiting: runs.output.waiting, elapsed_ms: *elapsed },
+        None => (*output).clone(),
+    };
+    let so_far = started.map(|s| (*tick - s).max(0.0) / 1000.0).unwrap_or(0.0);
     let reference = reference_demo(l, *demo);
     let diagnostic = l.name == "Glass" && l.demos.get(*demo).is_some_and(|d| d.name == "cap-convergence");
     let body = match *tab {
@@ -396,11 +485,14 @@ pub fn app() -> Html {
                             title="the program after its macros are expanded (xetal expand)">
                             { if *expanded { "Hide expansion" } else { "Expand" } }</button>
                         <button onclick={reroll} title="a new seed for r_oll!">{ format!("Seed {}", *seed) }</button>
-                        if let Some(ms) = output.elapsed_ms {
+                        if running {
+                            <button class="stop" onclick={stop}>{ "Stop" }</button>
+                            <span class="running" role="status"><span class="spinner" aria-hidden="true"></span>{ format!("Running: {so_far:.1} s") }</span>
+                        } else if let Some(ms) = output.elapsed_ms {
                             <span class="run-timing" role="status">{ format!("Run time: {:.2} s", ms / 1000.0) }</span>
                         }
                         if diagnostic {
-                            <span class="hint">{ "Runs the full cap-convergence diagnostic and may take longer." }</span>
+                            <span class="hint">{ "Runs the diagnostic program as written: a small trace that takes a few minutes. The page stays usable; Stop ends it. The picture above is the offline 640 by 480 render." }</span>
                         } else if reference.is_some() {
                             <span class="hint">{ "Runs a small live test; the antialiased reference stays above. Increase size in the program for a slower, larger render." }</span>
                         } else {
@@ -410,7 +502,7 @@ pub fn app() -> Html {
                     if output.ran && !output.pictures.is_empty() {
                         if reference.is_some() {
                             <details class="quick-output">
-                                <summary>{ if diagnostic { "Show the diagnostic render (low resolution)" } else { "Show the small test render (low resolution)" } }</summary>
+                                <summary>{ if diagnostic { "Show the diagnostic's own trace (low resolution)" } else { "Show the small test render (low resolution)" } }</summary>
                                 <div class="pictures">{ for pictures }</div>
                             </details>
                         } else {

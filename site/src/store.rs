@@ -65,3 +65,12 @@ impl Store for Memory {
 pub fn install() {
     xetal_store::install(Arc::new(Memory::with_libraries()));
 }
+
+/// Every library, its macros and the demos' data files, as path and
+/// text: what a run in the worker needs, which has no store of its own
+/// (it is sent with each program).
+pub fn library_files() -> Vec<(String, String)> {
+    let memory = Memory::with_libraries();
+    let files = memory.files.lock().map(|f| f.clone()).unwrap_or_default();
+    files.into_iter().collect()
+}
