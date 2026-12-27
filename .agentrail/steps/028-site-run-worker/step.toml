@@ -1,8 +1,9 @@
 number = 28
 slug = "site-run-worker"
-status = "in-progress"
+status = "completed"
 description = "User request 2026-12-17: the live site must not freeze the tab. Run (site/src..."
 role = "production"
 context_files = []
 created_at = "2026-12-17T15:52:53"
-commits = []
+completed_at = "2026-12-27T10:41:06"
+commits = ["a6030889f708ac29fb35012cfb3d8a1d004a1a8e"]

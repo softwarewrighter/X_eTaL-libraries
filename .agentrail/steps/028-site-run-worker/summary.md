@@ -1,0 +1,1 @@
+Site runs in xetal-runner's Web Worker (a603088): no freeze during long runs, spinner, elapsed time, streamed output, Stop, typed input, fallback to the page; own hook keeps one warmed worker (ask X27). Small test 4.5-5.0 s warm vs 5.9-6.7 s main thread in the same tab under load.
