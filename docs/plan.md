@@ -295,6 +295,75 @@ X_eTaL-Math repository may take this library over.
 | 5 | equations-latex | `e:t_ex<` and `e:b_oth<` from the same parse; LaTeX goldens; the library's README, docs page, a demo (the CNN layer), the catalog row; publish |
 | 6 | equations-notation | Done (2026-10-17, decided with the user after the blog's #11 found three silent wrong answers): one grammar read three ways (value, LaTeX, a reprint compared with the text at every call); sums as parenthesized terms of a larger expression, `prod` `max` `min`, the functions `exp log sqrt abs max min`, `^`; a differential test against Python and a catalog of ten ML equations checked against plain X_eTaL |
 
+## Sagas 28-32 -- foreign notations (planned)
+
+The user (2026-12-27/28, from a discussion with X_eTaL's agent, which
+built a 15-line APL prototype, reimplemented here, not copied): macro
+libraries that read the notation of other array languages, one per
+language, from easiest to hardest: BQN (Saga 28), APL (29), J (30),
+K and Q (31), Uiua (32). A glyph cannot be a macro's name (I1: source
+is ASCII outside strings and comments), so each library takes a whole
+expression as a string, translates it to X_eTaL at compile time and
+refuses what it cannot translate. Reading an embedded language at
+compile time is a purpose the macro rule lists (Saga 7); each demo
+shows that purpose: the original line, its `xetal expand` translation,
+and its value.
+
+Shared shape (written down in Saga 28 step 1, `docs/foreign-notations.md`):
+
+- Call shapes: `@ bqn:x< "..."` (for BQN's sum of range N, plus-fold-range-N) gives a value; `"Z" bqn:d_ef< "..."`
+  binds Z (a named definition, another listed purpose).
+- Names in the text are X_eTaL names, passed through unchanged;
+  numbers, strands and parentheses as written. The reader is built on
+  Parsing and Strings, as Equations' is (Saga 13), whole-text rule.
+- Refuse, never guess: an unknown glyph, a mixed-type array, a glyph
+  whose meaning depends on a type the macro cannot know, execute and
+  system functions are refused by name with their place in the text.
+- Axes (the user): the generated code names its axis. First-axis
+  glyphs (BQN's leading axis; APL's first-axis reduce, reverse
+  and catenate) and an explicit axis (APL `f[k]`, J's rank `"`) translate
+  exactly. APL's last-axis defaults (reduce, reverse and catenate) are exact on vectors; on
+  higher rank they are refused, since the macro does not know the rank,
+  until X_eTaL has a count-from-the-end axis (an ask, so the limit is
+  named, not hidden).
+- A subset first; each library's page lists what is supported, what
+  is refused and why.
+- Markdown stays ASCII (rule 8) and X_eTaL strings have no Unicode
+  escape: the glyphs live in the `.xtl` demos and tests, shown as
+  written on the live site; the markdown pages name each glyph and its
+  code point (iota, U+2373). An ask for a `\u{...}` escape is filed so
+  pages could show the code; the pages' form is settled in step 1.
+- Showcase (the user): classic compact solutions each language's
+  users show, run as tested X_eTaL with goldens of the real output:
+  Conway's Life, Project Euler problems (1, 2, 6 and others), Advent
+  of Code puzzles (input in the demo), a prime sieve, FizzBuzz,
+  frequency counts, each with its original line, its translation and
+  its value; and the limitations and restrictions met along the way.
+
+Per language:
+
+- BQN: the closest model (leading axis, atop trains), so it proves
+  the pipeline; 0-origin range and pick shifted to X_eTaL's 1-origin;
+  blocks with their left and right argument names.
+- APL: 1-origin as X_eTaL; dfns with alpha and omega; bracket axis; operators
+  to `r_/`, scan, `e_ach`, `t_able`, `i_nner`, `p_ower`, `r_ank`.
+- J: ASCII, but still in a string (it clashes with X_eTaL's lexing);
+  0-origin; a 2-train is a hook, not an atop; rank conjunction.
+- K and Q: a numeric subset and Q's words (`til`, `sum`, `each`);
+  dictionaries, tables and qSQL refused.
+- Uiua: stack code with fixed arities, tracked by the macro and
+  rebuilt as expressions; straight-line code only, run-time stack
+  shapes refused.
+
+Each saga's steps:
+
+| Step | Slug | Content |
+| ---- | ---- | ------- |
+| 1 | LANG-reader | Tokenizer and parser for the subset (functions, strands, parentheses, names; for Uiua the stack tracker), the glyph table on the page; refusal goldens first (Saga 28 step 1 also writes `docs/foreign-notations.md` and files the asks) |
+| 2 | LANG-operators | Modifiers to X_eTaL's (`r_/`, scan, `e_ach`, `t_able`, `i_nner`, `p_ower`, `r_ank`), blocks or lambdas, trains |
+| 3 | LANG-showcase | The classic solutions above as demos with goldens, each with its line, translation and value |
+| 4 | LANG-ship | README, docs page with its limitations, demos on the live site, catalog row, `types.rgt`, CHANGES, asks as found; publish |
+
 ## Saga 27 -- matrix-subspaces (done)
 
 `../X_eTaL-fine-tuning/docs/xetal-libraries-asks.md` FL2 and FL3

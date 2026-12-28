@@ -1,0 +1,8 @@
+number = 43
+slug = "kq-operators"
+status = "pending"
+description = 'Saga 31 step 2/4 (docs/plan.md "Sagas 28-32 -- foreign notations"): K and Q m...'
+role = "production"
+context_files = []
+created_at = "2026-12-28T14:13:47"
+commits = []

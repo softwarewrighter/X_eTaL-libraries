@@ -1,0 +1,1 @@
+Saga 32 step 2/4 (docs/plan.md "Sagas 28-32 -- foreign notations"): Uiua modifiers/operators/adverbs translated to X_eTaL's (r_/, scan, e_ach, t_able, i_nner, p_ower, r_ank), blocks/dfns/lambdas, trains; each with goldens of the translation (xetal expand) and the value; refusals for what does not translate.

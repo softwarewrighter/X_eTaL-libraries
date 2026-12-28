@@ -1,0 +1,8 @@
+number = 39
+slug = "j-operators"
+status = "pending"
+description = 'Saga 30 step 2/4 (docs/plan.md "Sagas 28-32 -- foreign notations"): J modifie...'
+role = "production"
+context_files = []
+created_at = "2026-12-28T14:13:47"
+commits = []

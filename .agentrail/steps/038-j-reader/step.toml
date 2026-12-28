@@ -1,0 +1,8 @@
+number = 38
+slug = "j-reader"
+status = "pending"
+description = "User request 2026-12-28 (implement APL, BQN etc. easiest to hardest; plan in ..."
+role = "production"
+context_files = []
+created_at = "2026-12-28T14:13:47"
+commits = []

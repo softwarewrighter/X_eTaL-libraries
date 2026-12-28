@@ -1,0 +1,1 @@
+Saga 28 step 4/4 (docs/plan.md "Sagas 28-32 -- foreign notations"): ship libs/Bqn: README, docs/README.md page with supported subset, limitations and restrictions, demos on the live site, catalog row, types.rgt, CHANGES, docs/xetal-asks.md as found, plan.md; gate; publish; verify live.

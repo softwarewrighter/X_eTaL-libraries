@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-12-28
+
+- 15:14 `plan` Sagas 28-32, foreign notations (BQN, APL, J, K and Q, Uiua as string macros, easiest to hardest), in docs/plan.md; steps 030-049 queued after 029.
+
 ## 2026-12-27
 
 - 11:41 `chore` Step 028 site-run-worker closed (a603088); 029 cap-convergence-low-noise is current.
