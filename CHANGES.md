@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-28
 
+- 15:22 `docs` Unicode in docs (the user): READMEs stay ASCII for GitHub; `docs/<language>-macros.md` and `.org` files may use Unicode, and screen captures of it may go in any page (CLAUDE.md rule 8, the foreign-notations plan).
 - 15:14 `plan` Sagas 28-32, foreign notations (BQN, APL, J, K and Q, Uiua as string macros, easiest to hardest), in docs/plan.md; steps 030-049 queued after 029.
 
 ## 2026-12-27

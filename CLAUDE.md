@@ -368,7 +368,12 @@ Read before working:
    identifiers, demo text, page text, commit messages): color, center,
    neighbor, gray, labeled, modeled, -ize. The user is American;
    `scripts/check-spelling.py` (in the gate, with its self-test) fails
-   on British forms. Docs are ASCII-only markdown (`sw-markdown-checker`). User-facing
+   on British forms. Docs are ASCII-only markdown (`sw-markdown-checker`),
+   mainly so GitHub renders READMEs properly (the user, 2026-12-28):
+   `docs/<language>-macros.md` pages (linked from a README) and `.org`
+   files (with HTML and PDF published from them) may use Unicode, and a
+   screen capture of Unicode in strings may go in any `.md` or `.org`
+   file, README.md included. User-facing
    docs (README, library pages) say what and how; saga/step talk lives
    only in `docs/plan.md`.
 9. `CHANGES.md` gets a line for every commit (newest first, grouped by

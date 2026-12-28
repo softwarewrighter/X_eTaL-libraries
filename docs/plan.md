@@ -328,11 +328,15 @@ Shared shape (written down in Saga 28 step 1, `docs/foreign-notations.md`):
   named, not hidden).
 - A subset first; each library's page lists what is supported, what
   is refused and why.
-- Markdown stays ASCII (rule 8) and X_eTaL strings have no Unicode
-  escape: the glyphs live in the `.xtl` demos and tests, shown as
-  written on the live site; the markdown pages name each glyph and its
-  code point (iota, U+2373). An ask for a `\u{...}` escape is filed so
-  pages could show the code; the pages' form is settled in step 1.
+- Pages (the user, 2026-12-28; CLAUDE.md rule 8): READMEs stay ASCII
+  so GitHub renders them; each language's glyph reference, examples and
+  limitations go in `docs/<language>-macros.md` (Unicode allowed,
+  linked from the README) or an `.org` file published as HTML and PDF,
+  and a README shows glyphs with screen captures. This supersedes the
+  "ASCII names and code points" wording in the queued step prompts. The
+  glyphs in code live in `.xtl` demos and tests, shown as written on the
+  live site. X_eTaL strings have no Unicode escape; an ask for
+  `\u{...}` is filed only if a need for it remains.
 - Showcase (the user): classic compact solutions each language's
   users show, run as tested X_eTaL with goldens of the real output:
   Conway's Life, Project Euler problems (1, 2, 6 and others), Advent
