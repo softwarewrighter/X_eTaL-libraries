@@ -4,8 +4,8 @@ Features the libraries need that X_eTaL does not have yet, and bugs
 the libraries uncovered. This repo does not change X_eTaL: each ask is
 filed here (and taken to `../X_eTaL`), the library uses the workaround
 noted below or waits, and the workaround is removed when the ask
-lands in the known-good commit (`XETAL_COMMIT`, now 13d763f, X_eTaL main
-2026-12-16).
+lands in the known-good commit (`XETAL_COMMIT`, now 23c71ea, X_eTaL main
+2026-12-28).
 
 Each entry: status (open, filed, landed, dropped), kind (feature, bug
 or speed), which library or libraries need it, why, a minimal repro
@@ -35,11 +35,15 @@ or example, and the workaround in use.
 | X20 | landed (X_eTaL D146, vendored 76c4833; not in X_eTaL's ledger) | bug | The `redundant-lambda` lint suggests a quote no one can write: `'{ a b -> a ^ b }` is told "write `'^`", but `'^` is `error[bad-exponent]` (a touching `^` is an exponent, D-6) and `' ^` is `error[bad-quote]`; seen at 0d06ab7 | Polynomials (the curve demo) | removed: the lint no longer fires on power |
 | X21 | landed (d5d54ae8, X_eTaL step 154, D178; not in X_eTaL's ledger) | feature | A notation side drawn by the library (`## takes: notation notation`, `## draws: t_ex<`, MC32), so an equation or an integral in a call is drawn as math, not as typed text; decided in X_eTaL (2026-10-18) | Equations (e_q<, b_oth<, c_onvolve<, c_orrelate< declare it, Saga 15) | none needed |
 | X22 | landed (4aedfb12, X_eTaL step 169, B20/D187; pinned abdd371d; not in X_eTaL's ledger as its own entry, answered under X_eTaL-ML's M19) | feature | A `t_anh` built-in (X_eTaL has `s_in`, `c_os`, `e_xp`, `l_og`): GELU's tanh approximation, the LSTM and GRU gates, a hyperbolic activation all write it; a library builds it from `e_xp` today, which overflows past about 710 | Equations (the catalog's GELU; `tanh(x)` in the grammar once it exists) | `u:t_anh := { z -> ((e_xp z) - e_xp n_eg z) / (e_xp z) + e_xp n_eg z }` |
-| X23 | open | bug | An empty result typed `Char` that is a numeric empty at run time: `f_ormat` of an empty number vector (typed `a -> Char`), `e_nlist` of no boxes, and `0 t_ake []D`, `10 d_rop []D`, `"" c_at e` (which takes the empty kind from the right) all give the numeric empty (`d_isplay` draws `~`); a `s_tring` conversion would be `f_ormat` once it keeps its type | Strings (`u_nwords`) | `c_at ""` on the right forces a Char empty |
+| X23 | landed in part, the rest declined (X_eTaL step 250, T9/D225; seen at 23c71ea: `0 t_ake []D`, `10 d_rop []D`, `f_ormat` of an empty and `"" c_at e` now give a Char empty; `e_nlist` and `m_ix` of no boxes stay the numeric empty by decision, a box array does not remember its items' kind) | bug | An empty result typed `Char` that is a numeric empty at run time: `f_ormat` of an empty number vector (typed `a -> Char`), `e_nlist` of no boxes, and `0 t_ake []D`, `10 d_rop []D`, `"" c_at e` (which takes the empty kind from the right) all give the numeric empty (`d_isplay` draws `~`); a `s_tring` conversion would be `f_ormat` once it keeps its type | Strings (`u_nwords`) | `c_at ""` on the right forces a Char empty; kept in `u_nwords`, since `e_nlist` of no boxes stays numeric |
 | X24 | landed (X_eTaL b43a5346, step 278, B34/D248: b_itAnd, b_itOr, b_itXor, b_itNot, s_hiftLeft, s_hiftLeftWrap, s_hiftRight; pinned b43a5346) | speed | Bitwise operations on whole Int arrays (and, or, xor, not, shifts): X_eTaL has none, so a library emulates them, and Bits' `b:x_or` (63 bit columns per number, `e_ncode`, compare, `d_ecode`) is about 14 times slower than plain arithmetic of the same size: ten xors of 32,000 words take 1.48 s, ten mods and products 0.10 s | Bits (`x_or`, `g_ray`, `u_ngray`), Random (`p_hilox`, `s_amples`: 40 xors a batch, about 0.19 ms a draw; X_eTaL-WSP's ask L1) | Bits keeps its emulation; Random's Philox is to xor 32-bit words a byte at a time through a 65,536-entry table (about 6 times faster, same words) |
 | X25 | landed (X_eTaL 13d763f2, step 284, T11/D252; pinned 13d763f2) | bug | The type of a function giving a pair of functions on a boxed list was printed with `Never` where a type variable belongs: Lens' `a_t` ran, and its uses were checked, but its type read `Int -> (Box Never -> Never, Never -> Box Never -> Box Never)` | Lens (`a_t`) | none needed |
-| X26 | open | feature | `.xtln` read and written in memory, not only in files: `text []X_READ example` (the value of an entry-free `.xtln` text, typed by the example as `[]X_GET` types it, with its checks and errors) and `[]X_SHOW value` (the canonical text `[]X_PUT` writes). With them a library converts JSON, TOML or YAML to a typed value through `.xtln` text, and the language's one typed reader does every check | the planned format library (JSON, TOML, YAML; serde's role) | a scratch file: `text []N_PUT f` then `(f, "e") []X_GET example`, and `f []X_PUT ("e", v)` then `[]N_GET f` |
+| X26 | landed (X_eTaL 8ebfb311, XN16/D256; pinned 23c71ea: `[]X_SHOW 1 2 3` and `"1 2 3" []X_READ 0 0` both give `1 2 3`) | feature | `.xtln` read and written in memory, not only in files: `text []X_READ example` (the value of an entry-free `.xtln` text, typed by the example as `[]X_GET` types it, with its checks and errors) and `[]X_SHOW value` (the canonical text `[]X_PUT` writes). With them a library converts JSON, TOML or YAML to a typed value through `.xtln` text, and the language's one typed reader does every check | the planned format library (JSON, TOML, YAML; serde's role) | a scratch file: `text []N_PUT f` then `(f, "e") []X_GET example`, and `f []X_PUT ("e", v)` then `[]N_GET f` |
 | X27 | open | feature | `xetal-runner`'s page hook (`use_runs`) keeps one worker between runs and lets a page warm it, or makes `worker_url` public so a page's own hook can: today it starts a new worker for every run, and a new worker's WebAssembly runs on baseline code until its hot functions are optimized | the live site (`site/src/runs.rs`) | the site's own hook, `site/src/runs.rs`: one worker started with the page, a warm-up program run first with its output dropped, replaced only after Stop; it copies `worker_url`'s loader shim |
+
+Checked 2026-12-28 at 23c71ea by running the repros: X23 landed in
+part (see its row) and X26 landed. X27 was not re-run. The other rows
+are as checked on 2026-11-29.
 
 Checked 2026-11-29 against X_eTaL's ledger at the pin (`docs/asks.toml`
 and `docs/X_eTaL-libraries-asks.md` in bcdd353): X17 moved to landed
@@ -368,6 +372,12 @@ the conversion to a string (as `f_loat` is to Float), so no new
 `s_tring` is needed once it keeps its type. `c_at` of two empties
 should take the kind of the static type, not of its right argument.
 Expected: each line above draws a Char empty. Seen at c908ffe9.
+
+At 23c71ea (X_eTaL step 250, T9, D225): `0 t_ake []D`, `10 d_rop []D`,
+`"" c_at e` and `f_ormat 0 r_eshape 0` draw a Char empty. `e_nlist` of
+no boxes (the third line) and what is dropped or taken from it stay
+the numeric empty: X_eTaL decided a box array does not remember its
+items' kind, so this part is declined.
 
 Workaround: Strings' `u_nwords` ends with `c_at ""`, which makes the
 result a Char empty when there are no words.

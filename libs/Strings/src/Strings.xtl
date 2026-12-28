@@ -45,7 +45,7 @@ l:s_queeze := { t -> " " l:j_oin l:w_ords t }
 ## is ws, and t:u_nwords t:w_ords t is t:s_queeze t.
 ## Each word with a space before it, enlisted, the first space dropped. No
 ## words enlist to an empty number vector, so c_at "" on the right makes the
-## result Char (ask X23: f_ormat and "" c_at keep the numeric empty).
+## result Char (ask X23: e_nlist of no boxes stays the numeric empty).
 l:u_nwords := { b -> (1 d_rop e_nlist '{ " " c_at d_isclose _r } m_ap b) c_at "" }
 
 ### Finding and splitting

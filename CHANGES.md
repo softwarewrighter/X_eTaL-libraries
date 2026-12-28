@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-28
 
+- 16:03 `vendor` XETAL_COMMIT 13d763f to 23c71ea (X_eTaL main 2026-12-28, 69 commits: an underline on a later letter is an error, D253; `.xtln` in memory, `[]X_READ` and `[]X_SHOW`, this repo's ask X26; `r_ank` over no cells; `c_at` and `e_nlist` copy each item once; the needless-apply lint; completion). All 32 libraries re-run: every baseline, pinned type and page example passes unchanged, nothing re-blessed. Asks: X26 landed; X23 landed in part (texts the system makes keep the Char kind; `e_nlist` of no boxes stays the numeric empty by X_eTaL's decision, so `t:u_nwords` keeps its `c_at ""` and its comment says so). That comment changes Strings.xtl, so the five recorded presentations re-record its digest without a rerender (the probe pixels agree at 23c71ea, docs/rendered-scenes.md). site/Cargo.lock follows X_eTaL's crates; `just gate` and `just warnings` pass.
 - 15:22 `docs` Unicode in docs (the user): READMEs stay ASCII for GitHub; `docs/<language>-macros.md` and `.org` files may use Unicode, and screen captures of it may go in any page (CLAUDE.md rule 8, the foreign-notations plan).
 - 15:14 `plan` Sagas 28-32, foreign notations (BQN, APL, J, K and Q, Uiua as string macros, easiest to hardest), in docs/plan.md; steps 030-049 queued after 029.
 

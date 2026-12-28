@@ -1355,6 +1355,22 @@ The complete desktop/mobile browser check passed, including Run/Reset
 and reference persistence. These are local measurements, not a device
 performance guarantee.
 
+### X_eTaL pin moved to 23c71ea (2026-12-28, the user)
+
+XETAL_COMMIT moved from 13d763f (2026-12-16) to 23c71ea (2026-12-28,
+X_eTaL main), 69 commits: an underline on a later letter is an error
+(D253), `.xtln` read and written in memory (`[]X_READ`, `[]X_SHOW`,
+ask X26), `r_ank` over no cells keeps the cells' axes, `c_at` and
+`e_nlist` copy each item once, the needless-apply lint, completion in
+the hosts. Nothing here needed a code change: every value, error,
+expansion, drawn and type baseline of the 32 libraries passed
+unchanged. Ask X26 landed. Ask X23 was re-run: the texts the system
+makes now keep the Char kind, but `e_nlist` of no boxes stays the
+numeric empty by X_eTaL's decision, so `u_nwords` keeps its `c_at ""`
+and the comment above it now says why. That comment changed
+Strings.xtl, so the recorded presentations re-record its digest; the
+probe pixels agree and nothing is rerendered.
+
 ### X_eTaL pin moved to 8c49bd8 (2026-11-15, the user)
 
 XETAL_COMMIT moved from abdd371 (2026-11-02) to 8c49bd8 (2026-11-15,
