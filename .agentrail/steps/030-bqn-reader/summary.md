@@ -1,0 +1,1 @@
+Bqn reader (850bf61): bqn:b_qn< and bqn:d_ef<, tokenizer, right-to-left parser, strands/lists/strings/chars, 33 monadic and 32 dyadic primitives with 0-origin shifts, 15 refusal goldens, runtime checks, docs/foreign-notations.md and docs/bqn-macros.md, site Notations group.

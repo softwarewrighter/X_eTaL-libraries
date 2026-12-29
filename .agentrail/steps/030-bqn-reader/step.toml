@@ -1,8 +1,9 @@
 number = 30
 slug = "bqn-reader"
-status = "in-progress"
+status = "completed"
 description = "User request 2026-12-28 (implement APL, BQN etc. easiest to hardest; plan in ..."
 role = "production"
 context_files = []
 created_at = "2026-12-28T14:13:47"
-commits = []
+completed_at = "2026-12-28T20:19:23"
+commits = ["850bf61aa040518129d5f9a3dc9edc45fba935af"]

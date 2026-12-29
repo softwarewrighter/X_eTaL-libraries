@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-28
 
+- 21:19 `chore` Step 030 bqn-reader closed (850bf61); 031 bqn-operators is current.
 - 21:18 `lib` Bqn, a macro library reading BQN notation from a string at compile time (`bqn:b_qn<`, `bqn:d_ef<`): values, strands and lists, strings and characters, 33 one-argument and 32 two-argument primitive functions, 0-origin shifted; refusals by name as goldens; docs/bqn-macros.md (glyphs, generated tables and examples) and docs/foreign-notations.md (the shared design); the site's Notations group.
 - 20:41 `chore` Step 029 cap-convergence-low-noise closed (2b07ac6); 030 bqn-reader is current.
 - 20:41 `feat` Glass/cap-convergence re-rendered with stratified path keys: each pixel's 64 samples put the first two reflect-or-refract choices once in each of 64 strata, Philox-jittered and shifted per pixel; local noise inside the sphere 9.3 to 3.2 (center) and 6.9 to 2.6 (lower) of 255 at the same means; Glass unchanged. The other four manifests re-record only the render script's digest.
