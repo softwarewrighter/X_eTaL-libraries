@@ -1,6 +1,6 @@
 number = 31
 slug = "bqn-operators"
-status = "pending"
+status = "in-progress"
 description = 'Saga 28 step 2/4 (docs/plan.md "Sagas 28-32 -- foreign notations"): BQN modif...'
 role = "production"
 context_files = []

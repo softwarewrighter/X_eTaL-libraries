@@ -1,0 +1,7 @@
+error[type-mismatch]: expected a number, Char or Byte, found Box Char
+ --> each-boxes.xtl:7:1
+  |
+7 | @ bqn:b_qn< "≠¨ ⟨\"ab\", \"cde\"⟩"
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  | ---------------------------------- this is a Box Char
+  = help: `d_isclose b` opens a box to get the value inside

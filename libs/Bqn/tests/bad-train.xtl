@@ -1,5 +1,5 @@
 #!/usr/bin/env xetal
-# A function with nothing on its right (a train) is not read yet.
+# A train is a function: the text must give a value.
 "bqn:" u_se< "Bqn"
 N := 10
 p_rint! "this never prints"

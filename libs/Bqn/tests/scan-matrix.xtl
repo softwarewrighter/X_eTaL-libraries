@@ -1,0 +1,5 @@
+#!/usr/bin/env xetal
+# Scan reads lists; a matrix stops the program, by name.
+"bqn:" u_se< "Bqn"
+@ bqn:b_qn< "+` 1‿2‿3"
+@ bqn:b_qn< "+` 2‿2⥊↕4"

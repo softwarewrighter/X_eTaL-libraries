@@ -108,20 +108,54 @@ in a lambda.
 | `⊣` | left | `(⍺ { a b -> a } ⍵)` |
 | `⊢` | right | `(⍺ { a b -> b } ⍵)` |
 
+## Modifiers, trains and blocks
+
+A modifier makes a function from its operands, as in BQN: a 1-modifier
+binds to everything derived on its left (`+´¨` is `(+´)¨`), a
+2-modifier to that and the one operand on its right. A value as an
+operand is the function that gives that value. The derived function is
+written as X_eTaL in BQN's order, so fold is from the right and scan
+from the left, whatever the function.
+
+| BQN | name | written with |
+|---|---|---|
+| `𝔽´ 𝕩`, `𝕨 𝔽´ 𝕩` | fold (from the right; `𝕨` the start) | `r_/` |
+| `𝔽˝ 𝕩` | insert (over the first axis) | `r_/` |
+| `𝔽` then the backtick | scan (from the left; lists only) | `p_ower` over the items |
+| `𝔽¨` | each | `e_ach` |
+| `𝔽⌜` | table (alone: the argument with itself) | `t_able` |
+| `𝔽˜` | self and swap | the arguments rewritten |
+| `𝔽˘ 𝕩` | cells (one argument) | `-1 r_ank` |
+| `˙` | constant (of a value) | the value |
+| `𝔽∘𝔾` `𝔽○𝔾` `𝔽⊸𝔾` `𝔽⟜𝔾` | atop, over, before, after | the operands' code composed |
+| `𝔽⍟n` | repeat `n` times (a number) | `p_ower` |
+| `𝔽⎉k 𝕩` | rank (one argument, a number) | `r_ank` |
+| `(𝔽 𝔾)`, `(𝔽 𝔾 ℍ)` | atop and fork trains | the operands' code composed |
+| `{𝕩 ...}`, `{𝕨 ... 𝕩}` | a block of one expression | a lambda |
+
+A fork's left may be a value (`(1+⊢)`), as in BQN. A block that uses
+`𝕨` has no one-argument form. Not read yet: undo `⁼`, `⌾ ⊘ ◶ ⚇ ⎊`,
+two-argument cells and rank, `⍟` or `⎉` with a function on the right,
+scan of a matrix (stopped when the program runs), `˙` of a function,
+blocks of several statements or giving a function, and BQN's `𝕗 𝕘 𝕤`
+and capitalized names.
+
 ## Refused
 
 Not read yet, refused when the program is compiled (`error[bad-bqn]`,
-naming what was found and the text): the modifiers (`˙ ˜ ˘ ¨ ⌜ ⁼ ´ ˝`, scan,
-which is a backtick, and `∘ ○ ⊸ ⟜ ⌾ ⊘ ◶ ⎉ ⚇ ⍟ ⎊`), trains, blocks (`{𝕩}`), assignment
-(`←`; bind with `d_ef<`), the BQN characters `⋈ ≍ « » ⊔ ⊒ ! · @ •`, and
-the one-argument forms of `= ≤ ≥ ≡` and two-argument forms of
-`↕ ⍉ ⍋ ⍒ ⍷`. A character that is not BQN (APL's `⍳`, say) is named as
-such. Malformed text is refused too: two values side by side (`N N`),
-a function with nothing on its right, unbalanced or mismatched
-brackets, an empty list `⟨⟩`, an unterminated string, a doubled quote
-inside a string, a number such as `1.2.3`, and a name with an
-underline (an X_eTaL function; functions by name come with the
-modifiers).
+naming what was found and the text): the modifiers listed above as not
+read, assignment (`←`; bind with `d_ef<`), the BQN characters
+`⋈ ≍ « » ⊔ ⊒ ! · @ •` and `𝕗 𝕘 𝕤`, and the one-argument forms of
+`= ≤ ≥ ≡` and two-argument forms of `↕ ⍉ ⍋ ⍒ ⍷`. A character that is
+not BQN (APL's `⍳`, say) is named as such. Malformed text is refused
+too: two values side by side (`N N`), a text that is a function
+(`+ ×`: apply it to a value), a modifier with no operand, unbalanced
+or mismatched brackets, an empty list `⟨⟩`, an unterminated string, a
+doubled quote inside a string, a number such as `1.2.3`, a name with
+an underline (an X_eTaL function), a name starting with `bqn` (the
+names the derived code binds), and the characters `⍺ ⍵ ¦ ¡`, which
+the library uses itself. Each over a list of strings is stopped by
+X_eTaL's type check, at the call.
 
 Refused when the program runs, by name: a list item that holds an
 array (`a‿b` with `b := 4 5`; nested lists are not read yet), rotate
@@ -683,3 +717,217 @@ becomes `((5 { a b -> b } 6))` and gives
 
 
 ### A name bound to the value
+
+## Examples with modifiers
+
+Each line of `libs/Bqn/tests/modifiers.xtl` and its value, as recorded
+by the library's tests (`bin/xetal expand libs/Bqn/tests/modifiers.xtl` shows the code).
+
+### Fold and insert
+
+```
++´↕N
+45
+```
+
+```
+×´1+↕5
+120
+```
+
+```
+-´1‿2‿3
+2
+```
+
+```
+10 +´ 1‿2‿3
+16
+```
+
+```
++˝ 2‿3⥊↕6
+3 5 7
+```
+
+
+### Scan, from the left
+
+```
++`1‿2‿3‿4
+1 3 6 10
+```
+
+```
+-`1‿2‿3
+1 -1 -4
+```
+
+```
+10 +` 1‿2‿3
+11 13 16
+```
+
+```
+⌈`3‿1‿4‿1‿5
+3 3 4 4 5
+```
+
+
+### Each, table, self and swap, cells
+
+```
+-¨ 1‿2
+-1 -2
+```
+
+```
+1‿2‿3 +¨ 10‿20‿30
+11 22 33
+```
+
+```
+1‿2‿3 ×⌜ 1‿2‿3
+1 2 3
+2 4 6
+3 6 9
+```
+
+```
++⌜ ↕3
+0 1 2
+1 2 3
+2 3 4
+```
+
+```
+×˜ 5
+25
+```
+
+```
+2 -˜ 10
+8
+```
+
+```
+×˜¨ 1‿2‿3
+1 4 9
+```
+
+```
++´˘ 2‿3⥊↕6
+3 12
+```
+
+
+### Atop, over, before, after
+
+```
+-∘× ¯3‿0‿2
+1 0 -1
+```
+
+```
+≠∘⍷ 1‿1‿2‿3‿3
+3
+```
+
+```
+1‿2 +○≠ "abc"
+5
+```
+
+```
+2⊸× 1‿2‿3
+2 4 6
+```
+
+```
+×⟜2 1‿2‿3
+2 4 6
+```
+
+```
+-⊸+ 5
+0
+```
+
+```
+⌽⊸≡ 1‿2‿1
+1
+```
+
+```
+⌽⊸≡ 1‿2‿3
+0
+```
+
+```
+×⟜- 3
+-9
+```
+
+
+### Repeat and rank
+
+```
+2 ×⍟3 1
+8
+```
+
+```
+1⊸+⍟5 0
+5
+```
+
+```
++´⎉1 2‿3⥊↕6
+3 12
+```
+
+
+### Trains
+
+```
+(+´÷≠) 1‿2‿3‿4
+2.5
+```
+
+```
+(1+⊢) 5
+6
+```
+
+```
+(-⌊) 2.7
+-2
+```
+
+```
+2 (+×-) 5
+-21
+```
+
+
+### Blocks
+
+```
+{𝕩×𝕩} 7
+49
+```
+
+```
+3 {𝕨+𝕩×2} 4
+11
+```
+
+```
+{𝕩+1}¨ 1‿2‿3
+2 3 4
+```
+
+```
++´{𝕩×𝕩}¨ ↕4
+14
+```

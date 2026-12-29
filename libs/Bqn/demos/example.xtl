@@ -16,3 +16,6 @@ passed
 @ bqn:b_qn< "≠ / passed"
 "The vowels of a word, kept in order:"
 @ bqn:b_qn< "(\"education\" ∊ \"aeiou\") / \"education\""
+"The mean, a fork (sum divided by count), and the running best:"
+@ bqn:b_qn< "(+´÷≠) scores"
+@ bqn:b_qn< "⌈` scores"

@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# Repeat takes a number on its right, not a function.
+"bqn:" u_se< "Bqn"
+N := 10
+p_rint! "this never prints"
+@ bqn:b_qn< "+⍟- N"

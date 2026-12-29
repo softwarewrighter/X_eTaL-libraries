@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# Names starting with bqn are the library's own.
+"bqn:" u_se< "Bqn"
+N := 10
+p_rint! "this never prints"
+@ bqn:b_qn< "bqnv + N"

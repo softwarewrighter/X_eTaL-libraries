@@ -1,5 +1,5 @@
-error[bad-bqn]: the modifier ´ is not read yet; the text: +´↕N
+error[bad-bqn]: the modifier ⁼ is not read yet; the text: -⁼ N
  --> bad-modifier.xtl:6:13
   |
-6 | @ bqn:b_qn< "+´↕N"
+6 | @ bqn:b_qn< "-⁼ N"
   |             ^^^^^^

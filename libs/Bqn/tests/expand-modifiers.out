@@ -1,0 +1,94 @@
+#!/usr/bin/env xetal
+# BQN's modifiers, trains and blocks: each derived function is written as
+# X_eTaL, keeping BQN's order (fold from the right, scan from the left).
+"bqn:" u_se< "Bqn"
+N := 10
+"Fold and insert:"
+(('{ bqna bqnb -> (bqna + bqnb) } r_/ ((r_ange N) - 1)))
+(('{ bqna bqnb -> (bqna * bqnb) } r_/ (1 + ((r_ange 5) - 1))))
+(('{ bqna bqnb -> (bqna - bqnb) } r_/ (1 2 3)))
+(('{ bqna bqnb -> (bqna + bqnb) } r_/ (1 2 3) c_at 10))
+(('{ bqna bqnb -> (bqna + bqnb) } r_/ ((2 3) r_eshape ((r_ange 6) - 1))))
+"Scan, from the left:"
+(({ bqnv ->
+  n_ot 1 = r_ankOf bqnv ? ([]P_ANIC ("bqn: scan of an array of rank 2 or more is not read yet"))
+  0 = t_ally bqnv ? bqnv
+  bqnf := (f_irst bqnv)
+  (_, _, bqno) := ((t_ally bqnv) - 1) '{ (bqnk, bqnc, bqno) ->
+    bqnn := (bqnc + (bqnk s_elect bqnv))
+    (bqnk + 1, bqnn, bqno c_at bqnn)
+  } p_ower (2, bqnf, 1 r_eshape bqnf)
+  bqno
+} (1 2 3 4)))
+(({ bqnv ->
+  n_ot 1 = r_ankOf bqnv ? ([]P_ANIC ("bqn: scan of an array of rank 2 or more is not read yet"))
+  0 = t_ally bqnv ? bqnv
+  bqnf := (f_irst bqnv)
+  (_, _, bqno) := ((t_ally bqnv) - 1) '{ (bqnk, bqnc, bqno) ->
+    bqnn := (bqnc - (bqnk s_elect bqnv))
+    (bqnk + 1, bqnn, bqno c_at bqnn)
+  } p_ower (2, bqnf, 1 r_eshape bqnf)
+  bqno
+} (1 2 3)))
+((10 { bqnw bqnv ->
+  n_ot 1 = r_ankOf bqnv ? ([]P_ANIC ("bqn: scan of an array of rank 2 or more is not read yet"))
+  0 = t_ally bqnv ? bqnv
+  bqnf := (bqnw + (f_irst bqnv))
+  (_, _, bqno) := ((t_ally bqnv) - 1) '{ (bqnk, bqnc, bqno) ->
+    bqnn := (bqnc + (bqnk s_elect bqnv))
+    (bqnk + 1, bqnn, bqno c_at bqnn)
+  } p_ower (2, bqnf, 1 r_eshape bqnf)
+  bqno
+} (1 2 3)))
+(({ bqnv ->
+  n_ot 1 = r_ankOf bqnv ? ([]P_ANIC ("bqn: scan of an array of rank 2 or more is not read yet"))
+  0 = t_ally bqnv ? bqnv
+  bqnf := (f_irst bqnv)
+  (_, _, bqno) := ((t_ally bqnv) - 1) '{ (bqnk, bqnc, bqno) ->
+    bqnn := (bqnc m_ax (bqnk s_elect bqnv))
+    (bqnk + 1, bqnn, bqno c_at bqnn)
+  } p_ower (2, bqnf, 1 r_eshape bqnf)
+  bqno
+} (3 1 4 1 5)))
+"Each, table, self and swap, cells:"
+(('{ bqnv -> (n_eg bqnv) } e_ach ({ bqng -> _ := bqng < bqng; bqng } (1 2))))
+((({ bqng -> _ := bqng < bqng; bqng } (1 2 3)) '{ bqna bqnb -> (bqna + bqnb) }
+    e_ach ({ bqng -> _ := bqng < bqng; bqng } (10 20 30))))
+(((1 2 3) '{ bqna bqnb -> (bqna * bqnb) } t_able (1 2 3)))
+(({ bqnv -> bqnv '{ bqna bqnb -> (bqna + bqnb) } t_able bqnv } ((r_ange 3) - 1)))
+(({ bqnv -> (bqnv * bqnv) } 5))
+((10 - 2))
+(('{ bqnv -> ({ bqnv -> (bqnv * bqnv) } bqnv) } e_ach ({ bqng -> _ := bqng < bqng; bqng } (1 2 3))))
+((-1 '{ bqnv -> ('{ bqna bqnb -> (bqna + bqnb) } r_/ bqnv) } r_ank ((2 3) r_eshape ((r_ange 6) - 1))))
+"Atop, over, before, after:"
+((n_eg ({ v -> (v > 0) - v < 0 } (({ v ->
+  n_ot 0 = r_ankOf v ? ([]P_ANIC ("bqn: an item of a list is an array; nested lists are not read yet"))
+  v
+} (n_eg 3)) c_at 0 c_at 2))))
+((t_ally (u_nique (1 1 2 3 3))))
+(((t_ally (1 2)) + (t_ally "abc")))
+(({ bqnv -> (2 * bqnv) } (1 2 3)))
+(({ bqnv -> (bqnv * 2) } (1 2 3)))
+(({ bqnv -> ((n_eg bqnv) + bqnv) } 5))
+(({ bqnv -> ((r_ev bqnv) m_atch bqnv) } (1 2 1)))
+(({ bqnv -> ((r_ev bqnv) m_atch bqnv) } (1 2 3)))
+(({ bqnv -> (bqnv * (n_eg bqnv)) } 3))
+"Repeat and rank:"
+((2 { bqnw bqnx -> 3 '{ bqnv -> (bqnw * bqnv) } p_ower bqnx } 1))
+((5 '{ bqnv -> ({ bqnv -> (1 + bqnv) } bqnv) } p_ower 0))
+((1 '{ bqnv -> ('{ bqna bqnb -> (bqna + bqnb) } r_/ bqnv) } r_ank ((2 3) r_eshape ((r_ange 6) - 1))))
+"Trains:"
+(({ bqnx -> (('{ bqna bqnb -> (bqna + bqnb) } r_/ bqnx) / (t_ally bqnx)) } (1 2 3 4)))
+(({ bqnx -> (1 + (bqnx)) } 5))
+((n_eg (f_loor 2.7)))
+((2 { bqnw bqnx -> ((bqnw + bqnx) * (bqnw - bqnx)) } 5))
+"Blocks:"
+(({ bqnbx -> (bqnbx * bqnbx) } 7))
+((3 { bqnbw bqnbx -> (bqnbw + (bqnbx * 2)) } 4))
+(('{ bqnv -> ({ bqnbx -> (bqnbx + 1) } bqnv) } e_ach ({ bqng -> _ := bqng < bqng; bqng } (1 2 3))))
+(('{ bqna bqnb -> (bqna + bqnb) } r_/ ('{ bqnv -> ({ bqnbx -> (bqnbx * bqnbx) } bqnv) }
+      e_ach ({ bqng -> _ := bqng < bqng; bqng } ((r_ange 4) - 1)))))
+mean := (({ bqnx -> (('{ bqna bqnb -> (bqna + bqnb) } r_/ bqnx) / (t_ally bqnx)) }
+    (3 4 8)))
+mean
+

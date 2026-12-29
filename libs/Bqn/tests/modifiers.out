@@ -1,0 +1,49 @@
+Fold and insert:
+45
+120
+2
+16
+3 5 7
+Scan, from the left:
+1 3 6 10
+1 -1 -4
+11 13 16
+3 3 4 4 5
+Each, table, self and swap, cells:
+-1 -2
+11 22 33
+1 2 3
+2 4 6
+3 6 9
+0 1 2
+1 2 3
+2 3 4
+25
+8
+1 4 9
+3 12
+Atop, over, before, after:
+1 0 -1
+3
+5
+2 4 6
+2 4 6
+0
+1
+0
+-9
+Repeat and rank:
+8
+5
+3 12
+Trains:
+2.5
+6
+-2
+-21
+Blocks:
+49
+11
+2 3 4
+14
+5.0

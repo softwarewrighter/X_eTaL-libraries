@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# A modifier needs an operand on its left.
+"bqn:" u_se< "Bqn"
+N := 10
+p_rint! "this never prints"
+@ bqn:b_qn< "´ N"

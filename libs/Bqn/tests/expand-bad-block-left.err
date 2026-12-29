@@ -1,0 +1,5 @@
+error[bad-bqn]: a block that uses 𝕨 needs a left argument; the text: {𝕨+𝕩} N
+ --> bad-block-left.xtl:6:13
+  |
+6 | @ bqn:b_qn< "{𝕨+𝕩} N"
+  |             ^^^^^^^^^

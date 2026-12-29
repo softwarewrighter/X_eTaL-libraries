@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run each-boxes.xtl"
+exit_code = 1

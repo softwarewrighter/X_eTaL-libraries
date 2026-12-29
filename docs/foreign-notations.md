@@ -81,7 +81,8 @@ as HTML and PDF, may carry them too.
 
 - **BQN** (libs/Bqn, docs/bqn-macros.md): leading-axis, as X_eTaL is;
   0-origin; strands, lists, the primitive functions first, then
-  modifiers and blocks.
+  modifiers (functions as template pairs a modifier derives from),
+  trains and blocks.
 - **APL**: 1-origin; last-axis defaults through `r_ank` (rule 4);
   dfns with their left and right argument names; bracket axis.
 - **J**: ASCII, but still in a string (it clashes with X_eTaL's

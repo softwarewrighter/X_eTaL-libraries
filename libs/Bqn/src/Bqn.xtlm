@@ -21,10 +21,11 @@ word := letters c_at []D c_at "_:¯.π"
 ## The primitive functions read, each written as its X_eTaL; the
 ## modifiers and the rest of BQN's own characters, refused by name.
 functions := "+-×÷⋆√⌊⌈|¬∧∨<>≠=≤≥≡≢⊣⊢⥊∾↑↓↕⌽⍉/⍋⍒⊏⊑⊐∊⍷"
-modifiers := "˙˜˘¨⌜⁼´˝`∘○⊸⟜⌾⊘◶⎉⚇⍟⎊"
-brackets := "()⟨⟩"
+modifiers1 := "˙˜˘¨⌜⁼´˝`"
+modifiers2 := "∘○⊸⟜⌾⊘◶⎉⚇⍟⎊"
+brackets := "()⟨⟩{}"
 separators := ",⋄"
-unread := "⋈≍«»⊔⊒!{}𝕨𝕩𝕗𝕘𝕤𝕎𝕏𝔽𝔾𝕊←⇐↩·@•[]∞"
+unread := "⋈≍«»⊔⊒!𝕗𝕘𝕤𝕎𝕏𝔽𝔾𝕊←⇐↩·@•[]∞"
 strand := "‿"
 
 ### Templates
@@ -128,24 +129,139 @@ h:s_tring := { tok ->
   "\"" c_at (e_nlist '{ ch -> ch = f_irst "\\" ? "\\\\"; ch = f_irst "\"" ? "\\\""; 1 r_eshape ch } m_ap inner) c_at "\""
 }
 
+### Functions as templates
+
+## A function unit is F, its one-argument template, the mark below, and
+## its two-argument template; a form it lacks is the other mark, then
+## the refusal to give if that form is used. Derived functions (a
+## modifier's, a train's, a block's) are templates built from their
+## operands', so each keeps BQN's order and every argument is written
+## where the template places it. Names the derived code binds start with
+## bqn, which the text may not use.
+sep := f_irst "¦"
+
+## The mark that starts a missing form, then the refusal.
+missing := f_irst "¡"
+
+## Whether a template is a missing form.
+h:m_issing? := { tpl -> (0 < t_ally tpl) & missing = f_irst tpl }
+## A function unit from its two templates.
+h:f_unction := { (mon, dy) -> "F" c_at mon c_at "¦" c_at dy }
+## A function unit's one-argument template.
+h:m_on := { u -> c := 1 d_rop u; ((c i_ndexOf sep) - 1) t_ake c }
+## A function unit's two-argument template.
+h:d_y := { u -> c := 1 d_rop u; (c i_ndexOf sep) d_rop c }
+
+## pre, the template, post: the template written into a wrapper, or the
+## template itself when it is a missing form.
+h:w_rap := { (pre, tpl, post) ->
+  h:m_issing? tpl ? tpl
+  pre c_at tpl c_at post
+}
+
+## A primitive function's two templates.
+h:p_rimitive := { g ->
+  i := monadic i_ndexOf g
+  j := dyadic i_ndexOf g
+  mon := (i <= t_ally monadic) h:p_ick (d_isclose (i m_in t_ally monadic) s_elect monadicCode, "¡" c_at (1 r_eshape g) c_at " has no one-argument form here")
+  dy := (j <= t_ally dyadic) h:p_ick (d_isclose (j m_in t_ally dyadic) s_elect dyadicCode, "¡" c_at (1 r_eshape g) c_at " has no two-argument form here")
+  h:f_unction (mon, dy)
+}
+
+## A modifier's operand as a function: a function as it is, a value as
+## the function that gives that value (BQN's rule for a value applied).
+h:o_perand := { text u ->
+  (f_irst "S") = f_irst u ? h:f_unction (1 d_rop u, 1 d_rop u)
+  (f_irst "F") = f_irst u ? u
+  text h:r_efuse "a modifier's operand is a function or a value"
+}
+
+### Modifiers
+
+## What a 1-modifier derives from its operand u.
+h:m_od1 := { text (m, u) ->
+  (m = f_irst "˙") & (f_irst "S") = f_irst u ? h:f_unction (1 d_rop u, 1 d_rop u)
+  m = f_irst "˙" ? text h:r_efuse "˙ of a function is not read yet"
+  f := text h:o_perand u
+  fm := h:m_on f
+  fd := h:d_y f
+  pair := ("bqna", "bqnb") h:f_ill fd
+  guard := "({ bqng -> _ := bqng < bqng; bqng } "
+  m m_ember? "´˝" ? h:f_unction (h:w_rap ("('{ bqna bqnb -> ", pair, " } r_/ ⍵)"), h:w_rap ("('{ bqna bqnb -> ", pair, " } r_/ ⍵ c_at ⍺)"))
+  m = f_irst "`" ? h:f_unction (h:s_can (fd, 0), h:s_can (fd, 1))
+  m = f_irst "¨" ? h:f_unction (h:w_rap ("('{ bqnv -> ", ("", "bqnv") h:f_ill fm, " } e_ach " c_at guard c_at "⍵))"), h:w_rap ("(" c_at guard c_at "⍺) '{ bqna bqnb -> ", pair, " } e_ach " c_at guard c_at "⍵))"))
+  m = f_irst "⌜" ? h:f_unction (h:w_rap ("({ bqnv -> bqnv '{ bqna bqnb -> ", pair, " } t_able bqnv } ⍵)"), h:w_rap ("(⍺ '{ bqna bqnb -> ", pair, " } t_able ⍵)"))
+  m = f_irst "˜" ? h:f_unction (h:w_rap ("({ bqnv -> ", ("bqnv", "bqnv") h:f_ill fd, " } ⍵)"), ("⍵", "⍺") h:f_ill fd)
+  m = f_irst "˘" ? h:f_unction (h:w_rap ("(-1 '{ bqnv -> ", ("", "bqnv") h:f_ill fm, " } r_ank ⍵)"), "¡˘ with two arguments is not read yet")
+  text h:r_efuse "the modifier " c_at (1 r_eshape m) c_at " is not read yet"
+}
+
+## Scan from the left, as BQN's: each result is the last one and the
+## next item combined; with a left argument, it starts from that.
+h:s_can := { (fd, initial) ->
+  h:m_issing? fd ? fd
+  step := ("bqnc", "(bqnk s_elect bqnv)") h:f_ill fd
+  first := (initial = 1) h:p_ick (("bqnw", "(f_irst bqnv)") h:f_ill fd, "(f_irst bqnv)")
+  body := "n_ot 1 = r_ankOf bqnv ? @ p_anic< \"bqn: scan of an array of rank 2 or more is not read yet\"; 0 = t_ally bqnv ? bqnv; bqnf := " c_at first c_at "; (_, _, bqno) := ((t_ally bqnv) - 1) '{ (bqnk, bqnc, bqno) -> bqnn := " c_at step c_at "; (bqnk + 1, bqnn, bqno c_at bqnn) } p_ower (2, bqnf, 1 r_eshape bqnf); bqno"
+  (initial = 1) h:p_ick ("(⍺ { bqnw bqnv -> " c_at body c_at " } ⍵)", "({ bqnv -> " c_at body c_at " } ⍵)")
+}
+
+## What a 2-modifier derives from its operands u (left) and r (right).
+h:m_od2 := { text (m, u, r) ->
+  f := text h:o_perand u
+  g := text h:o_perand r
+  (fm, fd, gm, gd) := (h:m_on f, h:d_y f, h:m_on g, h:d_y g)
+  value := (f_irst "S") = f_irst r
+  m = f_irst "∘" ? h:f_unction (("", gm) h:f_ill fm, ("", gd) h:f_ill fm)
+  m = f_irst "○" ? h:f_unction (("", gm) h:f_ill fm, (("", "⍺") h:f_ill gm, gm) h:f_ill fd)
+  m = f_irst "⊸" ? h:f_unction (h:w_rap ("({ bqnv -> ", (("", "bqnv") h:f_ill fm, "bqnv") h:f_ill gd, " } ⍵)"), (("", "⍺") h:f_ill fm, "⍵") h:f_ill gd)
+  m = f_irst "⟜" ? h:f_unction (h:w_rap ("({ bqnv -> ", ("bqnv", ("", "bqnv") h:f_ill gm) h:f_ill fd, " } ⍵)"), ("⍺", gm) h:f_ill fd)
+  (m = f_irst "⍟") & n_ot value ? text h:r_efuse "⍟ repeats a number of times written on its right; a function there is not read yet"
+  m = f_irst "⍟" ? h:f_unction (h:w_rap ("(" c_at (1 d_rop r) c_at " '{ bqnv -> ", ("", "bqnv") h:f_ill fm, " } p_ower ⍵)"), h:w_rap ("(⍺ { bqnw bqnx -> " c_at (1 d_rop r) c_at " '{ bqnv -> ", ("bqnw", "bqnv") h:f_ill fd, " } p_ower bqnx } ⍵)"))
+  (m = f_irst "⎉") & n_ot value ? text h:r_efuse "⎉ takes a rank written on its right; a function there is not read yet"
+  m = f_irst "⎉" ? h:f_unction (h:w_rap ("(" c_at (1 d_rop r) c_at " '{ bqnv -> ", ("", "bqnv") h:f_ill fm, " } r_ank ⍵)"), "¡⎉ with two arguments is not read yet")
+  text h:r_efuse "the modifier " c_at (1 r_eshape m) c_at " is not read yet"
+}
+
+## Modifiers applied from the left, as BQN binds them: a 1-modifier to
+## everything derived on its left, a 2-modifier to that and the one unit
+## on its right.
+h:m_ods := { text (done, rest) ->
+  0 = t_ally rest ? done
+  u := d_isclose f_irst rest
+  k := f_irst u
+  n_ot k m_ember? "12" ? text h:m_ods (done c_at e_nclose u, 1 d_rop rest)
+  _ := (0 < t_ally done) h:r_equire (text, "the modifier " c_at (1 d_rop u) c_at " needs an operand on its left")
+  left := d_isclose f_irst -1 t_ake done
+  k = f_irst "1" ? text h:m_ods ((-1 d_rop done) c_at e_nclose text h:m_od1 (f_irst 1 d_rop u, left), 1 d_rop rest)
+  _ := (1 < t_ally rest) h:r_equire (text, "the modifier " c_at (1 d_rop u) c_at " needs an operand on its right")
+  right := d_isclose f_irst 1 d_rop rest
+  _ := (n_ot (f_irst right) m_ember? "12J") h:r_equire (text, "the modifier " c_at (1 d_rop u) c_at " needs a function or a value on its right")
+  text h:m_ods ((-1 d_rop done) c_at e_nclose text h:m_od2 (f_irst 1 d_rop u, left, right), 2 d_rop rest)
+}
+
 ### Parsing
 
-## A unit: S and the code of a value, F and a function's glyph, or J
-## for a strand's tie.
+## A unit: S and the code of a value, F and a function's templates, 1 or
+## 2 and a modifier's glyph, or J for a strand's tie.
 h:k_ind := { u -> f_irst d_isclose u }
 h:c_ode := { u -> 1 d_rop d_isclose u }
 
 ## The unit one token makes.
 h:t_oken := { text tok ->
-  functions h:o_ne? tok ? "F" c_at tok
+  functions h:o_ne? tok ? h:p_rimitive f_irst tok
   strand h:o_ne? tok ? "J"
-  modifiers h:o_ne? tok ? text h:r_efuse "the modifier " c_at tok c_at " is not read yet"
+  modifiers1 h:o_ne? tok ? "1" c_at tok
+  modifiers2 h:o_ne? tok ? "2" c_at tok
   separators h:o_ne? tok ? text h:r_efuse tok c_at " separates the items of a list, inside angle brackets"
+  "𝕩" m_atch tok ? "Sbqnbx"
+  "𝕨" m_atch tok ? "Sbqnbw"
   "\"" m_atch 1 t_ake tok ? "S" c_at h:s_tring tok
   "'" m_atch 1 t_ake tok ? "S(f_irst " c_at (h:s_tring tok) c_at ")"
   h:n_umber? tok ? "S" c_at h:n_umeral tok
   (f_irst tok) m_ember? []D c_at "¯.π" ? text h:r_efuse "not a number: " c_at tok
   '| r_/ tok = f_irst "_" ? text h:r_efuse "a name with an underline (an X_eTaL function) is not read yet: " c_at tok
+  "bqn" m_atch 3 t_ake tok ? text h:r_efuse "names that start with bqn are this library's own: " c_at tok
   h:n_ame? tok ? "S" c_at tok
   unread h:o_ne? tok ? text h:r_efuse "BQN's " c_at tok c_at " is not read yet"
   text h:r_efuse "not a character of BQN: " c_at tok
@@ -177,34 +293,60 @@ h:a_tom := { c ->
   "({ v -> n_ot 0 = r_ankOf v ? @ p_anic< \"bqn: an item of a list is an array; nested lists are not read yet\"; v } " c_at c c_at ")"
 }
 
-## The units of a bracketed group or a single token.
+## The unit of a bracketed group or a single token: a parenthesized
+## value or function, a list, or a block.
 h:g_roup := { text g ->
   1 = t_ally g ? text h:t_oken d_isclose f_irst g
   open := d_isclose f_irst g
   close := d_isclose f_irst -1 t_ake g
   inner := 1 d_rop -1 d_rop g
   pair := open c_at close
-  n_ot '| r_/ '{ p -> (d_isclose p) m_atch pair } e_ach "()" "⟨⟩" ? text h:r_efuse "brackets do not match: " c_at pair
+  n_ot '| r_/ '{ p -> (d_isclose p) m_atch pair } e_ach "()" "⟨⟩" "{}" ? text h:r_efuse "brackets do not match: " c_at pair
   0 = t_ally inner ? text h:r_efuse "nothing between brackets: " c_at pair
-  "(" m_atch open ? "S(" c_at (text h:e_xpr inner) c_at ")"
+  "(" m_atch open ? text h:p_aren text h:e_xpr inner
+  "{" m_atch open ? text h:b_lock inner
   "S" c_at text h:l_ist text h:i_tems inner
 }
 
+## A parenthesized unit: a value in parentheses, or the function itself.
+h:p_aren := { text u ->
+  (f_irst "S") = f_irst u ? "S(" c_at (1 d_rop u) c_at ")"
+  u
+}
+
+## A block, {𝕩 ...} or {𝕨 ... 𝕩}: one expression, its arguments bound by
+## a lambda; a block that uses 𝕨 has no one-argument form.
+h:b_lock := { text toks ->
+  u := text h:e_xpr toks
+  _ := ((f_irst "S") = f_irst u) h:r_equire (text, "a block's body is a value; a block giving a function is not read yet")
+  body := 1 d_rop u
+  braces := '+ s_\ ('{ k -> "{" h:o_ne? d_isclose k } e_ach toks) - '{ k -> "}" h:o_ne? d_isclose k } e_ach toks
+  usesW := '| r_/ (braces = 0) & '{ k -> (d_isclose k) m_atch "𝕨" } e_ach toks
+  mon := usesW h:p_ick ("¡a block that uses 𝕨 needs a left argument", "({ bqnbx -> " c_at body c_at " } ⍵)")
+  h:f_unction (mon, "(⍺ { bqnbw bqnbx -> " c_at body c_at " } ⍵)")
+}
+
 ## The items of a list, cut at its top-level commas and diamonds, each
-## translated.
+## translated (each must be a value).
 h:i_tems := { text toks ->
   d := text h:d_epth toks
   cut := (d = 0) & '{ k -> separators h:o_ne? d_isclose k } e_ach toks
   key := (1 + '+ s_\ cut) * n_ot cut
   parts := key p_artition toks
   _ := ((t_ally parts) = 1 + '+ r_/ cut) h:r_equire (text, "an empty item in a list")
-  '{ p -> text h:e_xpr d_isclose p } m_ap parts
+  '{ p -> text h:v_alue text h:e_xpr d_isclose p } m_ap parts
+}
+
+## A unit's code when it is a value; else refused.
+h:v_alue := { text u ->
+  _ := ((f_irst "S") = f_irst u) h:r_equire (text, "a list of functions is not read yet")
+  1 d_rop u
 }
 
 ## Each token's bracket depth before it; unbalanced brackets are refused.
 h:d_epth := { text toks ->
-  opens := '{ k -> "(⟨" h:o_ne? d_isclose k } e_ach toks
-  closes := '{ k -> ")⟩" h:o_ne? d_isclose k } e_ach toks
+  opens := '{ k -> "(⟨{" h:o_ne? d_isclose k } e_ach toks
+  closes := '{ k -> ")⟩}" h:o_ne? d_isclose k } e_ach toks
   after := '+ s_\ opens - closes
   _ := (n_ot ('| r_/ after < 0) | 0 != f_irst -1 t_ake 0 c_at after) h:r_equire (text, "the brackets are not balanced")
   after - opens - closes
@@ -228,49 +370,62 @@ h:t_ie := { text g ->
   "S" c_at text h:l_ist '{ u -> h:c_ode u } m_ap values r_eplicate g
 }
 
-## The code of a function applied to one argument or two.
-h:m_onad := { text (f, x) ->
-  i := monadic i_ndexOf f
-  i > t_ally monadic ? text h:r_efuse (1 r_eshape f) c_at " has no one-argument form here"
-  ("", x) h:f_ill d_isclose i s_elect monadicCode
-}
-h:d_yad := { text (f, w, x) ->
-  i := dyadic i_ndexOf f
-  i > t_ally dyadic ? text h:r_efuse (1 r_eshape f) c_at " has no two-argument form here"
-  (w, x) h:f_ill d_isclose i s_elect dyadicCode
+## A template applied, or its refusal when it is a missing form.
+h:u_se := { text tpl ->
+  h:m_issing? tpl ? text h:r_efuse 1 d_rop tpl
+  tpl
 }
 
 ## Units applied from the right, as BQN reads them: a function with a
 ## value on its left takes it as its left argument.
 h:a_pply := { text (units, x) ->
   0 = t_ally units ? x
-  u := f_irst -1 t_ake units
-  (f_irst "S") = h:k_ind u ? text h:r_efuse "two values side by side: tie them with ‿ for a list, or put a function between"
-  f := f_irst h:c_ode u
+  u := d_isclose f_irst -1 t_ake units
+  (f_irst "S") = f_irst u ? text h:r_efuse "two values side by side: tie them with ‿ for a list, or put a function between"
   rest := -1 d_rop units
-  0 = t_ally rest ? text h:m_onad (f, x)
-  (f_irst "S") = h:k_ind f_irst -1 t_ake rest ? text h:a_pply (-1 d_rop rest, text h:d_yad (f, h:c_ode f_irst -1 t_ake rest, x))
-  text h:a_pply (rest, text h:m_onad (f, x))
+  0 = t_ally rest ? text h:u_se ("", x) h:f_ill h:m_on u
+  w := d_isclose f_irst -1 t_ake rest
+  (f_irst "S") = f_irst w ? text h:a_pply (-1 d_rop rest, text h:u_se (1 d_rop w, x) h:f_ill h:d_y u)
+  text h:a_pply (rest, text h:u_se ("", x) h:f_ill h:m_on u)
 }
 
-## An expression's tokens to its code.
+## A train, from the right: three units a fork, two an atop.
+h:t_rain := { text units ->
+  hh := d_isclose f_irst -1 t_ake units
+  1 = t_ally units ? hh
+  rest := -1 d_rop units
+  g := d_isclose f_irst -1 t_ake rest
+  _ := ((f_irst "F") = f_irst g) h:r_equire (text, "a train's middle is a function")
+  (gm, gd, hm, hd) := (h:m_on g, h:d_y g, h:m_on hh, h:d_y hh)
+  1 = t_ally rest ? h:f_unction (("", hm) h:f_ill gm, ("", hd) h:f_ill gm)
+  f := text h:o_perand d_isclose f_irst -1 t_ake -1 d_rop rest
+  (fm, fd) := (h:m_on f, h:d_y f)
+  mon := h:w_rap ("({ bqnx -> ", (("", "bqnx") h:f_ill fm, ("", "bqnx") h:f_ill hm) h:f_ill gd, " } ⍵)")
+  dy := h:w_rap ("(⍺ { bqnw bqnx -> ", (("bqnw", "bqnx") h:f_ill fd, ("bqnw", "bqnx") h:f_ill hd) h:f_ill gd, " } ⍵)")
+  text h:t_rain (-2 d_rop rest) c_at e_nclose h:f_unction (mon, dy)
+}
+
+## An expression's tokens to its unit: a value, or a function (a train).
 h:e_xpr := { text toks ->
   d := text h:d_epth toks
   groups := ('+ s_\ d = 0) p_artition toks
-  units := text h:s_trands '{ g -> text h:g_roup d_isclose g } m_ap groups
+  units := text h:m_ods (0 t_ake e_nclose "", text h:s_trands '{ g -> text h:g_roup d_isclose g } m_ap groups)
   0 = t_ally units ? text h:r_efuse "an empty expression"
-  last := f_irst -1 t_ake units
-  (f_irst "F") = h:k_ind last ? text h:r_efuse "a function with no argument on its right (a train or a function value) is not read yet"
-  text h:a_pply (-1 d_rop units, h:c_ode last)
+  last := d_isclose f_irst -1 t_ake units
+  (f_irst "F") = f_irst last ? text h:t_rain units
+  "S" c_at text h:a_pply (-1 d_rop units, 1 d_rop last)
 }
 
 ## The whole text read: its tokens written back must be the text, then
-## its code.
+## the code of its value.
 h:t_ranslate := { text ->
+  _ := (n_ot '| r_/ text m_ember? "⍺⍵¦¡") h:r_equire (text, "⍺ ⍵ ¦ and ¡ are not BQN; this library uses them")
   toks := text h:l_ex text
   _ := "bad-bqn right" pa:w_hole (text, pa:s_queeze "" t:j_oin toks)
   0 = t_ally toks ? text h:r_efuse "nothing to read"
-  "(" c_at (text h:e_xpr toks) c_at ")"
+  u := text h:e_xpr toks
+  _ := ((f_irst "S") = f_irst u) h:r_equire (text, "the text is a function; apply it to a value")
+  "(" c_at (1 d_rop u) c_at ")"
 }
 
 ### The macros

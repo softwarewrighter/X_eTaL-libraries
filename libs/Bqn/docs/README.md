@@ -48,26 +48,46 @@ left of `b_qn<`, since nothing goes there).
 - **Counting from 0:** BQN's ranges, indices, grades and index-of
   count from 0; the code shifts them to X_eTaL's 1, so the value is
   BQN's. A negative index counts from the end, as in BQN.
+- **Modifiers:** fold and insert, scan (of a list), each, table, self
+  and swap, cells, constant, atop, over, before, after, repeat a
+  number of times and rank (one argument), each written with the
+  X_eTaL built-in that does the same (`'+ r_/`, `e_ach`, `t_able`,
+  `p_ower`, `r_ank`) and in BQN's order: a fold goes from the right
+  and a scan from the left, whatever the function. They bind as in
+  BQN, a 1-modifier to everything on its left, a 2-modifier to that
+  and one operand on its right; a value as an operand is the function
+  that gives it.
+- **Trains:** two functions in parentheses are an atop, three a fork
+  (a fork's left may be a value), longer trains folded from the right.
+- **Blocks:** a block of one expression using the right argument, or
+  the left and the right; it becomes a lambda.
 
 ## What is refused (for now)
 
 Refused by the compiler, with the text, under `error[bad-bqn]`:
 
-- modifiers (fold, scan, each, table, swap and the rest), trains and
-  blocks: the next step of this library;
+- undo and the other modifiers not read yet (the BQN page lists
+  them), repeat or rank with a function on the right, two-argument
+  cells and rank, a block of several statements or giving a function,
+  and BQN's own names for operands and functions;
 - a character that is not BQN, or a BQN character not read yet (the
   message says which);
-- two values side by side with nothing between them, a function with
-  no argument on its right, brackets that do not balance or match, an
-  empty list, a string with no closing quote or with a doubled quote
-  inside it, a number such as `1.2.3`;
-- a name with an underline, an X_eTaL function (functions by name come
-  with the modifiers).
+- two values side by side with nothing between them, a text that is a
+  function (apply it to a value), a modifier with no operand, brackets
+  that do not balance or match, an empty list, a string with no
+  closing quote or with a doubled quote inside it, a number such as
+  `1.2.3`;
+- a name with an underline (an X_eTaL function), a name starting with
+  `bqn` (the names the derived code binds), and the four characters
+  the library itself uses as marks (the page lists them).
+
+Each over a list of strings is stopped by X_eTaL's type check at the
+call, since `e_ach` reads a flat array.
 
 Refused when the program runs, by name (`error[panic]`, "bqn: ..."):
 an item of a list that holds an array (nested lists are not read yet),
-rotate by a list of amounts, pick with a list of indices, and a
-transpose of rank 3 or more (BQN's moves the first axis to the end;
+a scan of a matrix, rotate by a list of amounts, pick with a list of
+indices, and a transpose of rank 3 or more (BQN's moves the first axis to the end;
 X_eTaL's reverses the axes, so the two agree only up to rank 2).
 
 ## Limits that come from X_eTaL
@@ -83,12 +103,13 @@ Ints.
 Every example, the BQN line, the X_eTaL it became and its value, is
 on [docs/bqn-macros.md](../../../docs/bqn-macros.md), copied from this
 library's recorded test output (`../tests/basics.out`,
-`../tests/expand-basics.out`).
+`../tests/expand-basics.out`, `../tests/modifiers.out`).
 
 ## Demos
 
 - [`demos/example.xtl`](../demos/example.xtl): scores ranked, the best
-  three, a count of those who passed, and a word's vowels.
+  three, a count of those who passed, a word's vowels, the mean (a
+  fork) and the running best (a scan).
 
 ## Provenance
 

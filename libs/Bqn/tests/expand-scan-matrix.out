@@ -1,0 +1,24 @@
+#!/usr/bin/env xetal
+# Scan reads lists; a matrix stops the program, by name.
+"bqn:" u_se< "Bqn"
+(({ bqnv ->
+  n_ot 1 = r_ankOf bqnv ? ([]P_ANIC ("bqn: scan of an array of rank 2 or more is not read yet"))
+  0 = t_ally bqnv ? bqnv
+  bqnf := (f_irst bqnv)
+  (_, _, bqno) := ((t_ally bqnv) - 1) '{ (bqnk, bqnc, bqno) ->
+    bqnn := (bqnc + (bqnk s_elect bqnv))
+    (bqnk + 1, bqnn, bqno c_at bqnn)
+  } p_ower (2, bqnf, 1 r_eshape bqnf)
+  bqno
+} (1 2 3)))
+(({ bqnv ->
+  n_ot 1 = r_ankOf bqnv ? ([]P_ANIC ("bqn: scan of an array of rank 2 or more is not read yet"))
+  0 = t_ally bqnv ? bqnv
+  bqnf := (f_irst bqnv)
+  (_, _, bqno) := ((t_ally bqnv) - 1) '{ (bqnk, bqnc, bqno) ->
+    bqnn := (bqnc + (bqnk s_elect bqnv))
+    (bqnk + 1, bqnn, bqno c_at bqnn)
+  } p_ower (2, bqnf, 1 r_eshape bqnf)
+  bqno
+} ((2 2) r_eshape ((r_ange 4) - 1))))
+

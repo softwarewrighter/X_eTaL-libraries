@@ -1,0 +1,5 @@
+error[panic]: bqn: scan of an array of rank 2 or more is not read yet
+ --> scan-matrix.xtl:5:1
+  |
+5 | @ bqn:b_qn< "+` 2‿2⥊↕4"
+  | ^^^^^^^^^^^^^^^^^^^^^^^

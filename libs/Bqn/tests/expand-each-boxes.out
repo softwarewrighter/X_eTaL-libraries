@@ -1,0 +1,8 @@
+#!/usr/bin/env xetal
+# Each applies to the items of a flat array. Over a list of strings
+# (boxes) the code refuses to type-check, so the compiler stops at the
+# call instead of giving a wrong value.
+"bqn:" u_se< "Bqn"
+p_rint! "this never prints"
+(('{ bqnv -> (t_ally bqnv) } e_ach ({ bqng -> _ := bqng < bqng; bqng } ("ab" "cde"))))
+

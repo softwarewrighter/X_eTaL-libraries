@@ -1,0 +1,5 @@
+error[bad-bqn]: the modifier ´ needs an operand on its left; the text: ´ N
+ --> bad-operand.xtl:6:13
+  |
+6 | @ bqn:b_qn< "´ N"
+  |             ^^^^^

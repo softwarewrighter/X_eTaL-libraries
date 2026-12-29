@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run bad-reserved.xtl"
+exit_code = 1

@@ -370,6 +370,23 @@ escape ask is needed either. Step 1 for BQN (030, done): libs/Bqn with
 lists, strings and characters, 0-origin shifted; 15 refusals as
 goldens and the runtime checks; docs/foreign-notations.md and
 docs/bqn-macros.md, its tables generated from the macro's own.
+Step 2 (031, done): functions became pairs of templates (one-argument
+and two-argument code with the arguments' places marked), so a
+modifier, a train or a block derives a new pair from its operands' and
+BQN's binding (1-modifiers to the left, 2-modifiers to one operand on
+the right) is a left-to-right pass after strands. Read: fold, insert,
+scan (lists; kept left to right with `p_ower`, since X_eTaL's `s_\`
+folds each prefix from the right), each, table, self and swap, cells,
+constant, atop, over, before, after, repeat and rank by a number,
+atop and fork trains (a value on a fork's left), one-expression
+blocks with the right or both arguments. Refused by name: undo and
+the rest, two-argument cells and rank, functions on the right of
+repeat and rank, multi-statement blocks, BQN's capitalized names
+(functions by name need a mapping onto X_eTaL's underlined names; left
+for the showcase step if a classic needs it, else the ship step's
+limits). Each over boxes (a list of strings) is stopped by X_eTaL's
+type check, since `e_ach` reads flat arrays: the showcase may need
+`m_ap` there.
 
 Each saga's steps:
 

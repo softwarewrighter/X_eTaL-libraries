@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run scan-matrix.xtl"
+exit_code = 1

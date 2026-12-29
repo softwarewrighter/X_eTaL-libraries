@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-28
 
+- 21:29 `lib` Bqn reads modifiers, trains and blocks: fold, insert, scan, each, table, self/swap, cells, constant, atop, over, before, after, repeat and rank by a number; atop and fork trains; one-expression blocks. Functions are now pairs of templates a modifier derives from. Seven new goldens (modifiers, six refusals and runtime stops); two refusal goldens repurposed (undo for the modifier refusal; a text that is a function for the train one), re-blessed after review; the demo gains a fork and a scan. docs/bqn-macros.md: the modifier table and generated examples.
 - 21:19 `chore` Step 030 bqn-reader closed (850bf61); 031 bqn-operators is current.
 - 21:18 `lib` Bqn, a macro library reading BQN notation from a string at compile time (`bqn:b_qn<`, `bqn:d_ef<`): values, strands and lists, strings and characters, 33 one-argument and 32 two-argument primitive functions, 0-origin shifted; refusals by name as goldens; docs/bqn-macros.md (glyphs, generated tables and examples) and docs/foreign-notations.md (the shared design); the site's Notations group.
 - 20:41 `chore` Step 029 cap-convergence-low-noise closed (2b07ac6); 030 bqn-reader is current.
