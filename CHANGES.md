@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-28
 
+- 20:41 `chore` Step 029 cap-convergence-low-noise closed (2b07ac6); 030 bqn-reader is current.
 - 20:41 `feat` Glass/cap-convergence re-rendered with stratified path keys: each pixel's 64 samples put the first two reflect-or-refract choices once in each of 64 strata, Philox-jittered and shifted per pixel; local noise inside the sphere 9.3 to 3.2 (center) and 6.9 to 2.6 (lower) of 255 at the same means; Glass unchanged. The other four manifests re-record only the render script's digest.
 - 16:04 `chore` Step 050 xetal-bump-23c71ea closed (bbbbe3d); 029 cap-convergence-low-noise is still current.
 - 16:03 `vendor` XETAL_COMMIT 13d763f to 23c71ea (X_eTaL main 2026-12-28, 69 commits: an underline on a later letter is an error, D253; `.xtln` in memory, `[]X_READ` and `[]X_SHOW`, this repo's ask X26; `r_ank` over no cells; `c_at` and `e_nlist` copy each item once; the needless-apply lint; completion). All 32 libraries re-run: every baseline, pinned type and page example passes unchanged, nothing re-blessed. Asks: X26 landed; X23 landed in part (texts the system makes keep the Char kind; `e_nlist` of no boxes stays the numeric empty by X_eTaL's decision, so `t:u_nwords` keeps its `c_at ""` and its comment says so). That comment changes Strings.xtl, so the five recorded presentations re-record its digest without a rerender (the probe pixels agree at 23c71ea, docs/rendered-scenes.md). site/Cargo.lock follows X_eTaL's crates; `just gate` and `just warnings` pass.

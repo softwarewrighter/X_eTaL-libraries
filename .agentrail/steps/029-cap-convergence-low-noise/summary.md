@@ -1,0 +1,1 @@
+Cap-convergence re-rendered with stratified path keys (2b07ac6): first two reflect/refract choices stratified over each pixel's 64 samples, Philox jitter and per-pixel shift; local noise in the sphere 9.3->3.2 and 6.9->2.6 of 255, unbiased; Glass unchanged; probes agree at 23c71ea.
