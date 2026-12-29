@@ -55,6 +55,27 @@ pixel, the correlation of one pixel's noise with the next one's fell from
 (92.1 and 92.0 of 255). Glass, its
 `gl:u_niform` and the demo's recorded numbers are unchanged.
 
+The keys are also stratified. The only random choices in a path are
+reflect or refract at an interface, and the first two (entering and
+leaving the sphere) carry most of the noise inside it. `gl:u_niform`
+draws interaction k from the state 48271^(k+2) x modulo 2147483647, so a
+key can be chosen for the values it gives: each pixel's 64 samples put
+their first choice once in each of 64 strata of (0,1) and their second
+once in each of 64 (a second permutation of the strata), each jittered
+within its stratum by a Philox word (seeds 123 and 124). Both
+permutations are shifted per pixel by a Philox word of the pixel alone:
+a first render shifted them by multiples of the pixel number, and since
+a row is 640 pixels, a multiple of 64, every pixel of a column had the
+same strata, seen as faint vertical streaks. The first state
+z0 is set in its stratum; adding d = ceil(gap / 48271) moves the second
+state into its own while z stays in the first's stratum. The key is
+x - 1 - 123, x = z times the inverse of 48271^2. The estimate stays
+unbiased: on three strips inside the sphere, two seeds each, the mean
+was 0.347 to 0.352 (display value 0 to 1) both ways, and the noise
+(the standard deviation of the difference of two seeds, over the square
+root of 2) fell from 9.3% and 10.3% of the mean to 2.9% to 3.3%, about
+what 12 times as many samples would give.
+
 Film samples use a centered square subpixel grid. X_eTaL averages
 linear RGB before RayTrace applies exposure and the sRGB transfer.
 The lens/area program retains deterministic Philox lens and transport

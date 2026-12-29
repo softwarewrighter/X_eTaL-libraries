@@ -103,13 +103,38 @@ qualitylinear := (((((((area gl:r_enderArea 0.00001 100.0 1e-10 0.000001)_ 2 3 r
     elif scene == "Glass/cap-convergence":
         source += "qualityorigins := qualityeye\nqualitydirections := qualitypinhole\n"
         source += "qualitymedium := imageWorld gl:m_ediums qualityorigins\n"
-        # gl:u_niform is a minimal-standard generator: consecutive path keys give
-        # evenly spaced samples, seen as vertical bands. A Philox word for each
-        # (pixel, sample), taken into its key range, starts every path at an
-        # unrelated state; gl:u_niform itself is unchanged.
+        # gl:u_niform is a minimal-standard generator (state x, then 48271 x mod
+        # p per interaction, p = 2^31 - 1): consecutive path keys give evenly
+        # spaced samples, seen as vertical bands, so each path is keyed from
+        # Philox words of (pixel, sample). The only random choices in a path
+        # are reflect or refract at an interface, and the first two (entering
+        # and leaving the sphere) carry its noise. The keys stratify both: a
+        # pixel's samples put the first choice's uniform one in each of spp
+        # strata (stratum j) and the second's one in each (stratum pi(j)),
+        # Philox-jittered within them. Each pixel's strata are shifted by a
+        # Philox word of the pixel alone: a shift linear in the pixel number
+        # repeats down a column (640 times it is 0 modulo 64), seen as streaks. The first state is z0 in stratum j;
+        # adding d = ceil(gap / 48271) moves the second state 48271 d forward
+        # into its stratum while z stays in j (jitter leaves room for d). Key
+        # = x - 1 - seed with x = z (48271^2)^-1 mod p, the state gl:u_niform
+        # reaches. gl:u_niform itself is unchanged; the estimate is unbiased.
+        strata = spp
+        width_ = (2147483647 - 1) // strata
+        if width_ <= 100000 or math.gcd(37 * 29, strata) != 1:
+            raise ValueError("the path keys cannot be stratified at this many samples per pixel")
+        inverse = pow(pow(48271, 2, 2147483647), -1, 2147483647)
         source = source.replace('"rt:" u_se< "RayTrace"\n', '"rt:" u_se< "RayTrace"\n"r:" u_se< "Random"\n', 1)
         source += "qualityidentities := o_\\ (4 c_at qualityn) r_eshape qualitypixels c_at qualitysamples c_at (qualityn r_eshape 4294967295) c_at qualityn r_eshape 0\n"
-        source += "qualitykeys := (123 r:s_ampleKeys qualityidentities) m_od 2147483646\n"
+        source += f"""qualityjitter := (123 r:s_ampleKeys qualityidentities) m_od {width_ - 50000}
+qualityjitter2 := (124 r:s_ampleKeys qualityidentities) m_od {width_ - 50000}
+qualityshift := (123 r:s_ampleKeys o_\\ (4 c_at qualityn) r_eshape qualitypixels c_at (qualityn r_eshape 0) c_at (qualityn r_eshape 4294967294) c_at qualityn r_eshape 0) m_od {strata * strata}
+qualitystratum := ((qualitysamples * 37) + qualityshift m_od {strata}) m_od {strata}
+qualitystratum2 := ((qualitystratum * 29) + qualityshift d_iv {strata}) m_od {strata}
+qualityz0 := 1 + (qualitystratum * {width_}) + qualityjitter
+qualitygap := (((qualitystratum2 * {width_}) + qualityjitter2) - (qualityz0 * 48271) m_od 2147483647) m_od 2147483647
+qualityz := qualityz0 + (qualitygap + 48270) d_iv 48271
+qualitykeys := (((qualityz * {inverse}) m_od 2147483647) + {2147483646 - 124}) m_od 2147483646
+"""
         source += "qualitylinear := (((((((imageWorld gl:r_ender clip)_ environment)_ qualityorigins)_ qualitydirections)_ qualitymedium)_ qualitykeys)_ 123 16)\n"
     else:
         source += "qualityorigins := qualityeye\nqualitydirections := qualitypinhole\n"

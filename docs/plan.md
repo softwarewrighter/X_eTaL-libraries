@@ -1425,6 +1425,19 @@ pixel below fell from 0.84 to -0.04 and with the pixel beside from
 four manifests' chunk sources are unchanged; only their recorded
 renderer digest moved. Glass/example stays the library's default.
 
+### Cap-convergence lower noise (2026-12-28, step 029)
+
+The user found the 64-sample image too noisy (option a: lower the
+variance and re-render). The only random choices in a path are reflect
+or refract at an interface, and the first two carry the noise inside
+the sphere, so the render's keys now stratify both choices across a
+pixel's 64 samples (docs/rendered-scenes.md), with Glass unchanged and
+the estimate unbiased. Local noise inside the sphere fell from 9.3 to
+3.2 (center) and from 6.9 to 2.6 (lower) of 255, at the same means.
+A first render shifted the strata by multiples of the pixel number,
+the same in every pixel of a column (640 is a multiple of 64), and
+showed faint vertical streaks; a Philox shift per pixel removed them.
+
 ### Runs in a Web Worker (2026-12-27, step 028)
 
 Run used to run the program on the page's own thread, so a long run

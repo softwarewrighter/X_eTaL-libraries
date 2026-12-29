@@ -181,8 +181,20 @@ Consecutive IDs give evenly spaced samples: their first values differ by
 a constant, modulo 1. Numbered 0, 1, 2, ... across an image, they show as
 bands. For an image, give each path a scattered ID instead, such as
 `(seed r:s_ampleKeys identities) m_od 2147483646` (Random's Philox, one
-row [pixel, sample, 4294967295, 0] per path), as the cap-convergence
-presentation does, or use the counter-sampled transport below.
+row [pixel, sample, 4294967295, 0] per path), or use the counter-sampled
+transport below.
+
+Because the stream is known, an ID can also be chosen for the sample it
+gives. The only random choice in a path is reflect or refract at an
+interface, drawn at interaction k from the state 48271^(k+2) x. The
+cap-convergence presentation chooses each pixel's IDs so that its
+samples' first choice (entering the sphere) falls once in each of the
+pixel's sample-count strata of (0,1), and so does their second (leaving
+it), Philox-jittered within each stratum. The ID is x - 1 - seed, x the
+state that reaches the chosen first value (the inverse of 48271^2 modulo
+2147483647). The estimate stays unbiased, and noise inside the sphere
+fell from about 9.3% to about 3% of the mean at 64 samples per pixel
+(docs/rendered-scenes.md).
 
 Preflight and mixed primitive lookup are CPU reference operations, not
 an acceleration structure. State memory stays bounded by input scene
