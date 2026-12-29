@@ -1,0 +1,5 @@
+error[bad-bqn]: brackets do not match: (⟩; the text: (1+2⟩
+ --> bad-match.xtl:6:13
+  |
+6 | @ bqn:b_qn< "(1+2⟩"
+  |             ^^^^^^^

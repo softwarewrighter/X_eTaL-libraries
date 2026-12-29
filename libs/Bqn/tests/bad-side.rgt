@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run bad-side.xtl"
+exit_code = 1

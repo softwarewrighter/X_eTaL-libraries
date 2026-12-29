@@ -1,0 +1,5 @@
+error[bad-bqn]: not a character of BQN: ⍳; the text: ⍳N
+ --> bad-glyph.xtl:6:13
+  |
+6 | @ bqn:b_qn< "⍳N"
+  |             ^^^^

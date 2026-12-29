@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# Brackets that do not match.
+"bqn:" u_se< "Bqn"
+N := 10
+p_rint! "this never prints"
+@ bqn:b_qn< "(1+2⟩"

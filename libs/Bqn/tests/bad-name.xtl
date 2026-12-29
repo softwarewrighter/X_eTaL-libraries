@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# The name to bind is letters and digits.
+"bqn:" u_se< "Bqn"
+N := 10
+p_rint! "this never prints"
+"2z" bqn:d_ef< "N"

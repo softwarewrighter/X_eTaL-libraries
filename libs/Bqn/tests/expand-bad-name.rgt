@@ -1,0 +1,2 @@
+command = "../../../scripts/xt expand bad-name.xtl"
+exit_code = 1

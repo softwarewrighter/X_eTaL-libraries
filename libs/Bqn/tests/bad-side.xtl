@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# Two values side by side, with no function or tie between them.
+"bqn:" u_se< "Bqn"
+N := 10
+p_rint! "this never prints"
+@ bqn:b_qn< "N N"

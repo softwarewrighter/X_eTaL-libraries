@@ -1,0 +1,18 @@
+#!/usr/bin/env xetal
+# BQN in a string, read when the program is compiled: the macro checks the
+# notation then (a text it cannot read stops the compiler at the call, by
+# name) and writes the X_eTaL it means, so the program runs that code.
+# "just expand Bqn example" shows what each line became.
+"bqn:" u_se< "Bqn"
+scores := 72 95 88 61 79
+"Scores, and how each ranks (0 is the lowest):"
+scores
+@ bqn:b_qn< "⍋⍋ scores"
+"The three best, highest first:"
+@ bqn:b_qn< "3 ↑ ∨ scores"
+"Which passed (70 or more), and how many:"
+"passed" bqn:d_ef< "70 ≤ scores"
+passed
+@ bqn:b_qn< "≠ / passed"
+"The vowels of a word, kept in order:"
+@ bqn:b_qn< "(\"education\" ∊ \"aeiou\") / \"education\""

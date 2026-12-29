@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# A function with nothing on its right (a train) is not read yet.
+"bqn:" u_se< "Bqn"
+N := 10
+p_rint! "this never prints"
+@ bqn:b_qn< "+ ×"

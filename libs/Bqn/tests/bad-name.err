@@ -1,0 +1,5 @@
+error[bad-bqn]: the name to bind is letters and digits: 2z
+ --> bad-name.xtl:6:1
+  |
+6 | "2z" bqn:d_ef< "N"
+  | ^^^^

@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run bad-empty.xtl"
+exit_code = 1

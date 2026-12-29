@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# A glyph with no two-argument form read here: find is not read yet.
+"bqn:" u_se< "Bqn"
+N := 10
+p_rint! "this never prints"
+@ bqn:b_qn< "2 ⍷ N"

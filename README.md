@@ -59,6 +59,7 @@ library's page.
 | | [Parsing](libs/Parsing/README.md) | `pa:` | total parsers for macro authors: a notation in a string, its pieces out or a refusal, nothing dropped |
 | | [Args](libs/Args/README.md) | `ar:` | a program's arguments (`[]ARGS`): flags, options with values and defaults, a `-N` count, `-h` and `--help`, the operands left |
 | | [Tags](libs/Tags/README.md) | `tg:` | macros only: named choices (codes that index tables), tagged tuples with getters, setters and lenses, and sums with a checked case |
+| | [Bqn](libs/Bqn/README.md) | `bqn:` | macros only: BQN notation in a string, read when the program is compiled and written as X_eTaL ([glyphs](docs/bqn-macros.md)); values, lists and the primitive functions so far, modifiers next |
 | | [Lens](libs/Lens/README.md) | `le:` | a path to one part of a nested value (tuples, boxed lists, arrays), named once, then used to read, replace or update it |
 | | [Ranges](libs/Ranges/README.md) | `rg:` | macros only: a list of stepped ranges written as a paper would, each bound to a name |
 | Data | [Csv](libs/Csv/README.md) | `cs:` | comma-separated values: fields, tables, columns, back to text |
@@ -91,6 +92,7 @@ library's page.
 | | Csv | `cs:` | `cs:c_olumns<`: a table's columns as named, typed variables |
 | | Check | `ch:` | `ch:c_ases<`: table-driven checks, each named by its own source text |
 | | Tags | `tg:` | `tg:e_num<`, `tg:p_arts<` and `tg:s_um<`: constants for choices; a tagged tuple's constructor, getters, setters and rows; a sum's constructors and case |
+| | Bqn | `bqn:` | `bqn:b_qn<` and `bqn:d_ef<`: a BQN expression in a string, checked and translated when the program is compiled, its value or a name bound to it |
 | | Ranges | `rg:` | `rg:f_or<`: a list of stepped ranges written as a paper would, each bound to a name, `for i:=0..10 by 2` |
 | | Equations | `e:` | `e:e_q<`, `e:t_ex<`, `e:b_oth<`, `e:t_exSymbols<`, `e:c_onvolve<`, `e:c_orrelate<`: an equation as a paper prints it (`(sum j:=0..M-1 \| W[i,j] * x[j]) + b[i]`), to its value, its LaTeX, or both; `"Y[o,h,w] \| O Ho Wo" e:e_q< "sum c:=0..C - 1, ... \| X[c,h+r,w+s] * W[o,c,r,s]"`, compiled to array code |
 

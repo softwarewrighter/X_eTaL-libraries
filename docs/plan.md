@@ -359,6 +359,18 @@ Per language:
   rebuilt as expressions; straight-line code only, run-time stack
   shapes refused.
 
+Found in Saga 28 step 1 (2026-12-28): X_eTaL's `r_ank` counts cells
+from the last axes, as APL's rank does, so APL's last-axis defaults
+translate exactly at any rank (`1 '{ '+ r_/ _r } r_ank x` for APL's
+plus-reduce), and no count-from-the-end axis ask is needed. Unicode
+is allowed in `docs/<language>-macros.md` (above), so no string
+escape ask is needed either. Step 1 for BQN (030, done): libs/Bqn with
+`bqn:b_qn<` and `bqn:d_ef<`, the tokenizer and right-to-left parser,
+33 one-argument and 32 two-argument primitive functions, strands and
+lists, strings and characters, 0-origin shifted; 15 refusals as
+goldens and the runtime checks; docs/foreign-notations.md and
+docs/bqn-macros.md, its tables generated from the macro's own.
+
 Each saga's steps:
 
 | Step | Slug | Content |

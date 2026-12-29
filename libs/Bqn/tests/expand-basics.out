@@ -1,0 +1,88 @@
+#!/usr/bin/env xetal
+# BQN read when the program is compiled: values, lists, strings and the
+# primitive functions with one argument and with two.
+"bqn:" u_se< "Bqn"
+N := 10
+"Ranges count from 0, as in BQN:"
+(((r_ange N) - 1))
+((2 * ((r_ange N) - 1)))
+"Right to left, with no precedence among functions:"
+((2 * (3 + 4)))
+((((2 * 3)) + 4))
+"Lists: a strand, angle brackets, strings:"
+(((1 2 3) + 10))
+((r_ev (1 c_at 2 c_at ({ v ->
+  n_ot 0 = r_ankOf v ? ([]P_ANIC ("bqn: an item of a list is an array; nested lists are not read yet"))
+  v
+} N))))
+(("ab" "cd"))
+((t_ally "hello"))
+(((f_irst "a") = "banana"))
+"Numbers: high minus, a point, pi:"
+(((n_eg 2) + (0.5 * 3)))
+((f_loor (100 * (p_i @))))
+"One argument:"
+((n_eg (1 c_at ({ v ->
+  n_ot 0 = r_ankOf v ? ([]P_ANIC ("bqn: an item of a list is an array; nested lists are not read yet"))
+  v
+} (n_eg 2)) c_at 3)))
+(({ v -> (v > 0) - v < 0 } (({ v ->
+  n_ot 0 = r_ankOf v ? ([]P_ANIC ("bqn: an item of a list is an array; nested lists are not read yet"))
+  v
+} (n_eg 5)) c_at 0 c_at 7)))
+((a_bs (({ v ->
+  n_ot 0 = r_ankOf v ? ([]P_ANIC ("bqn: an item of a list is an array; nested lists are not read yet"))
+  v
+} (n_eg 5)) c_at 0 c_at 7)))
+((1 - (0 1)))
+(((g_rade (30 10 20)) - 1))
+(((g_rade n_eg (30 10 20)) - 1))
+((s_ort (3 1 2)))
+((r_ev s_ort (3 1 2)))
+(({ v -> v r_eplicate (r_ange t_ally v) - 1 } (2 0 1)))
+((f_irst r_avel (7 8 9)))
+((u_nique (3 1 3 2 1)))
+(({ v -> (v i_ndexOf v) = r_ange t_ally v } (3 1 3 2 1)))
+(({ v -> ((u_nique v) i_ndexOf v) - 1 } (3 1 3 2 1)))
+((s_hape ((2 3) r_eshape ((r_ange 6) - 1))))
+((r_avel ((2 3) r_eshape ((r_ange 6) - 1))))
+(({ v ->
+  2 < r_ankOf v ? ([]P_ANIC ("bqn: transpose of rank 3 or more is not read"))
+  o_\ v
+} ((2 3) r_eshape ((r_ange 6) - 1))))
+((1 s_elect ((2 3) r_eshape ((r_ange 6) - 1))))
+((s_qrt 16))
+((1.0 / 4))
+"Two arguments:"
+((23 m_od 7))
+((2 ^ 10))
+((27 ^ 1.0 / 3))
+((3 m_in (1 5 2)))
+((3 m_ax (1 5 2)))
+(((1 0 1) * (1 1 0)))
+(((1 0 1) { a b -> a + b - a * b } (1 1 0)))
+((3 <= (1 3 5)))
+(("ab" m_atch "ab"))
+((1 - "ab" m_atch "ab"))
+((3 t_ake ((r_ange N) - 1)))
+(((n_eg 3) d_rop ((r_ange N) - 1)))
+(((n_eg 2) { n v ->
+  n_ot 0 = r_ankOf n ? ([]P_ANIC ("bqn: rotate by a list of amounts is not read"))
+  n o_- v
+} ((r_ange 5) - 1)))
+(((2 0 1) r_eplicate "abc"))
+(((((g_rade (30 10 20)) - 1)) { i v -> ((i m_od t_ally v) + 1) s_elect v } "abc"))
+(((n_eg 1) { i v -> ((i m_od t_ally v) + 1) s_elect v } "abc"))
+((1 { i v ->
+  n_ot 0 = r_ankOf i ? ([]P_ANIC ("bqn: pick with a list of indices is not read"))
+  ((i m_od t_ally v) + 1) s_elect v
+} (7 8 9)))
+((("abc" i_ndexOf "cax") - 1))
+(("abc" m_ember? "cax"))
+(((1 2) c_at (3 4)))
+((5 { a b -> a } 6))
+((5 { a b -> b } 6))
+"A name bound to the value:"
+area := ((N * N))
+area
+

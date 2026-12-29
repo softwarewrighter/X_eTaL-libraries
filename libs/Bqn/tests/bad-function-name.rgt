@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run bad-function-name.xtl"
+exit_code = 1

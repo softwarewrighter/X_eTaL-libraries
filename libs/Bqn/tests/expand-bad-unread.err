@@ -1,0 +1,5 @@
+error[bad-bqn]: BQN's ⋈ is not read yet; the text: 1 ⋈ N
+ --> bad-unread.xtl:6:13
+  |
+6 | @ bqn:b_qn< "1 ⋈ N"
+  |             ^^^^^^^

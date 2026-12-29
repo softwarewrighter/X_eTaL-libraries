@@ -1,0 +1,5 @@
+error[bad-bqn]: a function with no argument on its right (a train or a function value) is not read yet; the text: + ×
+ --> bad-train.xtl:6:13
+  |
+6 | @ bqn:b_qn< "+ ×"
+  |             ^^^^^

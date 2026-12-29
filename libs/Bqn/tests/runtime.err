@@ -1,0 +1,5 @@
+error[panic]: bqn: an item of a list is an array; nested lists are not read yet
+ --> runtime.xtl:8:1
+  |
+8 | @ bqn:b_qn< "a‿b"
+  | ^^^^^^^^^^^^^^^^^

@@ -1,0 +1,21 @@
+#!/usr/bin/env xetal
+# A list's items must be single values: a name holding an array stops
+# the program when it runs, by name (nested lists are not read yet).
+"bqn:" u_se< "Bqn"
+a := 3
+b := 4 5
+((({ v ->
+  n_ot 0 = r_ankOf v ? ([]P_ANIC ("bqn: an item of a list is an array; nested lists are not read yet"))
+  v
+} a) c_at ({ v ->
+  n_ot 0 = r_ankOf v ? ([]P_ANIC ("bqn: an item of a list is an array; nested lists are not read yet"))
+  v
+} a)))
+((({ v ->
+  n_ot 0 = r_ankOf v ? ([]P_ANIC ("bqn: an item of a list is an array; nested lists are not read yet"))
+  v
+} a) c_at ({ v ->
+  n_ot 0 = r_ankOf v ? ([]P_ANIC ("bqn: an item of a list is an array; nested lists are not read yet"))
+  v
+} b)))
+

@@ -1,6 +1,6 @@
 number = 30
 slug = "bqn-reader"
-status = "pending"
+status = "in-progress"
 description = "User request 2026-12-28 (implement APL, BQN etc. easiest to hardest; plan in ..."
 role = "production"
 context_files = []

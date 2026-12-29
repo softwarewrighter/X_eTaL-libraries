@@ -98,6 +98,7 @@ pub const GROUPS: &[(&str, &[&str])] = &[
         ],
     ),
     ("Output", &["Format", "Plot"]),
+    ("Notations", &["Bqn"]),
 ];
 
 /// A program after macro expansion, as `xetal expand` gives it (the

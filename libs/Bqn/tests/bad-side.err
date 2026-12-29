@@ -1,0 +1,5 @@
+error[bad-bqn]: two values side by side: tie them with ‿ for a list, or put a function between; the text: N N
+ --> bad-side.xtl:6:13
+  |
+6 | @ bqn:b_qn< "N N"
+  |             ^^^^^

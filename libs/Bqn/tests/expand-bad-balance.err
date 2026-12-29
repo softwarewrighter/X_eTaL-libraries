@@ -1,0 +1,5 @@
+error[bad-bqn]: the brackets are not balanced; the text: (1+2
+ --> bad-balance.xtl:6:13
+  |
+6 | @ bqn:b_qn< "(1+2"
+  |             ^^^^^^

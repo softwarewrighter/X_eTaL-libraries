@@ -1,0 +1,5 @@
+error[bad-bqn]: nothing between brackets: ⟨⟩; the text: ⟨⟩
+ --> bad-empty.xtl:6:13
+  |
+6 | @ bqn:b_qn< "⟨⟩"
+  |             ^^^^

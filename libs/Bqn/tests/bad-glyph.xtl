@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# An APL glyph is not BQN: the compiler stops at the call.
+"bqn:" u_se< "Bqn"
+N := 10
+p_rint! "this never prints"
+@ bqn:b_qn< "⍳N"

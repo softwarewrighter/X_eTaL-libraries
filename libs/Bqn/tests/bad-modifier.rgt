@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run bad-modifier.xtl"
+exit_code = 1

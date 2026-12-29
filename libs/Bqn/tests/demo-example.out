@@ -1,0 +1,10 @@
+Scores, and how each ranks (0 is the lowest):
+72 95 88 61 79
+1 4 3 0 2
+The three best, highest first:
+95 88 79
+Which passed (70 or more), and how many:
+1 1 1 0 1
+4
+The vowels of a word, kept in order:
+euaio

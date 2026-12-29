@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# Modifiers are not read yet: refused by name.
+"bqn:" u_se< "Bqn"
+N := 10
+p_rint! "this never prints"
+@ bqn:b_qn< "+´↕N"

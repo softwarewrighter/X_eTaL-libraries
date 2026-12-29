@@ -1,0 +1,2 @@
+command = "../../../scripts/xt expand runtime.xtl"
+exit_code = 0

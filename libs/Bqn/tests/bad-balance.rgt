@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run bad-balance.xtl"
+exit_code = 1

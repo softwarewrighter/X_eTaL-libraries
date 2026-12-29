@@ -1,0 +1,6 @@
+#!/usr/bin/env xetal
+# A BQN glyph that is not read yet is named as BQN.
+"bqn:" u_se< "Bqn"
+N := 10
+p_rint! "this never prints"
+@ bqn:b_qn< "1 ⋈ N"

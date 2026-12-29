@@ -1,0 +1,5 @@
+error[bad-bqn]: not a number: 1.2.3; the text: 1.2.3 + N
+ --> bad-number.xtl:6:13
+  |
+6 | @ bqn:b_qn< "1.2.3 + N"
+  |             ^^^^^^^^^^^
