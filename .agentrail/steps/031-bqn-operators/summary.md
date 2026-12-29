@@ -1,0 +1,1 @@
+Bqn reads BQN modifiers (fold, insert, scan, each, table, self/swap, cells, constant, atop, over, before, after, repeat, rank), atop/fork trains and one-expression blocks via function template pairs; 7 new goldens, 2 repurposed refusals, demo gains fork and scan; docs/bqn-macros.md modifier table and examples. Functions by capitalized name deferred (noted in plan).
