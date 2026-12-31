@@ -1384,6 +1384,18 @@ The complete desktop/mobile browser check passed, including Run/Reset
 and reference persistence. These are local measurements, not a device
 performance guarantee.
 
+### X_eTaL pin moved to d136067 (2026-12-30, the user)
+
+XETAL_COMMIT moved from 23c71ea (2026-12-28) to d136067 (2026-12-30,
+X_eTaL main), 2 commits: a function holds its own name weakly (D264,
+evolving-game's ask EG3). The user asked for the re-pin so
+evolving-game can update its own pins past that fix. Nothing here
+needed a code change: every value, error, expansion, drawn and type
+baseline of the 33 libraries passed unchanged, the recorded
+presentations' probe pixels agree, and nothing was re-blessed.
+site/Cargo.lock follows X_eTaL's crates (the new xetal-held). None of
+this repository's asks landed in the two commits.
+
 ### X_eTaL pin moved to 23c71ea (2026-12-28, the user)
 
 XETAL_COMMIT moved from 13d763f (2026-12-16) to 23c71ea (2026-12-28,

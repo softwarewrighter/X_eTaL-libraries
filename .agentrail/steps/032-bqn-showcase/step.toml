@@ -1,6 +1,6 @@
 number = 32
 slug = "bqn-showcase"
-status = "pending"
+status = "in-progress"
 description = 'Saga 28 step 3/4 (docs/plan.md "Sagas 28-32 -- foreign notations"): classic c...'
 role = "production"
 context_files = []

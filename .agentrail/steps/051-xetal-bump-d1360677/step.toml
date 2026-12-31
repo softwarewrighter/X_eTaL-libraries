@@ -1,0 +1,8 @@
+number = 51
+slug = "xetal-bump-d1360677"
+status = "pending"
+description = "User request 2026-12-30 (repin so evolving-game can update its pins): move XE..."
+role = "production"
+context_files = []
+created_at = "2026-12-30T20:55:41"
+commits = []

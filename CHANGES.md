@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-12-30
+
+- 21:57 `vendor` XETAL_COMMIT 23c71ea to d136067 (X_eTaL main 2026-12-30), 2 commits: a function holds its own name weakly (D264, evolving-game's ask EG3), re-pinned so evolving-game can update its pins. All 33 libraries' baselines, pinned types and page examples pass unchanged; nothing re-blessed; site/Cargo.lock follows (the new xetal-held crate).
+
 ## 2026-12-28
 
 - 21:55 `chore` Step 031 bqn-operators closed (fc5bac3); 032 bqn-showcase is current.
