@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-30
 
+- 21:58 `chore` Step 051 xetal-bump-d1360677 closed (78bcbda); the cursor stays at 032 bqn-showcase.
 - 21:57 `vendor` XETAL_COMMIT 23c71ea to d136067 (X_eTaL main 2026-12-30), 2 commits: a function holds its own name weakly (D264, evolving-game's ask EG3), re-pinned so evolving-game can update its pins. All 33 libraries' baselines, pinned types and page examples pass unchanged; nothing re-blessed; site/Cargo.lock follows (the new xetal-held crate).
 
 ## 2026-12-28

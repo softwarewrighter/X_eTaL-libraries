@@ -1,0 +1,1 @@
+XETAL_COMMIT 23c71ea to d136067 (X_eTaL main 2026-12-30, 2 commits: a function holds its own name weakly, D264/EG3), re-pinned so evolving-game can update its pins. All 33 libraries pass unchanged, nothing re-blessed; probe pixels agree, no rerender; none of this repo's asks landed. site/Cargo.lock follows (xetal-held). just gate and just warnings pass.
