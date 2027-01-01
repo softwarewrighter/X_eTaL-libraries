@@ -612,10 +612,10 @@ l:p_icture := { size displayRGB ->
 l:s_how! := { size displayRGB -> []S_HOW size l:p_icture displayRGB }
 
 ### Unit checks at a chosen tolerance
-## Each check above that a unit vector or a surface point must pass is
-## also exported with the tolerance as its first argument, a scalar in
-## (0, 0.001]: about 1e-6 for data held in single precision. The plain
-## forms use 1e-10.
+# Each check above that a unit vector or a surface point must pass is
+# also exported with the tolerance as its first argument, a scalar in
+# (0, 0.001]: about 1e-6 for data held in single precision. The plain
+# forms use 1e-10.
 
 ## Validate a caller's tolerance: a finite scalar in (0, 0.001].
 h:t_olerance := { tolerance ->

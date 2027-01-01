@@ -12,6 +12,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-31
 
+- 18:38 `fix` Scene and RayTrace: the introductions of the two new tolerance sections are plain comments, so `xetal doc` no longer warns that they document nothing (doc-unattached). No definition or line number changed; the five recorded presentations re-record the two digests, probe pixels agree.
 - 18:29 `chore` Step 054 vizforge-vl1-scene-raytrace-within closed (904538d), renumbered from 053, which a pin move took at the same time; its CHANGES entries joined into one day in time order; the gate re-run at b5587e3 passes. The cursor stays at 032 bqn-showcase.
 - 18:08 `chore` Step 053 xetal-bump-b5587e34 closed (0f16337); the cursor stays at 032 bqn-showcase.
 - 18:07 `vendor` XETAL_COMMIT d136067 to b5587e3 (X_eTaL main 2026-12-31), 6 commits: data paths beside the program (evolving-game's ask EG5, D265), []ENV (QD11, D266), XETAL_INCLUDE (MC25, D267); re-pinned to check this repository at the ref evolving-game is moving to. All 33 libraries' baselines, pinned types and page examples pass unchanged; nothing re-blessed; site/Cargo.lock unmoved.
