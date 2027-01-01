@@ -1522,7 +1522,7 @@ X_eTaL-VizForge keeps its asks of this repository in its own
 
 | Ask | Status | What |
 | --- | ------ | ---- |
-| VL1 | landed (steps 052, 053) | Glass in single precision; also X_eTaL-gpu's RL11 |
+| VL1 | landed (steps 052, 054) | Glass in single precision; also X_eTaL-gpu's RL11 |
 | VL2 | landed (step 052) | two layouts for points |
 
 ### VL1 and RL11: Glass tolerances as a parameter
@@ -1546,7 +1546,7 @@ Glass no longer calls `rt:r_eflect` for the interface's reflection,
 whose own 1e-10 check would refuse what the tolerance allows; the same
 expression is written out in Glass.
 
-Scene and RayTrace have the same forms (step 053, the user's decision
+Scene and RayTrace have the same forms (step 054, the user's decision
 of 2026-12-31), tolerance first, a scalar in (0, 0.001]:
 `sc:c_losedWithin`, `sc:e_mittersWithin`, `sc:e_mitterAreasWithin`,
 `sc:e_mitterNormalsWithin`, `sc:e_mitterPointsWithin`,
