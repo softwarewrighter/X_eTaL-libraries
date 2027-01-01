@@ -16,5 +16,9 @@ primitive IDs, with kind and local index arrays kept separate. The
 Explicit film offsets and thin-lens ray pairs consume sample arrays,
 with exact zero-aperture pinhole compatibility and axial focal distance.
 
+`rt:r_eflect`, `rt:s_phereNormals` and `rt:l_ensRays` check unit
+lengths to 1e-10; for data held in single precision use their `Within`
+forms, such as `rt:r_eflectWithin`, which take the tolerance first.
+
 Points and directions are N by 3, one row a point, and meshes T by 3 by
 3; angles are radians. `v:r_ows` (Vector3) converts 3 by N column points.

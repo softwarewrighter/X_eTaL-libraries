@@ -1,0 +1,10 @@
+ok: a single-precision closed mesh passes at 1e-6
+ok: at 1e-10 c_losedWithin is c_losed
+ok: single-precision emitter spans pass at 1e-6
+ok: their area is four to single precision
+ok: their normal is unit
+ok: their first sample is the origin
+ok: their PDF is a quarter to single precision
+ok: a rigid transform keeps their spans
+ok: at 1e-10 the emitter forms are the plain ones
+9 checks, all passed

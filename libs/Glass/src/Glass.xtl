@@ -213,7 +213,7 @@ h:p_reflightTol := { tols geometry links shading ->
     bs := si r_eplicate balls
     (t_ally bs) > 1 ? @ p_anic< "Glass object ID may identify only one sphere"
     (0 < t_ally bs) & (0 < t_ally faces) ? @ p_anic< "Glass object cannot mix mesh and sphere geometry"
-    _ := { @ -> 0 < t_ally faces ? t_ally sc:c_losed faces; 0 } @
+    _ := { @ -> 0 < t_ally faces ? t_ally (f_irst tols) sc:c_losedWithin faces; 0 } @
     f_irst mids
   } e_ach objects
   bb := '{ object -> ((((mesh h:b_ounds balls)_ toids)_ soids)_ object) } m_ap objects
@@ -527,7 +527,7 @@ h:f_aceMatches := { tols face mesh ->
 h:p_reflightAreaTol := { tols scene emitters radiance ->
   world := tols h:c_hecked scene
   ((triangles, _), (_, _, _, _, mids, _), (_, kinds, _, emission, _), _, _, _) := world
-  e := sc:e_mitters emitters
+  e := (f_irst tols) sc:e_mittersWithin emitters
   rgb := sc:e_mission radiance
   n_ot (t_ally e) = t_ally rgb ? @ p_anic< "Glass requires one radiance row per emitter"
   perface := mids s_elect emission
@@ -571,17 +571,17 @@ h:a_reaChecked := { tols area ->
 ## One uniform area sample per emitter/ray. Result is outgoing Lambertian
 ## radiance for unit albedo: Le*cos(surface)*cos(emitter)/(pi*d^2*pdfArea).
 ## Shadow rays cover the entire finite light segment and glass blocks them.
-h:a_reaLight := { area clip points normals squares ->
+h:a_reaLight := { tols area clip points normals squares ->
   (scene, emitters, radiance) := area
   ((triangles, spheres), (tids, sids, _, _, _, _), _, _, _, _) := scene
   n := t_ally points
   0 = n ? 0 3 r_eshape 0.0
-  en := sc:e_mitterNormals emitters
+  en := (f_irst tols) sc:e_mitterNormalsWithin emitters
   s_tep := { state ->
     (k, accum) := state
     rect := k s_elect emitters
     uv := k s_elect squares
-    (sampled, pdf) := rect sc:e_mitterPoints uv
+    (sampled, pdf) := (((f_irst tols) sc:e_mitterPointsWithin rect)_ uv)
     delta := sampled - points
     distance := v:l_ength delta
     wi := v:n_ormalize delta
@@ -616,7 +616,7 @@ h:a_reaLightTol := { tols area clip points normals squares ->
   n_ot ((t_ally emitters) c_at (t_ally p) c_at 2) m_atch s_hape squares ? @ p_anic< "Glass area samples require E by N by 2"
   uv := h:f_inite f_loat squares
   n_ot '& r_/ r_avel (uv >= 0.0) & uv <= 1.0 ? @ p_anic< "Glass area samples must lie in the unit square"
-  ((((checked h:a_reaLight c)_ p)_ ns)_ uv)
+  (((((tols h:a_reaLight checked)_ c)_ p)_ ns)_ uv)
 }
 
 ## ((((area a_reaLight clip)_ points)_ normals)_ squares): supplied E by N
@@ -680,7 +680,7 @@ h:t_raceAreaTol := { tols area clip environment origins directions mediumids ide
   l_ight := { points normals dirs bounce ->
     uv := (((seed h:a_reaSamples identities)_ bounce)_ t_ally emitters)
     point := ((((world h:l_ighting c)_ points)_ normals)_ dirs)
-    point + ((((checked h:a_reaLight c)_ points)_ normals)_ uv)
+    point + (((((tols h:a_reaLight checked)_ c)_ points)_ normals)_ uv)
   }
   s_tep := { state -> ((((((tols h:s_tep world)_ c)_ env)_ 's_ample)_ 'l_ight)_ state) }
   (no, nd, beta, result, medium, active, counts, _, clipped, _) := cap 's_tep p_ower initial

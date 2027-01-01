@@ -1,0 +1,9 @@
+error[panic]: Scene emitter rectangle spans must be perpendicular
+   --> ../src/Scene.xtl:282:38
+    |
+282 |   n_ot '& r_/ (a_bs cosine) <= tol ? @ p_anic< "Scene emitter rectangle spans must be perpendicular"
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: panic-single-precision-emitter.xtl:8:1
+    |
+  8 | sc:e_mitters u:s_ingle 1 3 3 r_eshape (u:t_urn 3 3 r_eshape -1.0 -1.0 2.0  0.0 2.0 0.0  2.0 0.0 0.0)
+    | --------------------------------------------------------------------------------------------------- called from the program here

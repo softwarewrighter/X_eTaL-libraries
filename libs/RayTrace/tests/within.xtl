@@ -1,0 +1,28 @@
+#!/usr/bin/env xetal
+"rt:" u_se< "RayTrace"
+"v:" u_se< "Vector3"
+"ch:" u_se< "Check"
+# Unit vectors and surface points as single precision leaves them: off
+# by a relative 5e-8.
+off := 1.00000005
+n := off * 2 3 r_eshape 0.0 0.0 1.0  0.0 0.0 0.0
+d := 2 3 r_eshape 0.6 0.0 -0.8  0.0 1.0 0.0
+loose := (0.000001 rt:r_eflectWithin n)_ d
+w1 := "single-precision normals reflect at 1e-6" ch:t_est (1 = 1) ch:i_s '& r_/ r_avel (a_bs loose - 2 3 r_eshape 0.6 0.0 0.8  0.0 1.0 0.0) < 0.000001
+exact := 2 3 r_eshape 0.0 0.0 1.0  0.0 0.0 0.0
+w2 := "at 1e-10 r_eflectWithin is r_eflect" ch:t_est (exact rt:r_eflect d) ch:i_s ((1e-10 rt:r_eflectWithin exact)_ d)
+sphere := 1.0 2.0 3.0 2.0
+points := 2 3 r_eshape 1.0 2.0 5.0000001  3.0000001 2.0 3.0
+normals := (0.000001 rt:s_phereNormalsWithin sphere)_ points
+w3 := "single-precision surface points give unit normals at 1e-6" ch:t_est (2 3 r_eshape 0 0 1  1 0 0) ch:i_s normals
+on := 2 3 r_eshape 1.0 2.0 5.0  3.0 2.0 3.0
+w4 := "at 1e-10 s_phereNormalsWithin is s_phereNormals" ch:t_est (sphere rt:s_phereNormals on) ch:i_s ((1e-10 rt:s_phereNormalsWithin sphere)_ on)
+camera := 0.0 0.0 5.0  0.0 0.0 0.0  0.0 1.0 0.0 0.7
+disk := 4 2 r_eshape 1.0 0.0 -1.0 0.0 0.0 1.0 0.0 -1.0
+forward := 4 3 r_eshape 0.0 0.0 -1.0
+(o1, d1) := (((camera rt:l_ensRays 0.1 5.0)_ forward)_ disk)
+(o2, d2) := ((((0.000001 rt:l_ensRaysWithin camera)_ 0.1 5.0)_ off * forward)_ off * disk)
+w5 := "single-precision pinhole directions and disk samples pass at 1e-6" ch:t_est (1 = 1) ch:i_s ('& r_/ r_avel (a_bs o1 - o2) < 0.000001) & '& r_/ r_avel (a_bs d1 - d2) < 0.000001
+(o3, d3) := ((((1e-10 rt:l_ensRaysWithin camera)_ 0.1 5.0)_ forward)_ disk)
+w6 := "at 1e-10 l_ensRaysWithin is l_ensRays" ch:t_est (1 = 1) ch:i_s (o1 m_atch o3) & d1 m_atch d3
+ch:r_eport w1 ch:a_nd w2 ch:a_nd w3 ch:a_nd w4 ch:a_nd w5 ch:a_nd w6

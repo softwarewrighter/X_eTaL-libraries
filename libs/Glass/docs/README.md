@@ -240,11 +240,16 @@ differs from its plain form only in the Fresnel check (1e-10, not
 `tests/within.xtl` traces vectors off by a relative 5e-8 at 1e-6;
 `tests/panic-single-precision.xtl` shows the plain function refusing them.
 
-Not covered: Scene's own validation, which Glass's preflight calls,
-still checks a closed mesh's convexity and an emitter's perpendicular
-spans to 1e-10. A mesh whose vertices were rounded to single precision
-before preflight can be refused there; axis-aligned boxes and spheres
-are not affected.
+The tolerance also reaches Scene's validation, which Glass's preflight
+calls: a Within function checks a closed mesh's faces, convexity and
+volume, and an emitter's perpendicular spans, with `sc:c_losedWithin`,
+`sc:e_mittersWithin`, `sc:e_mitterNormalsWithin` and
+`sc:e_mitterPointsWithin` at the same tolerance, so a mesh or an emitter
+whose coordinates were rounded to single precision passes at 1e-6.
+Shared vertices of a closed mesh must still be exactly equal, which
+rounding one vertex array keeps. `tests/within-mesh.xtl` preflights,
+traces and lights such geometry; `tests/panic-single-precision-mesh.xtl`
+shows the plain preflight refusing it.
 
 ## Provenance
 

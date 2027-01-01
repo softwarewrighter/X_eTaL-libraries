@@ -1,0 +1,4 @@
+ok: a single-precision glass mesh passes preflight at 1e-6
+ok: and traces: clear glass under a white sky returns white
+ok: a single-precision emitter lights the point one unit in front of its center
+3 checks, all passed

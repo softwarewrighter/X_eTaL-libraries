@@ -1,0 +1,7 @@
+ok: single-precision normals reflect at 1e-6
+ok: at 1e-10 r_eflectWithin is r_eflect
+ok: single-precision surface points give unit normals at 1e-6
+ok: at 1e-10 s_phereNormalsWithin is s_phereNormals
+ok: single-precision pinhole directions and disk samples pass at 1e-6
+ok: at 1e-10 l_ensRaysWithin is l_ensRays
+6 checks, all passed

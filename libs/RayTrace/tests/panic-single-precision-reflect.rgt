@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run panic-single-precision-reflect.xtl"
+exit_code = 1

@@ -291,6 +291,31 @@ closer distance after a huge one. Tests compare it with an exhaustive
 sweep, including that numerical case. State stays bounded by scene and
 ray arrays, without a full ray-by-triangle hit matrix.
 
+## Tolerances and single precision
+
+Three functions check a length that roundoff moves: `rt:r_eflect` (unit
+normals), `rt:s_phereNormals` (points on the surface) and `rt:l_ensRays`
+(unit pinhole directions, samples inside the unit disk), each to 1e-10,
+which double precision meets. A vector normalized in single precision is
+off by up to about 6e-8 and is refused. Each therefore has a `Within`
+form that takes the tolerance as its first argument, a scalar in
+(0, 0.001]; about 1e-6 suits single precision.
+
+| Function | As |
+| -------- | -- |
+| `((tolerance rt:r_eflectWithin normals)_ directions)` | `rt:r_eflect` |
+| `((tolerance rt:s_phereNormalsWithin sphere)_ points)` | `rt:s_phereNormals` |
+| `((((tolerance rt:l_ensRaysWithin camera)_ lens)_ pinhole)_ disk)` | `rt:l_ensRays` |
+
+The tolerance is an argument, never read from the data. The plain
+functions are unchanged, and a `Within` function at 1e-10 is its plain
+form. A tolerance outside (0, 0.001] or not a scalar is refused
+("RayTrace tolerance must be a scalar in (0, 0.001]"). Results are not
+renormalized: a reflected direction is as long as the one given. The
+intersection functions have no such check and accept directions of any
+length. `tests/within.xtl` passes vectors off by a relative 5e-8 at
+1e-6; `tests/panic-single-precision-reflect.xtl` shows the plain
+function refusing one.
 
 ## Presentation images
 

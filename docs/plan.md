@@ -1522,7 +1522,7 @@ X_eTaL-VizForge keeps its asks of this repository in its own
 
 | Ask | Status | What |
 | --- | ------ | ---- |
-| VL1 | landed in part (step 052) | Glass in single precision; also X_eTaL-gpu's RL11 |
+| VL1 | landed (steps 052, 053) | Glass in single precision; also X_eTaL-gpu's RL11 |
 | VL2 | landed (step 052) | two layouts for points |
 
 ### VL1 and RL11: Glass tolerances as a parameter
@@ -1546,18 +1546,28 @@ Glass no longer calls `rt:r_eflect` for the interface's reflection,
 whose own 1e-10 check would refuse what the tolerance allows; the same
 expression is written out in Glass.
 
-In part, because of what is left:
+Scene and RayTrace have the same forms (step 053, the user's decision
+of 2026-12-31), tolerance first, a scalar in (0, 0.001]:
+`sc:c_losedWithin`, `sc:e_mittersWithin`, `sc:e_mitterAreasWithin`,
+`sc:e_mitterNormalsWithin`, `sc:e_mitterPointsWithin`,
+`sc:t_ransformEmittersWithin`, and `rt:r_eflectWithin`,
+`rt:s_phereNormalsWithin`, `rt:l_ensRaysWithin`. Glass's `Within`
+exports pass their tolerance to Scene's, so a closed mesh or an emitter
+whose coordinates were rounded to single precision, which the plain
+preflight refuses (flat and square only to about 1e-7), passes at 1e-6
+(`libs/Glass/tests/within-mesh.xtl`,
+`libs/Glass/tests/panic-single-precision-mesh.xtl`). The plain exports
+are the same checks at 1e-10; every earlier `.out` baseline is
+unchanged.
 
-- Scene's validation, which Glass's preflight calls, still checks a
-  closed mesh's convexity and an emitter's perpendicular spans to
-  1e-10, and RayTrace's exports (`rt:r_eflect`, sphere normals, lens
-  directions) check to 1e-10. A mesh rounded to single precision
-  before preflight may be refused there. Giving those two libraries
-  the same forms is the follow-on, when a user shows the refusal.
-- Nothing here ran on a device. The test (`tests/within.xtl`) traces
-  vectors off by a relative 5e-8, as single precision leaves them, in
-  the evaluator. X_eTaL-gpu confirms on an Apple GPU when it moves its
-  pin (its ledger: RL11).
+What is left:
+
+- Rigid matrices (Vector3's `v:t_ransform`, Scene's transforms) are
+  still checked to 1e-10; no ask covers them.
+- Nothing here ran on a device. The tests trace vectors off by a
+  relative 5e-8 and geometry rounded to a grid of 2^-22, as single
+  precision leaves them, in the evaluator. X_eTaL-gpu confirms on an
+  Apple GPU when it moves its pin (its ledger: RL11).
 
 ### VL2: two layouts for points
 

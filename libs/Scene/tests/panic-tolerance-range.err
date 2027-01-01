@@ -1,0 +1,9 @@
+error[panic]: Scene tolerance must be a scalar in (0, 0.001]
+   --> ../src/Scene.xtl:339:33
+    |
+339 |   n_ot (t > 0.0) & t <= 0.001 ? @ p_anic< "Scene tolerance must be a scalar in (0, 0.001]"
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: panic-tolerance-range.xtl:4:1
+    |
+  4 | 0.01 sc:c_losedWithin sc:b_ox 2 2 2
+    | ----------------------------------- called from the program here

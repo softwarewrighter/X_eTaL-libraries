@@ -1,0 +1,30 @@
+#!/usr/bin/env xetal
+"gl:" u_se< "Glass"
+"sc:" u_se< "Scene"
+"v:" u_se< "Vector3"
+"ch:" u_se< "Check"
+# Geometry turned about x and y and rounded to a grid of 2^-22, as single
+# precision holds coordinates of this size: flat, and square, to about 1e-7.
+u:s_ingle := { a -> (f_loat f_loor 0.5 + a * 4194304.0) / 4194304.0 }
+u:t_urn := { p -> ((0 0 0 v:r_otateY 0.7)_ (4 4 r_eshape 1.0 0.0 0.0 0.0  0.0 0.9210609940028851 -0.3894183423086505 0.0  0.0 0.3894183423086505 0.9210609940028851 0.0  0.0 0.0 0.0 1.0) v:t_ransform p) }
+e := 0 r_eshape 0
+box := u:s_ingle 12 3 3 r_eshape u:t_urn 36 3 r_eshape sc:b_ox 2 2 2
+glass := (1 4 r_eshape 1.0 1.0 1.0 0.0, 1 r_eshape 1, 1 5 r_eshape 1.0 1.5 0.0 0.0 0.0, 1 3 r_eshape 0.0, 0 6 r_eshape 0.0)
+boxlinks := (r_ange 12, e, 12 r_eshape 7, e, 12 r_eshape 1, e)
+scene := (((0.000001 gl:p_reflightWithin (box, 0 4 r_eshape 0.0))_ boxlinks)_ glass)
+m1 := "a single-precision glass mesh passes preflight at 1e-6" ch:t_est 7 0 ch:i_s ((0.000001 gl:m_ediumsWithin scene)_ 2 3 r_eshape 0 0 0  0 0 5)
+clip := 0.00001 100.0 1e-10 0.000001
+env := 2 3 r_eshape 1.0
+(radiance, _, _, _, _, _, _, _) := ((((((((0.000001 gl:t_raceWithin scene)_ clip)_ env)_ 1 3 r_eshape 0 0 5)_ 1 3 r_eshape 0 0 -1)_ 1 r_eshape 0)_ 1 r_eshape 5)_ 0 64)
+m2 := "and traces: clear glass under a white sky returns white" ch:t_est (1 3 r_eshape 1.0) ch:n_ear radiance
+rect := u:s_ingle u:t_urn 3 3 r_eshape -1.0 -1.0 2.0  0.0 2.0 0.0  2.0 0.0 0.0
+panel := u:s_ingle sc:r_ectangle rect
+lamp := (1 4 r_eshape 0.0 0.0 0.0 0.0, 1 r_eshape 0, 1 5 r_eshape 1.0 1.0 0.0 0.0 0.0, 1 3 r_eshape 10.0 8.0 6.0, 0 6 r_eshape 0.0)
+world := (((0.000001 gl:p_reflightWithin (panel, 0 4 r_eshape 0.0))_ (1 2, e, 0 0, e, 1 1, e))_ lamp)
+area := (((0.000001 gl:p_reflightAreaWithin world)_ 1 3 3 r_eshape rect)_ 1 3 r_eshape 10.0 8.0 6.0)
+normal := 0.000001 sc:e_mitterNormalsWithin 1 3 3 r_eshape rect
+center := (1 3 r_eshape 1 s_elect rect) + 0.5 * 1 3 r_eshape (2 s_elect rect) + 3 s_elect rect
+below := center + normal
+lit := (((((0.000001 gl:a_reaLightWithin area)_ clip)_ below)_ n_eg normal)_ 1 1 2 r_eshape 0.5)
+m3 := "a single-precision emitter lights the point one unit in front of its center" ch:t_est (1 = 1) ch:i_s '& r_/ r_avel (a_bs (1 3 r_eshape 10.0 8.0 6.0) - lit * (p_i @) / 4.0) < 0.00001
+ch:r_eport m1 ch:a_nd m2 ch:a_nd m3

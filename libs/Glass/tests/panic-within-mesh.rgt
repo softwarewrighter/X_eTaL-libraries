@@ -1,0 +1,2 @@
+command = "../../../scripts/xt run panic-within-mesh.xtl"
+exit_code = 1

@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+"sc:" u_se< "Scene"
+# A tolerance above 0.001 is refused.
+0.01 sc:c_losedWithin sc:b_ox 2 2 2

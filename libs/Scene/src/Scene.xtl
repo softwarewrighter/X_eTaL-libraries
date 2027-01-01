@@ -203,10 +203,10 @@ h:e_dge := { starts ends i ->
   (1 = '+ r_/ f_loor f_loat same) & 1 = '+ r_/ f_loor f_loat reverse
 }
 
-## c_losed mesh: finite nonempty convex closed outward triangle shell.
+## The check behind c_losed and c_losedWithin, at normalized tolerance tol.
 ## Exact shared vertices, exactly one reverse edge, nonzero faces, and all
-## vertices on/inside every outward plane; normalized tolerance is 1e-10.
-l:c_losed := { mesh ->
+## vertices on/inside every outward plane; c_losed passes 1e-10.
+h:c_losedTol := { tol mesh ->
   a := l:t_riangles mesh
   (t_ally a) < 4 ? @ p_anic< "Scene closed mesh requires at least four faces"
   points := ((3 * t_ally a) c_at 3) r_eshape a
@@ -219,7 +219,7 @@ l:c_losed := { mesh ->
   second := 2 s_elect_2 q
   third := 3 s_elect_2 q
   normals := (second - first) v:c_ross third - first
-  n_ot '& r_/ (v:l_ength normals) > 1e-10 ? @ p_anic< "Scene closed mesh has degenerate faces"
+  n_ot '& r_/ (v:l_ength normals) > tol ? @ p_anic< "Scene closed mesh has degenerate faces"
   starts := first c_at second c_at third
   ends := second c_at third c_at first
   n_ot '& r_/ '{ i -> ((starts h:e_dge ends)_ i) } e_ach r_ange t_ally starts ? @ p_anic< "Scene closed mesh requires exactly paired reverse edges"
@@ -227,11 +227,11 @@ l:c_losed := { mesh ->
   convex := '{ i ->
     n := i s_elect unit
     delta := p - (s_hape p) r_eshape i s_elect first
-    '& r_/ ('+ r_/_2 delta * (s_hape p) r_eshape n) <= 1e-10
+    '& r_/ ('+ r_/_2 delta * (s_hape p) r_eshape n) <= tol
   } e_ach r_ange t_ally q
   n_ot '& r_/ convex ? @ p_anic< "Scene closed mesh must be convex with outward winding"
   volume := '+ r_/ first v:d_ot second v:c_ross third
-  volume <= 1e-10 ? @ p_anic< "Scene closed mesh requires positive enclosed volume"
+  volume <= tol ? @ p_anic< "Scene closed mesh requires positive enclosed volume"
   a
 }
 
@@ -244,7 +244,7 @@ l:b_ox := { size ->
   y := 0.5 * f_irst 1 d_rop s
   z := f_irst 2 d_rop s
   contour := 2 4 r_eshape (n_eg x) c_at x c_at x c_at (n_eg x) c_at (n_eg y) c_at (n_eg y) c_at y c_at y
-  l:c_losed z ex:e_xtrude contour
+  1e-10 h:c_losedTol z ex:e_xtrude contour
 }
 
 ## o_ctahedron radii: positive xyz axis radii, eight outward faces.
@@ -254,7 +254,7 @@ l:o_ctahedron := { radii ->
   n_ot '& r_/ r > 0.0 ? @ p_anic< "Scene octahedron radii must be positive"
   vertices := (6 3 r_eshape 1 0 0  -1 0 0  0 1 0  0 -1 0  0 0 1  0 0 -1) * 6 3 r_eshape r
   indices := 1 3 5  3 2 5  2 4 5  4 1 5  3 1 6  2 3 6  4 2 6  1 4 6
-  l:c_losed 8 3 3 r_eshape indices s_elect vertices
+  1e-10 h:c_losedTol 8 3 3 r_eshape indices s_elect vertices
 }
 
 ## ((spheres a_pplySphereGroups groupids)_ transforms): rigid centers,
@@ -273,33 +273,33 @@ l:a_pplySphereGroups := { spheres groupids transforms ->
   l:s_pheres o_\ (o_\ ((t_ally s) c_at 3) r_eshape flat) c_at ((1 c_at t_ally s) r_eshape 4 s_elect_2 s)
 }
 
-## e_mitters data: E by 3 by 3 finite origin,u,v rectangles, nonzero area.
-l:e_mitters := { data ->
+## The check behind e_mitters and e_mittersWithin: spans perpendicular to tol.
+h:e_mittersTol := { tol data ->
   a := l:t_riangles data
   cross := (2 s_elect_2 a) v:c_ross 3 s_elect_2 a
   n_ot '& r_/ (v:l_ength cross) > 0.0 ? @ p_anic< "Scene emitter spans must have nonzero area"
   cosine := (v:n_ormalize 2 s_elect_2 a) v:d_ot v:n_ormalize 3 s_elect_2 a
-  n_ot '& r_/ (a_bs cosine) <= 1e-10 ? @ p_anic< "Scene emitter rectangle spans must be perpendicular"
+  n_ot '& r_/ (a_bs cosine) <= tol ? @ p_anic< "Scene emitter rectangle spans must be perpendicular"
   a
 }
 
-## e_mitterAreas data: E positive Float rectangle areas in scene units squared.
-l:e_mitterAreas := { data ->
-  a := l:e_mitters data
+## The areas behind e_mitterAreas and e_mitterAreasWithin, checked to tol.
+h:e_mitterAreasTol := { tol data ->
+  a := tol h:e_mittersTol data
   h:f_inite v:l_ength (2 s_elect_2 a) v:c_ross 3 s_elect_2 a
 }
 
-## e_mitterNormals data: E by 3 unit normals, u cross v, one-sided emission.
-l:e_mitterNormals := { data ->
-  a := l:e_mitters data
+## The normals behind e_mitterNormals and e_mitterNormalsWithin, to tol.
+h:e_mitterNormalsTol := { tol data ->
+  a := tol h:e_mittersTol data
   v:n_ormalize (2 s_elect_2 a) v:c_ross 3 s_elect_2 a
 }
 
-## emitter e_mitterPoints square: one 3 by 3 rectangle and N by 2 unit
-## square samples to (N by 3 points, N Float uniform-area PDF 1/area).
-l:e_mitterPoints := { emitter square ->
+## The sampling behind e_mitterPoints and e_mitterPointsWithin: one 3 by 3
+## rectangle checked to tol, N by 2 unit square samples, to (points, PDF).
+h:e_mitterPointsTol := { tol emitter square ->
   n_ot 3 3 m_atch s_hape emitter ? @ p_anic< "Scene sampling requires one emitter rectangle"
-  a := l:e_mitters 1 3 3 r_eshape emitter
+  a := tol h:e_mittersTol 1 3 3 r_eshape emitter
   n := t_ally square
   uv := 2 h:r_ows square
   n_ot '& r_/ r_avel (uv >= 0.0) & uv <= 1.0 ? @ p_anic< "Scene emitter samples must lie in the unit square"
@@ -308,15 +308,15 @@ l:e_mitterPoints := { emitter square ->
   v := r_avel 3 s_elect_2 a
   points := (n r_eshape 1.0) '* t_able origin
   offset := ((1 s_elect_2 uv) '* t_able u) + (2 s_elect_2 uv) '* t_able v
-  pdf := h:f_inite 1.0 / f_irst l:e_mitterAreas a
+  pdf := h:f_inite 1.0 / f_irst tol h:e_mitterAreasTol a
   (h:f_inite points + offset, n r_eshape pdf)
 }
 
-## matrix t_ransformEmitters data: proper rigid transform of rectangle
-## origins and spans, preserving area and descriptor order. Transform the
-## matching triangle geometry by the same matrix before transport preflight.
-l:t_ransformEmitters := { matrix data ->
-  a := l:e_mitters data
+## The transform behind t_ransformEmitters and t_ransformEmittersWithin:
+## a proper rigid transform of rectangle origins and spans, preserving
+## area and descriptor order, with the spans checked to tol before and after.
+h:t_ransformEmittersTol := { tol matrix data ->
+  a := tol h:e_mittersTol data
   n := t_ally a
   origin := 1 s_elect_2 a
   moved := matrix v:t_ransform origin
@@ -324,5 +324,68 @@ l:t_ransformEmitters := { matrix data ->
   v := (matrix v:t_ransform origin + 3 s_elect_2 a) - moved
   boxes := '{ i -> 3 3 r_eshape (i s_elect moved) c_at (i s_elect u) c_at i s_elect v } m_ap r_ange n
   flat := { @ -> n = 0 ? 0 r_eshape 0.0; r_avel d_isclose '{ e_nclose (r_avel d_isclose _l) c_at r_avel d_isclose _r } r_/ boxes } @
-  l:e_mitters (n c_at 3 3) r_eshape flat
+  tol h:e_mittersTol (n c_at 3 3) r_eshape flat
 }
+
+### Validation at a chosen tolerance
+## Each check above that allows roundoff is also exported with the
+## tolerance as its first argument, a scalar in (0, 0.001]: about 1e-6
+## for data held in single precision. The plain forms use 1e-10.
+
+## Validate a caller's tolerance: a finite scalar in (0, 0.001].
+h:t_olerance := { tolerance ->
+  n_ot 0 = t_ally s_hape tolerance ? @ p_anic< "Scene tolerance must be a scalar in (0, 0.001]"
+  t := f_irst h:f_inite 1 r_eshape f_loat tolerance
+  n_ot (t > 0.0) & t <= 0.001 ? @ p_anic< "Scene tolerance must be a scalar in (0, 0.001]"
+  t
+}
+
+## c_losed mesh: finite nonempty convex closed outward triangle shell.
+## Exact shared vertices, exactly one reverse edge, nonzero faces, and all
+## vertices on/inside every outward plane; normalized tolerance is 1e-10.
+l:c_losed := { mesh -> 1e-10 h:c_losedTol mesh }
+
+## tolerance c_losedWithin mesh: c_losed with faces nonzero, vertices
+## on/inside every outward plane and volume positive to the normalized
+## tolerance; shared vertices must still be exactly equal.
+l:c_losedWithin := { tolerance mesh -> (h:t_olerance tolerance) h:c_losedTol mesh }
+
+## e_mitters data: E by 3 by 3 finite origin,u,v rectangles, nonzero area,
+## spans perpendicular to a cosine of 1e-10.
+l:e_mitters := { data -> 1e-10 h:e_mittersTol data }
+
+## tolerance e_mittersWithin data: e_mitters with spans perpendicular to a
+## cosine of tolerance.
+l:e_mittersWithin := { tolerance data -> (h:t_olerance tolerance) h:e_mittersTol data }
+
+## e_mitterAreas data: E positive Float rectangle areas in scene units squared.
+l:e_mitterAreas := { data -> 1e-10 h:e_mitterAreasTol data }
+
+## tolerance e_mitterAreasWithin data: e_mitterAreas of rectangles checked
+## as e_mittersWithin checks them.
+l:e_mitterAreasWithin := { tolerance data -> (h:t_olerance tolerance) h:e_mitterAreasTol data }
+
+## e_mitterNormals data: E by 3 unit normals, u cross v, one-sided emission.
+l:e_mitterNormals := { data -> 1e-10 h:e_mitterNormalsTol data }
+
+## tolerance e_mitterNormalsWithin data: e_mitterNormals of rectangles
+## checked as e_mittersWithin checks them.
+l:e_mitterNormalsWithin := { tolerance data -> (h:t_olerance tolerance) h:e_mitterNormalsTol data }
+
+## emitter e_mitterPoints square: one 3 by 3 rectangle and N by 2 unit
+## square samples to (N by 3 points, N Float uniform-area PDF 1/area).
+l:e_mitterPoints := { emitter square -> ((1e-10 h:e_mitterPointsTol emitter)_ square) }
+
+## ((tolerance e_mitterPointsWithin emitter)_ square): e_mitterPoints of a
+## rectangle checked as e_mittersWithin checks it.
+l:e_mitterPointsWithin := { tolerance emitter square -> (((h:t_olerance tolerance) h:e_mitterPointsTol emitter)_ square) }
+
+## matrix t_ransformEmitters data: proper rigid transform of rectangle
+## origins and spans, preserving area and descriptor order. Transform the
+## matching triangle geometry by the same matrix before transport preflight.
+l:t_ransformEmitters := { matrix data -> ((1e-10 h:t_ransformEmittersTol matrix)_ data) }
+
+## ((tolerance t_ransformEmittersWithin matrix)_ data): t_ransformEmitters
+## of rectangles checked as e_mittersWithin checks them; the matrix itself
+## must still be rigid to 1e-10.
+l:t_ransformEmittersWithin := { tolerance matrix data -> (((h:t_olerance tolerance) h:t_ransformEmittersTol matrix)_ data) }

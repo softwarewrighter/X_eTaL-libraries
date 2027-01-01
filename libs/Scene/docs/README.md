@@ -239,6 +239,7 @@ and separate global IDs, kinds and local indices in a CPU ray batch.
 | `sc:l_ens data` | length-2 aperture >=0 and focus distance >0 |
 | `sc:r_ectangle data` | 3 by 3 origin,u,v to two outward triangles; independent spans |
 | `sc:c_losed mesh` | validate a nonempty convex closed outward triangle mesh; return original |
+| `tolerance sc:c_losedWithin mesh` | `sc:c_losed` at a chosen normalized tolerance, a scalar in (0, 0.001] |
 | `sc:b_ox size` | positive length-3 full xyz size to 12 by 3 by 3 mesh |
 | `sc:o_ctahedron radii` | positive length-3 xyz radii to 8 by 3 by 3 mesh |
 | `((spheres sc:a_pplySphereGroups groupids)_ transforms)` | rigidly transform centers, preserving radii and order |
@@ -297,6 +298,11 @@ reflection rays, alongside the area-sampling descriptor.
 | `sc:e_mitterNormals data` | E by 3 unit normals, u cross v |
 | `emitter sc:e_mitterPoints square` | one rectangle and N by 2 unit-square coordinates to `(points,pdf)`, N by 3 Float points and N Float PDF 1/area |
 | `matrix sc:t_ransformEmitters data` | rigidly transform origins and spans, preserving areas and descriptor order |
+| `tolerance sc:e_mittersWithin data` | `sc:e_mitters` with spans perpendicular within tolerance, a scalar in (0, 0.001] |
+| `tolerance sc:e_mitterAreasWithin data` | `sc:e_mitterAreas` of rectangles checked at tolerance |
+| `tolerance sc:e_mitterNormalsWithin data` | `sc:e_mitterNormals` of rectangles checked at tolerance |
+| `((tolerance sc:e_mitterPointsWithin emitter)_ square)` | `sc:e_mitterPoints` of a rectangle checked at tolerance |
+| `((tolerance sc:t_ransformEmittersWithin matrix)_ data)` | `sc:t_ransformEmitters` of rectangles checked at tolerance; the matrix is still rigid to 1e-10 |
 
 Emission is one-sided toward u cross v. Units are linear emitted radiance,
 with uniform sampling density per area. The macro emits local descriptor
@@ -318,3 +324,33 @@ The live site also records larger antialiased images, separate from the
 small runnable demos. Captions state native resolution and sample count.
 See [rendered scenes](../../../docs/rendered-scenes.md) for offline
 rendering, resumable chunks and provenance validation.
+
+## Tolerances and single precision
+
+`sc:c_losed` and the emitter functions allow roundoff of 1e-10, which
+double precision meets. Geometry whose coordinates were computed or
+stored in single precision does not: a turned box rounded to 32-bit
+floats is flat only to about 1e-7, and turned emitter spans are
+perpendicular only to about 1e-7. Each of those functions therefore has
+a `Within` form that takes the tolerance as its first argument, a scalar
+in (0, 0.001]; about 1e-6 suits single precision.
+
+- `tolerance sc:c_losedWithin mesh` uses the tolerance for the three
+  normalized checks of `sc:c_losed`: face cross-product length, vertices
+  on or inside every outward plane, and signed six-volume. Shared
+  vertices must still be exactly equal.
+- `tolerance sc:e_mittersWithin data` uses it for the cosine between
+  the spans; `sc:e_mitterAreasWithin`, `sc:e_mitterNormalsWithin`,
+  `sc:e_mitterPointsWithin` and `sc:t_ransformEmittersWithin` validate
+  their rectangles the same way.
+
+The tolerance is an argument, never read from the data. The plain
+functions are unchanged, and a `Within` function at 1e-10 is its plain
+form. A tolerance outside (0, 0.001] or not a scalar is refused
+("Scene tolerance must be a scalar in (0, 0.001]"). Transform matrices
+are still checked to 1e-10. Glass's `Within` functions pass their
+tolerance to these. `tests/within.xtl` validates a turned box and a
+turned emitter rounded to single precision at 1e-6;
+`tests/panic-single-precision-closed.xtl` and
+`tests/panic-single-precision-emitter.xtl` show the plain functions
+refusing them.

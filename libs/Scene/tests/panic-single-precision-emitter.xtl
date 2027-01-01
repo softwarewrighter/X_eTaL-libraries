@@ -1,0 +1,8 @@
+#!/usr/bin/env xetal
+"sc:" u_se< "Scene"
+"v:" u_se< "Vector3"
+# Turned spans rounded as single precision holds them are perpendicular
+# only to about 1e-7: the double-precision check refuses them.
+u:s_ingle := { a -> (f_loat f_loor 0.5 + a * 4194304.0) / 4194304.0 }
+u:t_urn := { p -> ((0 0 0 v:r_otateY 0.7)_ (4 4 r_eshape 1.0 0.0 0.0 0.0  0.0 0.9210609940028851 -0.3894183423086505 0.0  0.0 0.3894183423086505 0.9210609940028851 0.0  0.0 0.0 0.0 1.0) v:t_ransform p) }
+sc:e_mitters u:s_ingle 1 3 3 r_eshape (u:t_urn 3 3 r_eshape -1.0 -1.0 2.0  0.0 2.0 0.0  2.0 0.0 0.0)
