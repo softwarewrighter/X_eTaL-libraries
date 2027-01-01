@@ -17,6 +17,7 @@ archive), `vendor` a refresh of the vendored X_eTaL.
 
 ## 2026-12-31
 
+- 18:08 `chore` Step 053 xetal-bump-b5587e34 closed (0f16337); the cursor stays at 032 bqn-showcase.
 - 18:07 `vendor` XETAL_COMMIT d136067 to b5587e3 (X_eTaL main 2026-12-31), 6 commits: data paths beside the program (evolving-game's ask EG5, D265), []ENV (QD11, D266), XETAL_INCLUDE (MC25, D267); re-pinned to check this repository at the ref evolving-game is moving to. All 33 libraries' baselines, pinned types and page examples pass unchanged; nothing re-blessed; site/Cargo.lock unmoved.
 
 ## 2026-12-30
