@@ -18,3 +18,7 @@ primitive IDs. See the [solids demo](demos/solids.xtl) and
 
 V2 declarations also support a shared lens, material emission, and visible
 rectangular area emitters with matching sampling descriptors.
+
+Points are N by 3, one row a point, and meshes T by 3 by 3
+(triangle, vertex, xyz); angles are radians. `v:r_ows` (Vector3)
+converts 3 by N column points.

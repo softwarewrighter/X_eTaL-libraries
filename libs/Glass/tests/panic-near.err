@@ -1,7 +1,7 @@
 error[panic]: Glass clip entries must be positive
-   --> ../src/Glass.xtl:273:25
+   --> ../src/Glass.xtl:335:25
     |
-273 |   n_ot '& r_/ c > 0.0 ? @ p_anic< "Glass clip entries must be positive"
+335 |   n_ot '& r_/ c > 0.0 ? @ p_anic< "Glass clip entries must be positive"
     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-near.xtl:13:2
     |

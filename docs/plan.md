@@ -1500,3 +1500,61 @@ a responsive page is acceptable). The scene-page check now reads the
 run's own time and checks that the page stays responsive during the
 diagnostic and that Stop ends it.
 
+## X_eTaL-VizForge's asks (2026-12-31)
+
+X_eTaL-VizForge keeps its asks of this repository in its own
+`docs/asks/X_eTaL-libraries.md` (VL1, VL2). Their status here:
+
+| Ask | Status | What |
+| --- | ------ | ---- |
+| VL1 | landed in part (step 052) | Glass in single precision; also X_eTaL-gpu's RL11 |
+| VL2 | landed (step 052) | two layouts for points |
+
+### VL1 and RL11: Glass tolerances as a parameter
+
+Both asks offered two ways: the tolerance taken from the data's
+precision, or given as a parameter. Only the second can be done in a
+library: every Float is a double in the evaluator, and which precision
+a device uses is its schedule's business, not the program's. So each
+checking export has a `Within` form whose first argument is the
+tolerance (a scalar in (0, 0.001]): `gl:i_nterfaceWithin`,
+`gl:p_reflightWithin`, `gl:m_ediumsWithin`, `gl:t_raceWithin`,
+`gl:r_enderWithin`, `gl:p_reflightAreaWithin`, `gl:a_reaLightWithin`,
+`gl:t_raceAreaWithin`, `gl:r_enderAreaWithin`. It governs every check
+that was pinned at 1e-10 or 1e-12: unit vectors, cosines, the Fresnel
+range, boundary starts, grazing hits, the separation of glass bounds
+and the match of an emitter to its triangles. The plain exports keep
+their tolerances and give the same values as before: every existing
+`.out` baseline is unchanged. No macro: a function does it.
+
+Glass no longer calls `rt:r_eflect` for the interface's reflection,
+whose own 1e-10 check would refuse what the tolerance allows; the same
+expression is written out in Glass.
+
+In part, because of what is left:
+
+- Scene's validation, which Glass's preflight calls, still checks a
+  closed mesh's convexity and an emitter's perpendicular spans to
+  1e-10, and RayTrace's exports (`rt:r_eflect`, sphere normals, lens
+  directions) check to 1e-10. A mesh rounded to single precision
+  before preflight may be refused there. Giving those two libraries
+  the same forms is the follow-on, when a user shows the refusal.
+- Nothing here ran on a device. The test (`tests/within.xtl`) traces
+  vectors off by a relative 5e-8, as single precision leaves them, in
+  the evaluator. X_eTaL-gpu confirms on an Apple GPU when it moves its
+  pin (its ledger: RL11).
+
+### VL2: two layouts for points
+
+The ask was specific and is done as written: each 3D library's README
+(Vector3, Scene, RayTrace, Glass, and Extrusion and Geometry for the
+2D side) says which layout it uses, and Vector3 has a converter each
+way, `v:r_ows` (3 by N, one column a point, to N by 3) and
+`v:c_olumns` (the inverse), each the transpose with its shape checked.
+Degrees are met through Trig's `tr:r_adians`; nothing here takes
+degrees. Which layout VizForge itself uses is its own decision
+(its `docs/design.md`); no library here changed its layout.
+
+The five recorded presentations re-record the digests of Glass.xtl and
+Vector3.xtl without a new render: the probe pixels, computed from the
+changed sources, agree with the recorded images.

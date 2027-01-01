@@ -1,0 +1,4 @@
+#!/usr/bin/env xetal
+"v:" u_se< "Vector3"
+# Rows given where columns are expected: 2 by 3 is not 3 by N.
+v:r_ows 2 3 r_eshape 1 0 0  3 0 4

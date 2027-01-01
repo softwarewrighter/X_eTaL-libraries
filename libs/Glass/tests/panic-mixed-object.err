@@ -1,7 +1,7 @@
 error[panic]: Glass object cannot mix mesh and sphere geometry
-   --> ../src/Glass.xtl:177:44
+   --> ../src/Glass.xtl:215:44
     |
-177 |     (0 < t_ally bs) & (0 < t_ally faces) ? @ p_anic< "Glass object cannot mix mesh and sphere geometry"
+215 |     (0 < t_ally bs) & (0 < t_ally faces) ? @ p_anic< "Glass object cannot mix mesh and sphere geometry"
     |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-mixed-object.xtl:13:1
     |

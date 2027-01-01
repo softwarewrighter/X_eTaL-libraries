@@ -1,7 +1,7 @@
 error[panic]: Glass object ID may identify only one sphere
-   --> ../src/Glass.xtl:176:23
+   --> ../src/Glass.xtl:214:23
     |
-176 |     (t_ally bs) > 1 ? @ p_anic< "Glass object ID may identify only one sphere"
+214 |     (t_ally bs) > 1 ? @ p_anic< "Glass object ID may identify only one sphere"
     |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-multi-sphere-object.xtl:13:1
     |

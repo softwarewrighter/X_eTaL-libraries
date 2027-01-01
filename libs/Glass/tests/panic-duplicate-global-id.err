@@ -1,7 +1,7 @@
 error[panic]: Glass global primitive IDs must be unique
-   --> ../src/Glass.xtl:152:50
+   --> ../src/Glass.xtl:190:50
     |
-152 |   n_ot (t_ally allids) = t_ally u_nique allids ? @ p_anic< "Glass global primitive IDs must be unique"
+190 |   n_ot (t_ally allids) = t_ally u_nique allids ? @ p_anic< "Glass global primitive IDs must be unique"
     |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-duplicate-global-id.xtl:13:1
     |

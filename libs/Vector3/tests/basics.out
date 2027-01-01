@@ -15,4 +15,9 @@ ok: empty batch
 ok: pivot distance preserved
 ok: dot with nonzero components
 ok: cross with nonzero components
-17 checks, all passed
+ok: columns to rows: one column a point becomes one row a point
+ok: rows to columns
+ok: rows of columns is the identity
+ok: no points: 3 by 0 and 0 by 3
+ok: three points: 3 by 3 is transposed, not guessed
+22 checks, all passed

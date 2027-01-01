@@ -10,6 +10,10 @@ documentation, `plan` saga planning and reordering, `release`
 milestone release, `chore` agentrail bookkeeping (step complete, saga
 archive), `vendor` a refresh of the vendored X_eTaL.
 
+## 2026-12-31
+
+- 16:29 `lib` Glass takes its tolerances as a parameter, and Vector3 converts between row and column points (X_eTaL-VizForge's asks VL1 and VL2, X_eTaL-gpu's RL11; step 052). Glass: nine `Within` exports (`gl:i_nterfaceWithin`, `gl:p_reflightWithin`, `gl:m_ediumsWithin`, `gl:t_raceWithin`, `gl:r_enderWithin`, `gl:p_reflightAreaWithin`, `gl:a_reaLightWithin`, `gl:t_raceAreaWithin`, `gl:r_enderAreaWithin`) take the tolerance, a scalar in (0, 0.001], first and use it for every check that was pinned at 1e-10 or 1e-12, so vectors normalized in single precision (off by about 6e-8) pass at 1e-6; the plain exports are unchanged in what they accept and return. The interface's reflection is written out in place of `rt:r_eflect`, which checks to 1e-10 itself. Vector3: `v:r_ows` (3 by N column points to N by 3) and `v:c_olumns` (the inverse). READMEs of Vector3, Scene, RayTrace, Glass, Extrusion and Geometry say which point layout each uses. Baselines: new `within`, `panic-single-precision`, `panic-within-unit`, `panic-tolerance-range`, `panic-tolerance-zero` (Glass), `panic-rows`, `panic-columns` (Vector3); both `types` and Vector3's `basics` re-blessed for the new exports; 40 Glass `panic-*.err` re-blessed after review, only the line numbers of Glass.xtl (and the source lines they quote) moved; every existing `.out` is unchanged. The five recorded presentations re-record the digests of Glass.xtl and Vector3.xtl without a new render (the probe pixels agree). Left: Scene's and RayTrace's own 1e-10 checks (docs/plan.md).
+
 ## 2026-12-30
 
 - 21:58 `chore` Step 051 xetal-bump-d1360677 closed (78bcbda); the cursor stays at 032 bqn-showcase.

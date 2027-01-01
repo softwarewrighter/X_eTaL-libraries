@@ -1,0 +1,36 @@
+#!/usr/bin/env xetal
+"gl:" u_se< "Glass"
+"ch:" u_se< "Check"
+# Unit vectors as single precision leaves them: off by a relative 5e-8.
+off := 1.00000005
+ni := 1.0 1.0 1.5
+nt := 1.5 1.5 1.0
+n := off * 3 3 r_eshape 0 0 1
+d := off * 3 3 r_eshape 0.0 0.0 -1.0  0.5 0.0 -0.8660254037844386  0.8660254037844386 0.0 -0.5
+(reflected, transmitted, valid, fresnel) := ((((0.000001 gl:i_nterfaceWithin ni)_ nt)_ n)_ d)
+w1 := "single-precision unit vectors pass at 1e-6" ch:t_est 1 1 0 ch:i_s valid
+w2 := "their Fresnel term is .04 to single precision" ch:t_est (1 = 1) ch:i_s (a_bs 0.04 - f_irst fresnel) < 0.000001
+w3 := "their Snell sine is 1/3 to single precision" ch:t_est (1 = 1) ch:i_s (a_bs (1.0 / 3.0) - f_irst 2 s_elect transmitted) < 0.000001
+exact := 3 3 r_eshape 0.0 0.0 -1.0  0.5 0.0 -0.8660254037844386  0.8660254037844386 0.0 -0.5
+plain := (((ni gl:i_nterface nt)_ 3 3 r_eshape 0 0 1)_ exact)
+(pr, pt, pv, pf) := plain
+(qr, qt, qv, qf) := ((((1e-10 gl:i_nterfaceWithin ni)_ nt)_ 3 3 r_eshape 0 0 1)_ exact)
+w4 := "at 1e-10 Within is i_nterface" ch:t_est (1 = 1) ch:i_s (pr m_atch qr) & (pt m_atch qt) & (pv m_atch qv) & pf m_atch qf
+empty := 0 r_eshape 0
+geometry := (0 3 3 r_eshape 0.0, 1 4 r_eshape 0 0 0 1)
+links := (empty, 1 r_eshape 10, empty, 1 r_eshape 7, empty, 1 r_eshape 1)
+shading := (1 4 r_eshape 1.0 1.0 1.0 0.2, 1 r_eshape 1, 1 5 r_eshape 0.5 1.5 0.0 0.0 0.0, 1 3 r_eshape 0.0, 0 6 r_eshape 0.0)
+scene := (geometry gl:p_reflight links)_ shading
+loose := (((0.000001 gl:p_reflightWithin geometry)_ links)_ shading)
+clip := 0.00001 100.0 1e-10 0.000001
+env := 2 3 r_eshape 1.0
+o := 2 3 r_eshape 0 0 3  0.25 0 3
+dirs := 2 3 r_eshape 0 0 -1
+a := (((((((scene gl:t_race clip)_ env)_ o)_ dirs)_ 0 0)_ 5 11)_ 0 4)
+b := ((((((((0.000001 gl:t_raceWithin loose)_ clip)_ env)_ o)_ dirs)_ 0 0)_ 5 11)_ 0 4)
+(al, ao, ad, ab, am, aa, ac, ax) := a
+(bl, bo, bd, bb, bm, ba, bc, bx) := b
+w5 := "double-precision rays trace the same at 1e-6" ch:t_est (1 = 1) ch:i_s (al m_atch bl) & (ad m_atch bd) & (ab m_atch bb) & (am m_atch bm) & (ac m_atch bc)
+w6 := "r_enderWithin is the radiance of t_raceWithin" ch:t_est bl ch:i_s ((((((((0.000001 gl:r_enderWithin loose)_ clip)_ env)_ o)_ dirs)_ 0 0)_ 5 11)_ 0 4)
+w7 := "m_ediumsWithin names the medium of each origin" ch:t_est 0 7 ch:i_s ((0.000001 gl:m_ediumsWithin loose)_ 2 3 r_eshape 0 0 3  0 0 0)
+ch:r_eport w1 ch:a_nd w2 ch:a_nd w3 ch:a_nd w4 ch:a_nd w5 ch:a_nd w6 ch:a_nd w7

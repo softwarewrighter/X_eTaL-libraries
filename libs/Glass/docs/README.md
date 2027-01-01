@@ -63,7 +63,8 @@ reflect while preserving the current volume identity.
 | `(((((((scene gl:r_ender clip)_ environment)_ origins)_ directions)_ mediumids)_ sampleids)_ controls)` | the same arguments, returning N by 3 linear radiance |
 
 Interface normals point against incident directions. Both vector batches
-must be unit length within 1e-10, with matching shapes; opposing cosine
+must be unit length within 1e-10 (single-precision data: see Tolerances
+and single precision below), with matching shapes; opposing cosine
 roundoff within 1e-10 is clamped to 0..1. Snell uses ni/nt and computes
 transmitted cosine from max(0,1-sin-squared). A negative radicand marks
 TIR, with zero transmitted vector, Int validity zero, and Fresnel one.
@@ -203,6 +204,47 @@ counts; replaying sample prefixes adds up to quadratic work in the cap.
 Completed batches skip further path calculations. The original
 `rt:r_ender` remains the separate v1 one-reflection renderer, including
 its existing last-bounce behavior and goldens.
+
+## Tolerances and single precision
+
+The functions above check their data to tolerances that double precision
+meets: unit vectors, cosines, boundary starts, grazing hits, the
+separation of glass bounds and the match of an emitter to its triangles
+to a relative 1e-10, and the Fresnel range to 1e-12. Data computed in
+single precision cannot meet them: a vector normalized in 32-bit floats
+is off by up to about 6e-8, so `gl:i_nterface` refuses it. Each checking
+function therefore has a form that takes the tolerance as its first
+argument, a scalar in (0, 0.001], and uses it for every one of those
+checks, the Fresnel range included. About 1e-6 suits single precision.
+
+| Function | As |
+| -------- | -- |
+| `((((tolerance gl:i_nterfaceWithin ni)_ nt)_ normals)_ directions)` | `gl:i_nterface` |
+| `(((tolerance gl:p_reflightWithin geometry)_ links)_ shading)` | `gl:p_reflight` |
+| `((tolerance gl:m_ediumsWithin scene)_ origins)` | `gl:m_ediums` |
+| `((((((((tolerance gl:t_raceWithin scene)_ clip)_ environment)_ origins)_ directions)_ mediumids)_ sampleids)_ controls)` | `gl:t_race` |
+| `((((((((tolerance gl:r_enderWithin scene)_ clip)_ environment)_ origins)_ directions)_ mediumids)_ sampleids)_ controls)` | `gl:r_ender` |
+| `(((tolerance gl:p_reflightAreaWithin scene)_ emitters)_ radiance)` | `gl:p_reflightArea` |
+| `(((((tolerance gl:a_reaLightWithin area)_ clip)_ points)_ normals)_ squares)` | `gl:a_reaLight` |
+| `((((((((tolerance gl:t_raceAreaWithin area)_ clip)_ environment)_ origins)_ directions)_ mediumids)_ identities)_ controls)` | `gl:t_raceArea` |
+| `((((((((tolerance gl:r_enderAreaWithin area)_ clip)_ environment)_ origins)_ directions)_ mediumids)_ identities)_ controls)` | `gl:r_enderArea` |
+
+The tolerance is an argument, never read from the data: every Float is
+a double in the evaluator, so a program cannot tell which precision a
+device will use. Results and scene bundles are the same values as the
+plain functions give; a bundle made by either preflight may be passed
+to either transport, which validates it again at its own tolerance.
+The plain functions are unchanged, and a Within function at 1e-10
+differs from its plain form only in the Fresnel check (1e-10, not
+1e-12). A tolerance outside (0, 0.001] or not a scalar is refused.
+`tests/within.xtl` traces vectors off by a relative 5e-8 at 1e-6;
+`tests/panic-single-precision.xtl` shows the plain function refusing them.
+
+Not covered: Scene's own validation, which Glass's preflight calls,
+still checks a closed mesh's convexity and an emitter's perpendicular
+spans to 1e-10. A mesh whose vertices were rounded to single precision
+before preflight can be refused there; axis-aligned boxes and spheres
+are not affected.
 
 ## Provenance
 

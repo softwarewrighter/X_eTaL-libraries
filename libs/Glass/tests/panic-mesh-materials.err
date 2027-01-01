@@ -1,7 +1,7 @@
 error[panic]: Glass object must have a single material
-   --> ../src/Glass.xtl:173:36
+   --> ../src/Glass.xtl:211:36
     |
-173 |     n_ot 1 = t_ally u_nique mids ? @ p_anic< "Glass object must have a single material"
+211 |     n_ot 1 = t_ally u_nique mids ? @ p_anic< "Glass object must have a single material"
     |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-mesh-materials.xtl:13:1
     |

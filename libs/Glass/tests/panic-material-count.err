@@ -1,7 +1,7 @@
 error[panic]: Glass material array counts must match
-   --> ../src/Glass.xtl:161:63
+   --> ../src/Glass.xtl:199:63
     |
-161 |   n_ot (m = t_ally kinds) & (m = t_ally op) & m = t_ally em ? @ p_anic< "Glass material array counts must match"
+199 |   n_ot (m = t_ally kinds) & (m = t_ally op) & m = t_ally em ? @ p_anic< "Glass material array counts must match"
     |                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-material-count.xtl:13:1
     |

@@ -1,7 +1,7 @@
 error[panic]: Glass dielectric primitives require positive object IDs
-   --> ../src/Glass.xtl:167:70
+   --> ../src/Glass.xtl:205:70
     |
-167 |   n_ot ('& r_/ (tk = 0) | toids > 0) & '& r_/ (sk = 0) | soids > 0 ? @ p_anic< "Glass dielectric primitives require positive object IDs"
+205 |   n_ot ('& r_/ (tk = 0) | toids > 0) & '& r_/ (sk = 0) | soids > 0 ? @ p_anic< "Glass dielectric primitives require positive object IDs"
     |                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-object-id.xtl:13:1
     |

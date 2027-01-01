@@ -1,7 +1,7 @@
 error[panic]: Glass area samples require E by N by 2
-   --> ../src/Glass.xtl:518:75
+   --> ../src/Glass.xtl:616:75
     |
-518 |   n_ot ((t_ally emitters) c_at (t_ally p) c_at 2) m_atch s_hape squares ? @ p_anic< "Glass area samples require E by N by 2"
+616 |   n_ot ((t_ally emitters) c_at (t_ally p) c_at 2) m_atch s_hape squares ? @ p_anic< "Glass area samples require E by N by 2"
     |                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-rl7-area-sample-shape.xtl:7:2
     |

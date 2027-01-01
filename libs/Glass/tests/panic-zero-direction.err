@@ -1,7 +1,7 @@
 error[panic]: Glass ray directions must be nonzero
-   --> ../src/Glass.xtl:396:37
+   --> ../src/Glass.xtl:453:37
     |
-396 |   n_ot '& r_/ (v:l_ength d) > 0.0 ? @ p_anic< "Glass ray directions must be nonzero"
+453 |   n_ot '& r_/ (v:l_ength d) > 0.0 ? @ p_anic< "Glass ray directions must be nonzero"
     |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-zero-direction.xtl:13:2
     |

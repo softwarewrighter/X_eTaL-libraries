@@ -1,7 +1,7 @@
 error[panic]: Glass interface normals must oppose incident directions
-  --> ../src/Glass.xtl:53:60
+  --> ../src/Glass.xtl:67:60
    |
-53 |   n_ot '& r_/ (cosine >= -1e-10) & cosine <= 1.0 + 1e-10 ? @ p_anic< "Glass interface normals must oppose incident directions"
+67 |   n_ot '& r_/ (cosine >= n_eg tol) & cosine <= 1.0 + tol ? @ p_anic< "Glass interface normals must oppose incident directions"
    |                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   ::: panic-normal-orientation.xtl:13:2
    |

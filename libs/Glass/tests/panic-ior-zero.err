@@ -1,7 +1,7 @@
 error[panic]: Glass IORs must be positive
-  --> ../src/Glass.xtl:51:39
+  --> ../src/Glass.xtl:65:39
    |
-51 |   n_ot '& r_/ (ni > 0.0) & nt > 0.0 ? @ p_anic< "Glass IORs must be positive"
+65 |   n_ot '& r_/ (ni > 0.0) & nt > 0.0 ? @ p_anic< "Glass IORs must be positive"
    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   ::: panic-ior-zero.xtl:13:2
    |

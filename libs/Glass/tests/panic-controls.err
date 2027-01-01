@@ -1,7 +1,7 @@
 error[panic]: Glass controls require seed and cap
-   --> ../src/Glass.xtl:402:48
+   --> ../src/Glass.xtl:459:48
     |
-402 |   n_ot (1 r_eshape 2) m_atch s_hape controls ? @ p_anic< "Glass controls require seed and cap"
+459 |   n_ot (1 r_eshape 2) m_atch s_hape controls ? @ p_anic< "Glass controls require seed and cap"
     |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-controls.xtl:13:2
     |

@@ -7,3 +7,5 @@ l:r_otationY : Num a => a -> Float
 l:t_ransform : (Num a, Num b) => a -> b -> Float
 l:t_ranslate : (Num a, Num b) => a -> b -> Float
 l:r_otateY : (Num a, Num b, Num c) => a -> b -> c -> Float
+l:r_ows : Num a => a -> Float
+l:c_olumns : Num a => a -> Float

@@ -94,3 +94,16 @@ l:r_otateY := { pivot angle p ->
   m := (l:t_ranslation d) mx:m_ul (l:r_otationY angle) mx:m_ul l:t_ranslation n_eg d
   m l:t_ransform p
 }
+
+## Libraries that hold a point as a column (3 by N: Geometry3D in X_eTaL,
+## kinematics) meet this one through r_ows and c_olumns.
+## r_ows columns: 3 by N points, one column a point, to this library's
+## N by 3, one row a point. A 3 by 3 argument is three column points.
+l:r_ows := { columns ->
+  n_ot (2 = t_ally s_hape columns) & 3 = t_ally columns ? @ p_anic< "Vector3 requires 3 by N column points"
+  h:b_atch o_\ columns
+}
+
+## c_olumns p: N by 3 points, one row a point, to 3 by N, one column a
+## point. The inverse of r_ows.
+l:c_olumns := { p -> o_\ h:b_atch p }

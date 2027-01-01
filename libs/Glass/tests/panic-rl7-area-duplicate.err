@@ -1,7 +1,7 @@
 error[panic]: Glass emitter descriptors must not reuse visible triangles
-   --> ../src/Glass.xtl:461:46
+   --> ../src/Glass.xtl:546:46
     |
-461 |   n_ot (t_ally flat) = t_ally u_nique flat ? @ p_anic< "Glass emitter descriptors must not reuse visible triangles"
+546 |   n_ot (t_ally flat) = t_ally u_nique flat ? @ p_anic< "Glass emitter descriptors must not reuse visible triangles"
     |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-rl7-area-duplicate.xtl:7:1
     |

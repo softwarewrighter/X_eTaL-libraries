@@ -23,4 +23,10 @@ c14 := "empty batch" ch:t_est (0 3 r_eshape 0.0) ch:i_s v:n_ormalize 0 3 r_eshap
 c15 := "pivot distance preserved" ch:t_est (v:l_ength -2 -3 -4 v:t_ranslate x) ch:n_ear v:l_ength -2 -3 -4 v:t_ranslate ((2 3 4 v:r_otateY 0.7)_ x)
 c16 := "dot with nonzero components" ch:t_est (1 r_eshape 32.0) ch:n_ear (1 3 r_eshape 1 2 3) v:d_ot 1 3 r_eshape 4 5 6
 c17 := "cross with nonzero components" ch:t_est (1 3 r_eshape -3.0 6.0 -3.0) ch:n_ear (1 3 r_eshape 1 2 3) v:c_ross 1 3 r_eshape 4 5 6
-ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9 ch:a_nd c10 ch:a_nd c11 ch:a_nd c12 ch:a_nd c13 ch:a_nd c14 ch:a_nd c15 ch:a_nd c16 ch:a_nd c17
+cols := 3 2 r_eshape 1 3  0 0  0 4
+c18 := "columns to rows: one column a point becomes one row a point" ch:t_est (f_loat x) ch:i_s v:r_ows cols
+c19 := "rows to columns" ch:t_est (f_loat cols) ch:i_s v:c_olumns x
+c20 := "rows of columns is the identity" ch:t_est (f_loat x) ch:i_s v:r_ows v:c_olumns x
+c21 := "no points: 3 by 0 and 0 by 3" ch:t_est (1 = 1) ch:i_s ((0 3 r_eshape 0.0) m_atch v:r_ows 3 0 r_eshape 0.0) & (3 0 r_eshape 0.0) m_atch v:c_olumns 0 3 r_eshape 0.0
+c22 := "three points: 3 by 3 is transposed, not guessed" ch:t_est (3 3 r_eshape 1.0 4.0 7.0 2.0 5.0 8.0 3.0 6.0 9.0) ch:i_s v:r_ows 3 3 r_eshape r_ange 9
+ch:r_eport c1 ch:a_nd c2 ch:a_nd c3 ch:a_nd c4 ch:a_nd c5 ch:a_nd c6 ch:a_nd c7 ch:a_nd c8 ch:a_nd c9 ch:a_nd c10 ch:a_nd c11 ch:a_nd c12 ch:a_nd c13 ch:a_nd c14 ch:a_nd c15 ch:a_nd c16 ch:a_nd c17 ch:a_nd c18 ch:a_nd c19 ch:a_nd c20 ch:a_nd c21 ch:a_nd c22

@@ -1,7 +1,7 @@
 error[panic]: Glass area samples must lie in the unit square
-   --> ../src/Glass.xtl:520:48
+   --> ../src/Glass.xtl:618:48
     |
-520 |   n_ot '& r_/ r_avel (uv >= 0.0) & uv <= 1.0 ? @ p_anic< "Glass area samples must lie in the unit square"
+618 |   n_ot '& r_/ r_avel (uv >= 0.0) & uv <= 1.0 ? @ p_anic< "Glass area samples must lie in the unit square"
     |                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-rl7-area-sample-range.xtl:7:2
     |

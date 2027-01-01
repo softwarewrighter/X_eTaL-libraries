@@ -13,3 +13,7 @@ See the [reference](docs/README.md), [logo demo](demos/logo.xtl), and
 
 Use `just glyph-preview` to inspect unshaded lowercase glyphs and the
 full word at zero and modest rotation. Outputs live under `work/`.
+
+A contour is Geometry's layout, 2 by N, one column a point; the meshes
+made from it are T by 3 by 3 with one row a point, as Vector3, Scene
+and RayTrace hold them.

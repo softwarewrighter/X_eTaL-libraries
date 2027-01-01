@@ -1,7 +1,7 @@
 error[panic]: Glass initial origin lies on a glass boundary
-   --> ../src/Glass.xtl:217:16
+   --> ../src/Glass.xtl:271:16
     |
-217 |     boundary ? @ p_anic< "Glass initial origin lies on a glass boundary"
+271 |     boundary ? @ p_anic< "Glass initial origin lies on a glass boundary"
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-boundary-mesh.xtl:14:1
     |

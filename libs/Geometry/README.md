@@ -18,3 +18,8 @@ just demo Geometry         # run its demos
 just run Geometry          # run its test programs
 just test-lib Geometry     # check every baseline
 ```
+
+Points are 2 by N, x over y, one column a point; angles are radians.
+The 3D libraries (Vector3, Scene, RayTrace, Glass) hold points the other
+way, N by 3, one row a point: transpose (`o_\`) where the two meet, or
+use Vector3's `v:r_ows` and `v:c_olumns` for 3D points.

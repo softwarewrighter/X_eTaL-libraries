@@ -73,11 +73,11 @@ library's page.
 | | [Polynomials](libs/Polynomials/README.md) | `pl:` | evaluate, add, multiply, differentiate, integrate, real roots |
 | | [Equations](libs/Equations/README.md) | `e:` | equations as printed in papers (sums, products, max and min and integrals by a written rule as terms, exp log sqrt sin cos; convolution and correlation as the sums they are): one macro call to the array computation, its LaTeX, or both; drawn as typeset math where a program is drawn |
 | | [Geometry](libs/Geometry/README.md) | `ge:` | distances, areas, centroids, transforms, convex hulls |
-| | [Vector3](libs/Vector3/README.md) | `v:` | batched 3D dot/cross, safe normalization and rigid transforms |
+| | [Vector3](libs/Vector3/README.md) | `v:` | batched 3D dot/cross, safe normalization and rigid transforms; row and column point layouts converted |
 | | [RayTrace](libs/RayTrace/README.md) | `rt:` | pinhole/thin-lens rays, triangle/sphere hits, stable mixed IDs, opaque shadows and reflection |
 | | [Extrusion](libs/Extrusion/README.md) | `ex:` | simple contour triangulation, outward extrusion and original block glyphs; named geometry macro |
 | | [Scene](libs/Scene/README.md) | `sc:` | explicit v1/v2 scenes, closed solids, spheres, rigid groups, lens and emitter declarations |
-| | [Glass](libs/Glass/README.md) | `gl:` | bounded Fresnel/Snell transport, absorption, explicit media, counter sampling and visible area emitters |
+| | [Glass](libs/Glass/README.md) | `gl:` | bounded Fresnel/Snell transport, absorption, explicit media, counter sampling and visible area emitters; tolerances for single-precision data |
 | | [Trig](libs/Trig/README.md) | `tr:` | tangent, inverse sine and cosine, two-argument arctangent, hyperbolics and their inverses, degrees and radians, hypot |
 | | [Eigencube](libs/Eigencube/README.md) | `ec:` | a Rubik's cube as rotation matrices: turns, stickers, a solver |
 | | [Graphs](libs/Graphs/README.md) | `g:` | adjacency matrices, reachability, shortest paths, components |

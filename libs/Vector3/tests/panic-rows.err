@@ -1,0 +1,9 @@
+error[panic]: Vector3 requires 3 by N column points
+   --> ../src/Vector3.xtl:103:59
+    |
+103 |   n_ot (2 = t_ally s_hape columns) & 3 = t_ally columns ? @ p_anic< "Vector3 requires 3 by N column points"
+    |                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ::: panic-rows.xtl:4:1
+    |
+  4 | v:r_ows 2 3 r_eshape 1 0 0  3 0 4
+    | --------------------------------- called from the program here

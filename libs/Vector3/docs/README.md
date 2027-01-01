@@ -12,6 +12,27 @@ are right-handed xyz with y up; angles are scalar radians. Geometry's
 2 by N point layout remains separate: transpose a 2D contour and add
 an explicit z column before using it here.
 
+## Two layouts for points
+
+This library, Scene, RayTrace and Glass hold points as N by 3, one row
+a point. Geometry (2 by N), Extrusion's contours (2 by N), X_eTaL's own
+Geometry3D and kinematics libraries hold them as 3 by N or 2 by N, one
+column a point. Convert where the two meet:
+
+| Export | Type | Result |
+| ------ | ---- | ------ |
+| `v:r_ows columns` | `Num a => a -> Float` | 3 by N column points to N by 3 row points |
+| `v:c_olumns p` | `Num a => a -> Float` | N by 3 row points to 3 by N column points |
+
+For `c := 3 2 r_eshape 1 3 0 0 0 4` (the points (1,0,0) and (3,0,4) as
+columns), `v:r_ows c` has rows `(1,0,0)` and `(3,0,4)`, and
+`v:c_olumns v:r_ows c` is `c` as Float. Each is the transpose with its
+shape checked, so a layout passed the wrong way round is refused
+rather than read as other points; a 3 by 3 array is valid both ways
+and is taken as the layout the function's name says. Angles here are
+radians; a library that takes degrees meets this one through Trig's
+`tr:r_adians` and `tr:d_egrees`.
+
 ## Vectors
 
 | Export | Type | Result |

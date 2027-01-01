@@ -31,26 +31,40 @@ h:b_roadcast := { n row -> (n r_eshape 1.0) '* t_able row }
 ## Multiply xyz rows by a per-row coefficient vector.
 h:s_cale := { weights rows -> rows * weights '* t_able 1.0 1.0 1.0 }
 
-## Require finite unit xyz rows, permitting only relative 1e-10 roundoff.
-h:u_nit := { data ->
+## The tolerances of the double-precision entry points: relative 1e-10
+## for geometry (unit vectors, cosines, boundaries, grazing, emitter
+## matches) and 1e-12 for the Fresnel range.
+h:d_efaults := { @ -> 1e-10 1e-12 }
+
+## Validate a caller's tolerance: a finite scalar in (0, 0.001]. Returns
+## the (geometry, Fresnel) pair, both equal to it, for the Within entries.
+h:t_olerance := { tolerance ->
+  n_ot 0 = t_ally s_hape tolerance ? @ p_anic< "Glass tolerance must be a scalar in (0, 0.001]"
+  t := f_irst h:f_inite 1 r_eshape f_loat tolerance
+  n_ot (t > 0.0) & t <= 0.001 ? @ p_anic< "Glass tolerance must be a scalar in (0, 0.001]"
+  t c_at t
+}
+
+## Require finite unit xyz rows, permitting only relative roundoff within
+## the geometry tolerance (the first of tols).
+h:u_nit := { tols data ->
   a := 3 h:r_ows data
-  n_ot '& r_/ (a_bs (v:l_ength a) - 1.0) <= 1e-10 ? @ p_anic< "Glass interface vectors must be unit length"
+  n_ot '& r_/ (a_bs (v:l_ength a) - 1.0) <= f_irst tols ? @ p_anic< "Glass interface vectors must be unit length"
   a
 }
 
-## (((incidentIOR i_nterface transmittedIOR)_ normals)_ directions):
-## (reflected xyz, transmitted xyz, valid-transmission Int mask, Fresnel).
-## IORs are positive N-vectors; unit normals point against unit directions.
-## TIR has zero transmitted direction, mask 0 and reflectance 1.
-l:i_nterface := { incidentIOR transmittedIOR normals directions ->
-  n := h:u_nit normals
-  d := h:u_nit directions
+## The interface law behind i_nterface and i_nterfaceWithin, checking
+## against tols = (geometry tolerance, Fresnel tolerance).
+h:i_nterfaceTol := { tols incidentIOR transmittedIOR normals directions ->
+  tol := f_irst tols
+  n := tols h:u_nit normals
+  d := tols h:u_nit directions
   n_ot (s_hape n) m_atch s_hape d ? @ p_anic< "Glass interface batches must match"
   ni := (t_ally n) h:v_ector incidentIOR
   nt := (t_ally n) h:v_ector transmittedIOR
   n_ot '& r_/ (ni > 0.0) & nt > 0.0 ? @ p_anic< "Glass IORs must be positive"
   cosine := n_eg n v:d_ot d
-  n_ot '& r_/ (cosine >= -1e-10) & cosine <= 1.0 + 1e-10 ? @ p_anic< "Glass interface normals must oppose incident directions"
+  n_ot '& r_/ (cosine >= n_eg tol) & cosine <= 1.0 + tol ? @ p_anic< "Glass interface normals must oppose incident directions"
   ci := 0.0 m_ax 1.0 m_in cosine
   eta := ni / nt
   st2 := h:f_inite (eta * eta) * 0.0 m_ax 1.0 - ci * ci
@@ -63,8 +77,31 @@ l:i_nterface := { incidentIOR transmittedIOR normals directions ->
   rp := ((nt * ci) - ni * ct) / dp + f_loat dp = 0.0
   raw := 0.5 * (rs * rs) + rp * rp
   fr := (f_loat n_ot valid) + (f_loat valid & ni != nt) * raw
-  n_ot '& r_/ (fr >= -1e-12) & fr <= 1.0 + 1e-12 ? @ p_anic< "Glass Fresnel result escaped its numeric tolerance"
-  (n rt:r_eflect d, h:f_inite transmitted, f_loor f_loat valid, 0.0 m_ax 1.0 m_in h:f_inite fr)
+  ftol := f_irst 1 d_rop tols
+  n_ot '& r_/ (fr >= n_eg ftol) & fr <= 1.0 + ftol ? @ p_anic< "Glass Fresnel result escaped its numeric tolerance"
+  # The reflection is written out: RayTrace's r_eflect checks its normals
+  # to 1e-10 itself, and they are already checked here to the tolerance.
+  reflected := h:f_inite d - (2.0 * d v:d_ot n) h:s_cale n
+  (reflected, h:f_inite transmitted, f_loor f_loat valid, 0.0 m_ax 1.0 m_in h:f_inite fr)
+}
+
+## (((incidentIOR i_nterface transmittedIOR)_ normals)_ directions):
+## (reflected xyz, transmitted xyz, valid-transmission Int mask, Fresnel).
+## IORs are positive N-vectors; unit normals point against unit directions.
+## TIR has zero transmitted direction, mask 0 and reflectance 1.
+## Unit lengths and cosines are checked to relative 1e-10, the Fresnel
+## range to 1e-12: double precision. Single-precision data: i_nterfaceWithin.
+l:i_nterface := { incidentIOR transmittedIOR normals directions ->
+  (((((h:d_efaults @) h:i_nterfaceTol incidentIOR)_ transmittedIOR)_ normals)_ directions)
+}
+
+## ((((tolerance i_nterfaceWithin incidentIOR)_ transmittedIOR)_ normals)
+## _ directions): i_nterface with every check (unit length, cosine and
+## Fresnel range) to the given tolerance, a scalar in (0, 0.001]. Vectors
+## normalized in single precision need about 1e-6; 1e-10 is i_nterface
+## but for its tighter Fresnel check.
+l:i_nterfaceWithin := { tolerance incidentIOR transmittedIOR normals directions ->
+  (((((h:t_olerance tolerance) h:i_nterfaceTol incidentIOR)_ transmittedIOR)_ normals)_ directions)
 }
 
 ## sigma a_bsorb distances: N by 3 absorption >=0 and N physical lengths
@@ -118,8 +155,9 @@ h:b_ounds := { triangles spheres toids soids object ->
   2 3 r_eshape ('m_in r_/ points) c_at 'm_ax r_/ points
 }
 
-## Require strict separation of conservative axis-aligned glass bounds.
-h:s_eparate := { bounds i ->
+## Require strict separation of conservative axis-aligned glass bounds,
+## by more than the geometry tolerance.
+h:s_eparate := { tols bounds i ->
   a := i s_elect bounds
   others := bounds
   low := 1 s_elect_2 others
@@ -127,18 +165,18 @@ h:s_eparate := { bounds i ->
   alo := (t_ally bounds) h:b_roadcast 1 s_elect a
   ahi := (t_ally bounds) h:b_roadcast 2 s_elect a
   gap := (low - ahi) m_ax alo - high
-  separated := '| r_/_2 gap > 1e-10
+  separated := '| r_/_2 gap > f_irst tols
   '& r_/ separated | (r_ange t_ally bounds) = i
 }
 
-## ((geometry p_reflight links)_ shading): validated world scene.
+## The preflight behind p_reflight and p_reflightWithin: see p_reflight.
 ## geometry=(triangles,spheres); links=(triangleids,sphereids,
 ## triangleobjectids,sphereobjectids,materialids,spherematerialids);
 ## shading=(materials,materialkind,optics,emission,lights).
 ## Returns (geometry,links,shading,glassobjectids,objectmaterialids,bounds).
 ## Glass volumes must be convex closed meshes or one sphere per object,
 ## with a single material and strictly disjoint conservative AABB bounds.
-l:p_reflight := { geometry links shading ->
+h:p_reflightTol := { tols geometry links shading ->
   (triangles, spheres) := geometry
   (triangleids, sphereids, triangleobjectids, sphereobjectids, materialids, spherematerialids) := links
   (materials, materialkind, optics, emission, lights) := shading
@@ -181,26 +219,42 @@ l:p_reflight := { geometry links shading ->
   bb := '{ object -> ((((mesh h:b_ounds balls)_ toids)_ soids)_ object) } m_ap objects
   flat := { @ -> 0 = t_ally bb ? 0 r_eshape 0.0; r_avel d_isclose '{ e_nclose (r_avel d_isclose _l) c_at r_avel d_isclose _r } r_/ bb } @
   bounds := h:f_inite ((t_ally objects) c_at 2 3) r_eshape flat
-  n_ot '& r_/ '{ i -> bounds h:s_eparate i } e_ach r_ange t_ally objects ? @ p_anic< "Glass volumes have overlapping or touching conservative bounds; nesting and interpenetration are unsupported"
+  n_ot '& r_/ '{ i -> ((tols h:s_eparate bounds)_ i) } e_ach r_ange t_ally objects ? @ p_anic< "Glass volumes have overlapping or touching conservative bounds; nesting and interpenetration are unsupported"
   ((mesh, balls), (tids, sids, toids, soids, tmids, smids), (mats, kinds, op, em, ls), objects, omids, bounds)
 }
 
+## ((geometry p_reflight links)_ shading): validated world scene, glass
+## bounds separated by more than 1e-10. geometry, links, shading and the
+## result are as the comment above h:p_reflightTol lists them.
+l:p_reflight := { geometry links shading ->
+  ((((h:d_efaults @) h:p_reflightTol geometry)_ links)_ shading)
+}
+
+## (((tolerance p_reflightWithin geometry)_ links)_ shading): p_reflight
+## with glass bounds separated by more than tolerance, a scalar in
+## (0, 0.001]; for data held in single precision, about 1e-6.
+l:p_reflightWithin := { tolerance geometry links shading ->
+  ((((h:t_olerance tolerance) h:p_reflightTol geometry)_ links)_ shading)
+}
+
 ## Revalidate the public immutable scene bundle rather than trusting caches.
-h:c_hecked := { scene ->
+h:c_hecked := { tols scene ->
   (geometry, links, shading, _, _, _) := scene
-  (geometry l:p_reflight links)_ shading
+  (((tols h:p_reflightTol geometry)_ links)_ shading)
 }
 
 ## Initial containment for one validated convex glass object; boundary
-## starts within relative 1e-10 refuse rather than guessing a medium.
-h:c_ontains := { scene origins object ->
+## starts within the relative geometry tolerance refuse rather than
+## guessing a medium.
+h:c_ontains := { tols scene origins object ->
+  tol := f_irst tols
   ((triangles, spheres), (_, _, toids, soids, _, _), _, _, _, _) := scene
   balls := (soids = object) r_eplicate spheres
   0 < t_ally balls ? { @ ->
     row := r_avel balls
     radius := f_irst 3 d_rop row
     distance := v:l_ength origins - (t_ally origins) h:b_roadcast 3 t_ake row
-    '| r_/ (a_bs distance - radius) <= 1e-10 * radius ? @ p_anic< "Glass initial origin lies on a glass boundary"
+    '| r_/ (a_bs distance - radius) <= tol * radius ? @ p_anic< "Glass initial origin lies on a glass boundary"
     distance < radius
   } @
   mesh := (toids = object) r_eplicate triangles
@@ -208,7 +262,7 @@ h:c_ontains := { scene origins object ->
   normals := v:n_ormalize ((2 s_elect_2 mesh) - a) v:c_ross (3 s_elect_2 mesh) - a
   points := ((3 * t_ally mesh) c_at 3) r_eshape mesh
   extent := 'm_ax r_/ ('m_ax r_/ points) - 'm_in r_/ points
-  eps := 1e-10 * extent
+  eps := tol * extent
   '{ i ->
     delta := ((t_ally mesh) h:b_roadcast i s_elect origins) - a
     values := '+ r_/_2 delta * normals
@@ -220,25 +274,33 @@ h:c_ontains := { scene origins object ->
 }
 
 ## One unique object ID per contained origin, zero for air.
-h:m_ediums := { scene origins ->
+h:m_ediums := { tols scene origins ->
   (_, _, _, objects, _, _) := scene
   s_tep := { state ->
     k := f_irst state
     ids := 1 d_rop state
     object := f_irst k s_elect objects
-    inside := ((scene h:c_ontains origins)_ object)
+    inside := (((tols h:c_ontains scene)_ origins)_ object)
     (k + 1) c_at ids + object * f_loor f_loat inside
   }
   1 d_rop (t_ally objects) 's_tep p_ower 1 c_at (t_ally origins) r_eshape 0
 }
 
+## Preflight again, then the initial medium of each origin.
+h:m_ediumsTol := { tols scene origins ->
+  world := tols h:c_hecked scene
+  o := 3 h:r_ows origins
+  ((tols h:m_ediums world)_ o)
+}
+
 ## scene m_ediums origins: N Int initial medium IDs from N by 3 origins.
 ## Reuses shared preflight; zero is air, positive IDs identify glass objects.
-l:m_ediums := { scene origins ->
-  world := h:c_hecked scene
-  o := 3 h:r_ows origins
-  world h:m_ediums o
-}
+## An origin within relative 1e-10 of a glass boundary is refused.
+l:m_ediums := { scene origins -> (((h:d_efaults @) h:m_ediumsTol scene)_ origins) }
+
+## ((tolerance m_ediumsWithin scene)_ origins): m_ediums refusing an origin
+## within the relative tolerance, a scalar in (0, 0.001], of a boundary.
+l:m_ediumsWithin := { tolerance scene origins -> (((h:t_olerance tolerance) h:m_ediumsTol scene)_ origins) }
 
 ## Global selected IDs to separate local triangle and sphere indices.
 h:l_ocals := { scene selected ->
@@ -315,7 +377,7 @@ h:l_ighting := { scene clip points normals directions ->
 
 ## One bounded sampled continuation per active ray; tuple members keep
 ## Int identities/masks/counts separate from Float geometric/radiance state.
-h:s_tep := { scene clip environment s_ample l_ight state ->
+h:s_tep := { tols scene clip environment s_ample l_ight state ->
   (origins, directions, beta, radiance, medium, active, counts, carry, clipped, bounce) := state
   0 = '+ r_/ active ? state
   ((triangles, spheres), (tids, sids, toids, soids, tmids, smids), (materials, kinds, optics, emission, _), objects, omids, _) := scene
@@ -341,7 +403,7 @@ h:s_tep := { scene clip environment s_ample l_ight state ->
   outward := ((scene h:n_ormals local)_ points)
   dot := outward v:d_ot directions
   front := dot <= 0.0
-  grazing := (a_bs dot) <= 1e-10
+  grazing := (a_bs dot) <= f_irst tols
   normal := ((1.0 - 2.0 * f_loat n_ot front) h:s_cale outward) - (f_loat ids = 0) h:s_cale directions
   glass := (hit = 1) & kind = 1
   badentry := glass & front & (n_ot grazing) & medium != 0
@@ -350,7 +412,7 @@ h:s_tep := { scene clip environment s_ample l_ight state ->
   ni := 2 s_elect_2 insideop
   target := ((f_loat front) * (2 s_elect_2 op)) + f_loat n_ot front
   nt := ((f_loat kind = 1) * target) + (f_loat kind = 0) * ni
-  (reflected, transmitted, valid, fresnel) := (((ni l:i_nterface nt)_ normal)_ directions)
+  (reflected, transmitted, valid, fresnel) := ((((tols h:i_nterfaceTol ni)_ nt)_ normal)_ directions)
   w := (f_loat kind = 1) * 1 s_elect_2 op
   r := 4 s_elect_2 surface
   diffuse := (1.0 - w) * 1.0 - r
@@ -380,14 +442,9 @@ h:s_tep := { scene clip environment s_ample l_ight state ->
   (h:f_inite nextO, h:f_inite nextD, h:f_inite nextBeta, h:f_inite nextL, nextMedium, nextActive, counts + hit, nextCarry, nextClipped, bounce + 1)
 }
 
-## (((((((scene t_race clip)_ environment)_ origins)_ directions)_ mediumids)
-## _ sampleids)_ controls): bounded radiance-mode path diagnostics.
-## controls is Int [seed,cap], cap 0..64. Initial directions normalize.
-## Result=(radiance,origins,directions,throughput,mediumids,active,counts,
-## clipped). Active at cap marks unresolved transport; clipped marks an
-## unresolved exit inside a medium. Missing contributions remain black.
-l:t_race := { scene clip environment origins directions mediumids sampleids controls ->
-  world := h:c_hecked scene
+## The transport behind t_race and t_raceWithin: see t_race.
+h:t_raceTol := { tols scene clip environment origins directions mediumids sampleids controls ->
+  world := tols h:c_hecked scene
   c := h:c_lip clip
   env := h:e_nvironment environment
   o := 3 h:r_ows origins
@@ -397,7 +454,7 @@ l:t_race := { scene clip environment origins directions mediumids sampleids cont
   unit := v:n_ormalize d
   n := t_ally o
   med := (n h:i_ds 0)_ mediumids
-  actual := world h:m_ediums o
+  actual := ((tols h:m_ediums world)_ o)
   n_ot med m_atch actual ? @ p_anic< "Glass supplied initial medium IDs do not match containment"
   n_ot (1 r_eshape 2) m_atch s_hape controls ? @ p_anic< "Glass controls require seed and cap"
   control := controls + 0 * controls m_od 1
@@ -409,9 +466,29 @@ l:t_race := { scene clip environment origins directions mediumids sampleids cont
   initial := (o, unit, (n c_at 3) r_eshape 1.0, (n c_at 3) r_eshape 0.0, med, n r_eshape 1, n r_eshape 0, n r_eshape 0.0, n r_eshape 0, 0 m_od 1)
   s_ample := { bounce -> ((seed l:u_niform bounce)_ sampleids) }
   l_ight := { points normals dirs bounce -> ((((world h:l_ighting c)_ points)_ normals)_ dirs) }
-  s_tep := { state -> (((((world h:s_tep c)_ env)_ 's_ample)_ 'l_ight)_ state) }
+  s_tep := { state -> ((((((tols h:s_tep world)_ c)_ env)_ 's_ample)_ 'l_ight)_ state) }
   (no, nd, beta, result, medium, active, counts, _, clipped, _) := cap 's_tep p_ower initial
   (result, no, nd, beta, medium, active, counts, clipped)
+}
+
+## (((((((scene t_race clip)_ environment)_ origins)_ directions)_ mediumids)
+## _ sampleids)_ controls): bounded radiance-mode path diagnostics.
+## controls is Int [seed,cap], cap 0..64. Initial directions normalize.
+## Result=(radiance,origins,directions,throughput,mediumids,active,counts,
+## clipped). Active at cap marks unresolved transport; clipped marks an
+## unresolved exit inside a medium. Missing contributions remain black.
+## Checks are to relative 1e-10 (Fresnel 1e-12): double precision.
+l:t_race := { scene clip environment origins directions mediumids sampleids controls ->
+  (((((((((h:d_efaults @) h:t_raceTol scene)_ clip)_ environment)_ origins)_ directions)_ mediumids)_ sampleids)_ controls)
+}
+
+## ((((((((tolerance t_raceWithin scene)_ clip)_ environment)_ origins)
+## _ directions)_ mediumids)_ sampleids)_ controls): t_race with every
+## check to the given tolerance, a scalar in (0, 0.001]: unit vectors,
+## cosines, the Fresnel range, boundary starts, grazing hits and the
+## separation of glass bounds. Single-precision data needs about 1e-6.
+l:t_raceWithin := { tolerance scene clip environment origins directions mediumids sampleids controls ->
+  (((((((((h:t_olerance tolerance) h:t_raceTol scene)_ clip)_ environment)_ origins)_ directions)_ mediumids)_ sampleids)_ controls)
 }
 
 ## Same arguments as t_race, returning N by 3 linear radiance only.
@@ -422,25 +499,33 @@ l:r_ender := { scene clip environment origins directions mediumids sampleids con
   radiance
 }
 
+## Same arguments as t_raceWithin, returning N by 3 linear radiance only.
+l:r_enderWithin := { tolerance scene clip environment origins directions mediumids sampleids controls ->
+  (radiance, _, _, _, _, _, _, _) := ((((((((tolerance l:t_raceWithin scene)_ clip)_ environment)_ origins)_ directions)_ mediumids)_ sampleids)_ controls)
+  radiance
+}
+
 "r:" u_se< "Random"
 
 ## Cyclic, outward vertex order may rotate, but reversed winding cannot match.
-h:f_aceMatches := { face mesh ->
+## Corners agree within the geometry tolerance, relative to the face's size.
+h:f_aceMatches := { tols face mesh ->
   n := t_ally mesh
   scale := 1.0 m_ax 'm_ax r_/ r_avel a_bs face
   c_ompare := { order ->
     expected := (n c_at 3 3) r_eshape order s_elect face
-    '& r_/_2 (n c_at 9) r_eshape (a_bs mesh - expected) <= 1e-10 * scale
+    '& r_/_2 (n c_at 9) r_eshape (a_bs mesh - expected) <= (f_irst tols) * scale
   }
   (c_ompare 1 2 3) | (c_ompare 2 3 1) | c_ompare 3 1 2
 }
 
+## The area preflight behind p_reflightArea and p_reflightAreaWithin.
 ## ((scene p_reflightArea emitters)_ radiance): validated world plus E
 ## rectangles and E by 3 radiance. Each descriptor must match exactly one
 ## pair of outward opaque triangles with that material emission. Duplicate
 ## descriptors, stale transforms, wrong radiance and winding refuse.
-l:p_reflightArea := { scene emitters radiance ->
-  world := h:c_hecked scene
+h:p_reflightAreaTol := { tols scene emitters radiance ->
+  world := tols h:c_hecked scene
   ((triangles, _), (_, _, _, _, mids, _), (_, kinds, _, emission, _), _, _, _) := world
   e := sc:e_mitters emitters
   rgb := sc:e_mission radiance
@@ -451,9 +536,9 @@ l:p_reflightArea := { scene emitters radiance ->
     rect := i s_elect e
     faces := sc:r_ectangle rect
     light := i s_elect rgb
-    same := '& r_/_2 (a_bs perface - (t_ally triangles) h:b_roadcast light) <= 1e-10 * 1.0 m_ax 'm_ax r_/ light
-    first := w_here (tags = 0) & same & (1 s_elect faces) h:f_aceMatches triangles
-    second := w_here (tags = 0) & same & (2 s_elect faces) h:f_aceMatches triangles
+    same := '& r_/_2 (a_bs perface - (t_ally triangles) h:b_roadcast light) <= (f_irst tols) * 1.0 m_ax 'm_ax r_/ light
+    first := w_here (tags = 0) & same & ((tols h:f_aceMatches 1 s_elect faces)_ triangles)
+    second := w_here (tags = 0) & same & ((tols h:f_aceMatches 2 s_elect faces)_ triangles)
     n_ot (1 = t_ally first) & 1 = t_ally second ? @ p_anic< "Glass emitter must match exactly two outward opaque emissive triangles and their radiance"
     (f_irst first) c_at f_irst second
   } m_ap r_ange t_ally e
@@ -462,10 +547,25 @@ l:p_reflightArea := { scene emitters radiance ->
   (world, e, rgb)
 }
 
+## ((scene p_reflightArea emitters)_ radiance): validated world plus E
+## rectangles and E by 3 radiance, as (world, emitters, radiance). Each
+## descriptor must match exactly one pair of outward opaque triangles with
+## that material emission, corners and radiance to relative 1e-10.
+l:p_reflightArea := { scene emitters radiance ->
+  ((((h:d_efaults @) h:p_reflightAreaTol scene)_ emitters)_ radiance)
+}
+
+## (((tolerance p_reflightAreaWithin scene)_ emitters)_ radiance):
+## p_reflightArea matching corners and radiance to the relative tolerance,
+## a scalar in (0, 0.001]; for data held in single precision, about 1e-6.
+l:p_reflightAreaWithin := { tolerance scene emitters radiance ->
+  ((((h:t_olerance tolerance) h:p_reflightAreaTol scene)_ emitters)_ radiance)
+}
+
 ## Revalidate an area bundle from original arrays and world geometry.
-h:a_reaChecked := { area ->
+h:a_reaChecked := { tols area ->
   (world, emitters, radiance) := area
-  (world l:p_reflightArea emitters)_ radiance
+  (((tols h:p_reflightAreaTol world)_ emitters)_ radiance)
 }
 
 ## One uniform area sample per emitter/ray. Result is outgoing Lambertian
@@ -505,20 +605,33 @@ h:a_reaLight := { area clip points normals squares ->
   h:f_inite result
 }
 
-## ((((area a_reaLight clip)_ points)_ normals)_ squares): supplied E by N
-## by 2 unit-square samples to N by 3 unit-albedo Lambertian radiance.
-## Exposes the same estimator used by the renderer for CPU/GPU array inputs.
-l:a_reaLight := { area clip points normals squares ->
-  checked := h:a_reaChecked area
+## The validated estimator behind a_reaLight and a_reaLightWithin.
+h:a_reaLightTol := { tols area clip points normals squares ->
+  checked := tols h:a_reaChecked area
   (_, emitters, _) := checked
   c := h:c_lip clip
   p := 3 h:r_ows points
-  ns := h:u_nit normals
+  ns := tols h:u_nit normals
   n_ot (s_hape p) m_atch s_hape ns ? @ p_anic< "Glass area-light points and normals must match"
   n_ot ((t_ally emitters) c_at (t_ally p) c_at 2) m_atch s_hape squares ? @ p_anic< "Glass area samples require E by N by 2"
   uv := h:f_inite f_loat squares
   n_ot '& r_/ r_avel (uv >= 0.0) & uv <= 1.0 ? @ p_anic< "Glass area samples must lie in the unit square"
   ((((checked h:a_reaLight c)_ p)_ ns)_ uv)
+}
+
+## ((((area a_reaLight clip)_ points)_ normals)_ squares): supplied E by N
+## by 2 unit-square samples to N by 3 unit-albedo Lambertian radiance.
+## Exposes the same estimator used by the renderer for CPU/GPU array inputs.
+## Normals are unit to relative 1e-10.
+l:a_reaLight := { area clip points normals squares ->
+  ((((((h:d_efaults @) h:a_reaLightTol area)_ clip)_ points)_ normals)_ squares)
+}
+
+## (((((tolerance a_reaLightWithin area)_ clip)_ points)_ normals)_ squares):
+## a_reaLight with normals unit, and the area bundle matched, to the
+## relative tolerance, a scalar in (0, 0.001].
+l:a_reaLightWithin := { tolerance area clip points normals squares ->
+  ((((((h:t_olerance tolerance) h:a_reaLightTol area)_ clip)_ points)_ normals)_ squares)
 }
 
 ## N by 2 [pixel,sample] plus scalar interaction/dimension to N by 4
@@ -541,11 +654,9 @@ h:a_reaSamples := { seed identities interaction count ->
   (count c_at n c_at 2) r_eshape flat
 }
 
-## Same diagnostics as t_race, using an area bundle, N by 2 Int
-## [pixel,sample] identities and controls [uint32 seed,cap 0..64]. Philox
-## supplies independent counter dimensions for lobes and area-light points.
-l:t_raceArea := { area clip environment origins directions mediumids identities controls ->
-  checked := h:a_reaChecked area
+## The transport behind t_raceArea and t_raceAreaWithin: see t_raceArea.
+h:t_raceAreaTol := { tols area clip environment origins directions mediumids identities controls ->
+  checked := tols h:a_reaChecked area
   (world, emitters, _) := checked
   c := h:c_lip clip
   env := h:e_nvironment environment
@@ -556,7 +667,7 @@ l:t_raceArea := { area clip environment origins directions mediumids identities 
   unit := v:n_ormalize d
   n := t_ally o
   med := (n h:i_ds 0)_ mediumids
-  n_ot med m_atch world h:m_ediums o ? @ p_anic< "Glass supplied initial medium IDs do not match containment"
+  n_ot med m_atch ((tols h:m_ediums world)_ o) ? @ p_anic< "Glass supplied initial medium IDs do not match containment"
   n_ot (1 r_eshape 2) m_atch s_hape controls ? @ p_anic< "Glass controls require seed and cap"
   control := controls + 0 * controls m_od 1
   seed := f_irst control
@@ -571,13 +682,34 @@ l:t_raceArea := { area clip environment origins directions mediumids identities 
     point := ((((world h:l_ighting c)_ points)_ normals)_ dirs)
     point + ((((checked h:a_reaLight c)_ points)_ normals)_ uv)
   }
-  s_tep := { state -> (((((world h:s_tep c)_ env)_ 's_ample)_ 'l_ight)_ state) }
+  s_tep := { state -> ((((((tols h:s_tep world)_ c)_ env)_ 's_ample)_ 'l_ight)_ state) }
   (no, nd, beta, result, medium, active, counts, _, clipped, _) := cap 's_tep p_ower initial
   (result, no, nd, beta, medium, active, counts, clipped)
+}
+
+## Same diagnostics as t_race, using an area bundle, N by 2 Int
+## [pixel,sample] identities and controls [uint32 seed,cap 0..64]. Philox
+## supplies independent counter dimensions for lobes and area-light points.
+## Checks are to relative 1e-10 (Fresnel 1e-12): double precision.
+l:t_raceArea := { area clip environment origins directions mediumids identities controls ->
+  (((((((((h:d_efaults @) h:t_raceAreaTol area)_ clip)_ environment)_ origins)_ directions)_ mediumids)_ identities)_ controls)
+}
+
+## ((((((((tolerance t_raceAreaWithin area)_ clip)_ environment)_ origins)
+## _ directions)_ mediumids)_ identities)_ controls): t_raceArea with every
+## check to the given tolerance, a scalar in (0, 0.001], as t_raceWithin.
+l:t_raceAreaWithin := { tolerance area clip environment origins directions mediumids identities controls ->
+  (((((((((h:t_olerance tolerance) h:t_raceAreaTol area)_ clip)_ environment)_ origins)_ directions)_ mediumids)_ identities)_ controls)
 }
 
 ## Same arguments as t_raceArea, returning N by 3 linear radiance only.
 l:r_enderArea := { area clip environment origins directions mediumids identities controls ->
   (radiance, _, _, _, _, _, _, _) := (((((((area l:t_raceArea clip)_ environment)_ origins)_ directions)_ mediumids)_ identities)_ controls)
+  radiance
+}
+
+## Same arguments as t_raceAreaWithin, returning N by 3 linear radiance only.
+l:r_enderAreaWithin := { tolerance area clip environment origins directions mediumids identities controls ->
+  (radiance, _, _, _, _, _, _, _) := ((((((((tolerance l:t_raceAreaWithin area)_ clip)_ environment)_ origins)_ directions)_ mediumids)_ identities)_ controls)
   radiance
 }

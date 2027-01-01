@@ -1,0 +1,9 @@
+error[panic]: Glass interface vectors must be unit length
+  --> ../src/Glass.xtl:52:59
+   |
+52 |   n_ot '& r_/ (a_bs (v:l_ength a) - 1.0) <= f_irst tols ? @ p_anic< "Glass interface vectors must be unit length"
+   |                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-within-unit.xtl:4:2
+   |
+ 4 | ((((0.000001 gl:i_nterfaceWithin 1 r_eshape 1.0)_ 1 r_eshape 1.5)_ 1.0001 * 1 3 r_eshape 0 0 1)_ 1 3 r_eshape 0 0 -1)
+   |  ------------------------------------------------------------------------------------------------------------------- called from the program here

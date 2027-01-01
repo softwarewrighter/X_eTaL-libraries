@@ -1,7 +1,7 @@
 error[panic]: Glass needs one sample ID per ray
-   --> ../src/Glass.xtl:408:29
+   --> ../src/Glass.xtl:465:29
     |
-408 |   n_ot n = t_ally checked ? @ p_anic< "Glass needs one sample ID per ray"
+465 |   n_ot n = t_ally checked ? @ p_anic< "Glass needs one sample ID per ray"
     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-sample-count.xtl:13:2
     |

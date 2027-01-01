@@ -1,7 +1,7 @@
 error[panic]: Glass requires one radiance row per emitter
-   --> ../src/Glass.xtl:447:34
+   --> ../src/Glass.xtl:532:34
     |
-447 |   n_ot (t_ally e) = t_ally rgb ? @ p_anic< "Glass requires one radiance row per emitter"
+532 |   n_ot (t_ally e) = t_ally rgb ? @ p_anic< "Glass requires one radiance row per emitter"
     |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-rl7-area-count.xtl:7:1
     |

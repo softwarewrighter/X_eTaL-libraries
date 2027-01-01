@@ -1,7 +1,7 @@
 error[panic]: Glass environment must be nonnegative
-   --> ../src/Glass.xtl:283:33
+   --> ../src/Glass.xtl:345:33
     |
-283 |   n_ot '& r_/ r_avel e >= 0.0 ? @ p_anic< "Glass environment must be nonnegative"
+345 |   n_ot '& r_/ r_avel e >= 0.0 ? @ p_anic< "Glass environment must be nonnegative"
     |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-environment.xtl:13:2
     |

@@ -1,0 +1,9 @@
+error[panic]: Vector3 requires an N by 3 batch
+  --> ../src/Vector3.xtl:16:46
+   |
+16 |   n_ot ((t_ally p) c_at 3) m_atch s_hape p ? @ p_anic< "Vector3 requires an N by 3 batch"
+   |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  ::: panic-columns.xtl:4:1
+   |
+ 4 | v:c_olumns 3 2 r_eshape 1 3  0 0  0 4
+   | ------------------------------------- called from the program here

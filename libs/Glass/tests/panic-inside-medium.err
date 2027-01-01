@@ -1,7 +1,7 @@
 error[panic]: Glass supplied initial medium IDs do not match containment
-   --> ../src/Glass.xtl:401:28
+   --> ../src/Glass.xtl:458:28
     |
-401 |   n_ot med m_atch actual ? @ p_anic< "Glass supplied initial medium IDs do not match containment"
+458 |   n_ot med m_atch actual ? @ p_anic< "Glass supplied initial medium IDs do not match containment"
     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
    ::: panic-inside-medium.xtl:13:2
     |

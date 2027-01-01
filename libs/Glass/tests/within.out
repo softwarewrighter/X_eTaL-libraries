@@ -1,0 +1,8 @@
+ok: single-precision unit vectors pass at 1e-6
+ok: their Fresnel term is .04 to single precision
+ok: their Snell sine is 1/3 to single precision
+ok: at 1e-10 Within is i_nterface
+ok: double-precision rays trace the same at 1e-6
+ok: r_enderWithin is the radiance of t_raceWithin
+ok: m_ediumsWithin names the medium of each origin
+7 checks, all passed

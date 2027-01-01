@@ -21,3 +21,9 @@ RayTrace's original opaque one-reflection renderer remains available.
 Counter-sampled area transport uses Random's Philox identities and matches
 sampled rectangles to visible emissive triangles. The
 [film/lens/area demo](demos/example.xtl) combines these arrays in X_eTaL.
+
+Points and directions are N by 3, one row a point (Vector3's layout;
+`v:r_ows` converts 3 by N column points); angles are radians. The plain
+functions check to double-precision tolerances. For data computed in
+single precision (a GPU without 64-bit floats) use the `Within` forms,
+such as `gl:t_raceWithin`, which take the tolerance as a first argument.
