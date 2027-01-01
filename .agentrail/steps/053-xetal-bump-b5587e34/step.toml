@@ -1,0 +1,8 @@
+number = 53
+slug = "xetal-bump-b5587e34"
+status = "pending"
+description = "User request 2026-12-31 (for evolving-game): move XETAL_COMMIT from d1360677 ..."
+role = "production"
+context_files = []
+created_at = "2026-12-31T17:42:54"
+commits = []

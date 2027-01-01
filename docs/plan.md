@@ -1384,6 +1384,21 @@ The complete desktop/mobile browser check passed, including Run/Reset
 and reference persistence. These are local measurements, not a device
 performance guarantee.
 
+### X_eTaL pin moved to b5587e3 (2026-12-31, the user)
+
+XETAL_COMMIT moved from d136067 (2026-12-30) to b5587e3 (2026-12-31,
+X_eTaL main), 6 commits: data paths are found beside the program
+(evolving-game's ask EG5, D265), `[]ENV` the environment as a system
+value (QD11, D266), and `XETAL_INCLUDE` search roots for includes
+(MC25, D267). The user asked for the re-pin to check this repository
+at the ref evolving-game is moving to; the `round_` refusal
+evolving-game saw came from its older pin (c7e812e5) of this
+repository, and no `round_` name remains here. Nothing needed a code
+change: every value, error, expansion, drawn and type baseline of the
+33 libraries passed unchanged, nothing was re-blessed, and
+site/Cargo.lock did not move. None of this repository's asks landed
+in the six commits.
+
 ### X_eTaL pin moved to d136067 (2026-12-30, the user)
 
 XETAL_COMMIT moved from 23c71ea (2026-12-28) to d136067 (2026-12-30,
