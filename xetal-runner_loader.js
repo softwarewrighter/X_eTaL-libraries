@@ -1,0 +1,1 @@
+importScripts("./xetal-runner.js");wasm_bindgen({ module_or_path: "./xetal-runner_bg.wasm" });

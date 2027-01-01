@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X_eTaL libraries</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  
+<script type="module">
+import init, * as bindings from '/X_eTaL-libraries/xetal-libraries-site-ae58bb699b414c0b.js';
+
+window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: '/X_eTaL-libraries/xetal-libraries-site-e3ad2212ab5f3d09_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  <!-- Programs run in X_eTaL's runner, a Web Worker, so a long run never freezes the page. -->
+  
+  
+  
+  <link rel="stylesheet" href="/X_eTaL-libraries/style-81787e4614769372.css" integrity="sha384-SUDVf1g5jFdTcPIZhuI77r/vD0XSHoeZyoNbO10IyPOS6lZf8aiob3zy3HRJ1euX"/>
+  <!-- JuliaMono (style.css) and KaTeX, both from jsDelivr, nothing redistributed here. -->
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/cormullion/juliamono@v0.63.2/webfonts/JuliaMono-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.css" integrity="sha384-rdqqrpVNEfmY6hsVFS50HU5L84tWeMdr4XpF+TJPvLR6e8YxPgRyDzzpawPHMQE6" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.js" integrity="sha384-oeXTyN/gxEn/v98/oDFW+7XVfZrp59R6Tporzsg2uNs9g+G9Xel/Afxdamc4Mags" crossorigin="anonymous"></script>
+<link rel="modulepreload" href="/X_eTaL-libraries/xetal-libraries-site-ae58bb699b414c0b.js" crossorigin="anonymous" integrity="sha384-tWSvYu/SRQY0RBBPl0we6tQyQ2B7fkxYal9LaMSX8cB7KfEIf/B9D/jKNViGPyO7"><link rel="preload" href="/X_eTaL-libraries/xetal-libraries-site-e3ad2212ab5f3d09_bg.wasm" crossorigin="anonymous" integrity="sha384-o8T8ou5yeWC40/cVLZknemNuzXkLpmhT8y/FcYoLs33VedpJhS6GN84VTTp/VdR/" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>

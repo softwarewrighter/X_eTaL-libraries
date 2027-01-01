@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>libs/Bqn/src/Bqn.xtlm - X_eTaL doc</title>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script defer src="search-index.js"></script>
+<script defer src="search.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.10/dist/katex.min.js" crossorigin="anonymous"></script>
+<script>document.addEventListener('DOMContentLoaded', function () {
+if (typeof katex === 'undefined') return;
+document.querySelectorAll('.c-notation').forEach(function (el) {
+var tex = el.textContent; if (!tex) return;
+try { katex.render(tex, el, { throwOnError: false }); } catch (e) { el.textContent = tex; }
+});
+});</script>
+</head>
+<body>
+<nav class="side">
+<a class="home" href="index.html">X_eTaL doc</a>
+<input id="search" type="search" autocomplete="off" placeholder="Search: a name, or a type" title="A name (mean finds m_ean), or a type: Num a =&gt; a -&gt; a -&gt; a finds +, m_ax ...">
+<h2>Files</h2>
+<h3>libs/Args/demos/</h3>
+<ul>
+<li><a href="libs-Args-demos-command-line.xtl.html">command-line.xtl</a></li>
+<li><a href="libs-Args-demos-head.xtl.html">head.xtl</a></li>
+</ul>
+<h3>libs/Args/src/</h3>
+<ul>
+<li><a href="libs-Args-src-Args.xtl.html">Args.xtl</a></li>
+</ul>
+<h3>libs/Bits/demos/</h3>
+<ul>
+<li><a href="libs-Bits-demos-nim.xtl.html">nim.xtl</a></li>
+<li><a href="libs-Bits-demos-record.xtl.html">record.xtl</a></li>
+</ul>
+<h3>libs/Bits/src/</h3>
+<ul>
+<li><a href="libs-Bits-src-Bits.xtl.html">Bits.xtl</a></li>
+<li><a href="libs-Bits-src-Bits.xtlm.html">Bits.xtlm</a></li>
+</ul>
+<h3>libs/Bqn/demos/</h3>
+<ul>
+<li><a href="libs-Bqn-demos-example.xtl.html">example.xtl</a></li>
+</ul>
+<h3>libs/Bqn/src/</h3>
+<ul>
+<li><a href="libs-Bqn-src-Bqn.xtlm.html">Bqn.xtlm</a></li>
+</ul>
+<h3>libs/Check/demos/</h3>
+<ul>
+<li><a href="libs-Check-demos-grading.xtl.html">grading.xtl</a></li>
+<li><a href="libs-Check-demos-table.xtl.html">table.xtl</a></li>
+</ul>
+<h3>libs/Check/src/</h3>
+<ul>
+<li><a href="libs-Check-src-Check.xtl.html">Check.xtl</a></li>
+<li><a href="libs-Check-src-Check.xtlm.html">Check.xtlm</a></li>
+</ul>
+<h3>libs/Combinatorics/demos/</h3>
+<ul>
+<li><a href="libs-Combinatorics-demos-lottery.xtl.html">lottery.xtl</a></li>
+</ul>
+<h3>libs/Combinatorics/src/</h3>
+<ul>
+<li><a href="libs-Combinatorics-src-Combinatorics.xtl.html">Combinatorics.xtl</a></li>
+</ul>
+<h3>libs/Csv/demos/</h3>
+<ul>
+<li><a href="libs-Csv-demos-cities.xtl.html">cities.xtl</a></li>
+<li><a href="libs-Csv-demos-schema.xtl.html">schema.xtl</a></li>
+</ul>
+<h3>libs/Csv/src/</h3>
+<ul>
+<li><a href="libs-Csv-src-Csv.xtl.html">Csv.xtl</a></li>
+<li><a href="libs-Csv-src-Csv.xtlm.html">Csv.xtlm</a></li>
+</ul>
+<h3>libs/Dates/demos/</h3>
+<ul>
+<li><a href="libs-Dates-demos-calendar.xtl.html">calendar.xtl</a></li>
+<li><a href="libs-Dates-demos-literals.xtl.html">literals.xtl</a></li>
+</ul>
+<h3>libs/Dates/src/</h3>
+<ul>
+<li><a href="libs-Dates-src-Dates.xtl.html">Dates.xtl</a></li>
+<li><a href="libs-Dates-src-Dates.xtlm.html">Dates.xtlm</a></li>
+</ul>
+<h3>libs/Eigencube/demos/</h3>
+<ul>
+<li><a href="libs-Eigencube-demos-solve.xtl.html">solve.xtl</a></li>
+</ul>
+<h3>libs/Eigencube/src/</h3>
+<ul>
+<li><a href="libs-Eigencube-src-Eigencube.xtl.html">Eigencube.xtl</a></li>
+</ul>
+<h3>libs/Equations/demos/</h3>
+<ul>
+<li><a href="libs-Equations-demos-catalog.xtl.html">catalog.xtl</a></li>
+<li><a href="libs-Equations-demos-cnn.xtl.html">cnn.xtl</a></li>
+<li><a href="libs-Equations-demos-convolution.xtl.html">convolution.xtl</a></li>
+<li><a href="libs-Equations-demos-integrals.xtl.html">integrals.xtl</a></li>
+<li><a href="libs-Equations-demos-symbols.xtl.html">symbols.xtl</a></li>
+</ul>
+<h3>libs/Equations/src/</h3>
+<ul>
+<li><a href="libs-Equations-src-Equations.xtl.html">Equations.xtl</a></li>
+<li><a href="libs-Equations-src-Equations.xtlm.html">Equations.xtlm</a></li>
+</ul>
+<h3>libs/Extrusion/demos/</h3>
+<ul>
+<li><a href="libs-Extrusion-demos-logo.xtl.html">logo.xtl</a></li>
+</ul>
+<h3>libs/Extrusion/src/</h3>
+<ul>
+<li><a href="libs-Extrusion-src-Extrusion.xtl.html">Extrusion.xtl</a></li>
+<li><a href="libs-Extrusion-src-Extrusion.xtlm.html">Extrusion.xtlm</a></li>
+</ul>
+<h3>libs/Format/demos/</h3>
+<ul>
+<li><a href="libs-Format-demos-invoice.xtl.html">invoice.xtl</a></li>
+</ul>
+<h3>libs/Format/src/</h3>
+<ul>
+<li><a href="libs-Format-src-Format.xtl.html">Format.xtl</a></li>
+</ul>
+<h3>libs/Geometry/demos/</h3>
+<ul>
+<li><a href="libs-Geometry-demos-hull.xtl.html">hull.xtl</a></li>
+</ul>
+<h3>libs/Geometry/src/</h3>
+<ul>
+<li><a href="libs-Geometry-src-Geometry.xtl.html">Geometry.xtl</a></li>
+</ul>
+<h3>libs/Glass/demos/</h3>
+<ul>
+<li><a href="libs-Glass-demos-cap-convergence.xtl.html">cap-convergence.xtl</a></li>
+<li><a href="libs-Glass-demos-example.xtl.html">example.xtl</a></li>
+</ul>
+<h3>libs/Glass/src/</h3>
+<ul>
+<li><a href="libs-Glass-src-Glass.xtl.html">Glass.xtl</a></li>
+</ul>
+<h3>libs/Graphs/demos/</h3>
+<ul>
+<li><a href="libs-Graphs-demos-stations.xtl.html">stations.xtl</a></li>
+<li><a href="libs-Graphs-demos-subway.xtl.html">subway.xtl</a></li>
+</ul>
+<h3>libs/Graphs/src/</h3>
+<ul>
+<li><a href="libs-Graphs-src-Graphs.xtl.html">Graphs.xtl</a></li>
+<li><a href="libs-Graphs-src-Graphs.xtlm.html">Graphs.xtlm</a></li>
+</ul>
+<h3>libs/Grouping/demos/</h3>
+<ul>
+<li><a href="libs-Grouping-demos-sales.xtl.html">sales.xtl</a></li>
+</ul>
+<h3>libs/Grouping/src/</h3>
+<ul>
+<li><a href="libs-Grouping-src-Grouping.xtl.html">Grouping.xtl</a></li>
+</ul>
+<h3>libs/Lens/demos/</h3>
+<ul>
+<li><a href="libs-Lens-demos-order.xtl.html">order.xtl</a></li>
+</ul>
+<h3>libs/Lens/src/</h3>
+<ul>
+<li><a href="libs-Lens-src-Lens.xtl.html">Lens.xtl</a></li>
+</ul>
+<h3>libs/Lists/demos/</h3>
+<ul>
+<li><a href="libs-Lists-demos-temperatures.xtl.html">temperatures.xtl</a></li>
+</ul>
+<h3>libs/Lists/src/</h3>
+<ul>
+<li><a href="libs-Lists-src-Lists.xtl.html">Lists.xtl</a></li>
+</ul>
+<h3>libs/Matrix/demos/</h3>
+<ul>
+<li><a href="libs-Matrix-demos-line-fit.xtl.html">line-fit.xtl</a></li>
+<li><a href="libs-Matrix-demos-low-rank-update.xtl.html">low-rank-update.xtl</a></li>
+</ul>
+<h3>libs/Matrix/src/</h3>
+<ul>
+<li><a href="libs-Matrix-src-Matrix.xtl.html">Matrix.xtl</a></li>
+</ul>
+<h3>libs/Numbers/demos/</h3>
+<ul>
+<li><a href="libs-Numbers-demos-primes.xtl.html">primes.xtl</a></li>
+</ul>
+<h3>libs/Numbers/src/</h3>
+<ul>
+<li><a href="libs-Numbers-src-Numbers.xtl.html">Numbers.xtl</a></li>
+</ul>
+<h3>libs/Parsing/demos/</h3>
+<ul>
+<li><a href="libs-Parsing-demos-before-after.xtl.html">before-after.xtl</a></li>
+<li><a href="libs-Parsing-demos-pieces.xtl.html">pieces.xtl</a></li>
+</ul>
+<h3>libs/Parsing/src/</h3>
+<ul>
+<li><a href="libs-Parsing-src-Parsing.xtl.html">Parsing.xtl</a></li>
+</ul>
+<h3>libs/Plot/demos/</h3>
+<ul>
+<li><a href="libs-Plot-demos-functions.xtl.html">functions.xtl</a></li>
+<li><a href="libs-Plot-demos-weather.xtl.html">weather.xtl</a></li>
+</ul>
+<h3>libs/Plot/src/</h3>
+<ul>
+<li><a href="libs-Plot-src-Plot.xtl.html">Plot.xtl</a></li>
+</ul>
+<h3>libs/Polynomials/demos/</h3>
+<ul>
+<li><a href="libs-Polynomials-demos-curve.xtl.html">curve.xtl</a></li>
+<li><a href="libs-Polynomials-demos-notation.xtl.html">notation.xtl</a></li>
+</ul>
+<h3>libs/Polynomials/src/</h3>
+<ul>
+<li><a href="libs-Polynomials-src-Polynomials.xtl.html">Polynomials.xtl</a></li>
+<li><a href="libs-Polynomials-src-Polynomials.xtlm.html">Polynomials.xtlm</a></li>
+</ul>
+<h3>libs/Random/demos/</h3>
+<ul>
+<li><a href="libs-Random-demos-dice.xtl.html">dice.xtl</a></li>
+<li><a href="libs-Random-demos-keyed.xtl.html">keyed.xtl</a></li>
+</ul>
+<h3>libs/Random/src/</h3>
+<ul>
+<li><a href="libs-Random-src-Random.xtl.html">Random.xtl</a></li>
+</ul>
+<h3>libs/Ranges/demos/</h3>
+<ul>
+<li><a href="libs-Ranges-demos-sampled.xtl.html">sampled.xtl</a></li>
+</ul>
+<h3>libs/Ranges/src/</h3>
+<ul>
+<li><a href="libs-Ranges-src-Ranges.xtlm.html">Ranges.xtlm</a></li>
+</ul>
+<h3>libs/RayTrace/demos/</h3>
+<ul>
+<li><a href="libs-RayTrace-demos-diagnostic.xtl.html">diagnostic.xtl</a></li>
+<li><a href="libs-RayTrace-demos-sphere.xtl.html">sphere.xtl</a></li>
+</ul>
+<h3>libs/RayTrace/src/</h3>
+<ul>
+<li><a href="libs-RayTrace-src-RayTrace.xtl.html">RayTrace.xtl</a></li>
+</ul>
+<h3>libs/Scene/demos/</h3>
+<ul>
+<li><a href="libs-Scene-demos-logo.xtl.html">logo.xtl</a></li>
+<li><a href="libs-Scene-demos-solids.xtl.html">solids.xtl</a></li>
+</ul>
+<h3>libs/Scene/src/</h3>
+<ul>
+<li><a href="libs-Scene-src-Scene.xtl.html">Scene.xtl</a></li>
+<li><a href="libs-Scene-src-Scene.xtlm.html">Scene.xtlm</a></li>
+</ul>
+<h3>libs/Search/demos/</h3>
+<ul>
+<li><a href="libs-Search-demos-exam.xtl.html">exam.xtl</a></li>
+</ul>
+<h3>libs/Search/src/</h3>
+<ul>
+<li><a href="libs-Search-src-Search.xtl.html">Search.xtl</a></li>
+</ul>
+<h3>libs/Sets/demos/</h3>
+<ul>
+<li><a href="libs-Sets-demos-clubs.xtl.html">clubs.xtl</a></li>
+</ul>
+<h3>libs/Sets/src/</h3>
+<ul>
+<li><a href="libs-Sets-src-Sets.xtl.html">Sets.xtl</a></li>
+</ul>
+<h3>libs/Statistics/demos/</h3>
+<ul>
+<li><a href="libs-Statistics-demos-heights.xtl.html">heights.xtl</a></li>
+</ul>
+<h3>libs/Statistics/src/</h3>
+<ul>
+<li><a href="libs-Statistics-src-Statistics.xtl.html">Statistics.xtl</a></li>
+</ul>
+<h3>libs/Strings/demos/</h3>
+<ul>
+<li><a href="libs-Strings-demos-morse.xtl.html">morse.xtl</a></li>
+<li><a href="libs-Strings-demos-word-count.xtl.html">word-count.xtl</a></li>
+</ul>
+<h3>libs/Strings/src/</h3>
+<ul>
+<li><a href="libs-Strings-src-Strings.xtl.html">Strings.xtl</a></li>
+</ul>
+<h3>libs/Tags/demos/</h3>
+<ul>
+<li><a href="libs-Tags-demos-scores.xtl.html">scores.xtl</a></li>
+<li><a href="libs-Tags-demos-turtle.xtl.html">turtle.xtl</a></li>
+</ul>
+<h3>libs/Tags/src/</h3>
+<ul>
+<li><a href="libs-Tags-src-Tags.xtlm.html">Tags.xtlm</a></li>
+</ul>
+<h3>libs/Trig/demos/</h3>
+<ul>
+<li><a href="libs-Trig-demos-angles.xtl.html">angles.xtl</a></li>
+<li><a href="libs-Trig-demos-catenary.xtl.html">catenary.xtl</a></li>
+</ul>
+<h3>libs/Trig/src/</h3>
+<ul>
+<li><a href="libs-Trig-src-Trig.xtl.html">Trig.xtl</a></li>
+</ul>
+<h3>libs/Vector3/demos/</h3>
+<ul>
+<li><a href="libs-Vector3-demos-pivot.xtl.html">pivot.xtl</a></li>
+</ul>
+<h3>libs/Vector3/src/</h3>
+<ul>
+<li><a href="libs-Vector3-src-Vector3.xtl.html">Vector3.xtl</a></li>
+</ul>
+<h3>std/</h3>
+<ul>
+<li><a href="std-Stats.xtl.html">Stats.xtl</a></li>
+<li><a href="std-Svg.xtl.html">Svg.xtl</a></li>
+<li><a href="std-System.xtlm.html">System.xtlm</a></li>
+</ul>
+<ul>
+<li><a href="builtins.html">built-ins</a></li>
+</ul>
+<h2>On this page</h2>
+<ul>
+<li><a href="#section-1">Characters</a></li>
+<li class="item"><a href="#lowers">lowers</a></li>
+<li class="item"><a href="#letters">letters</a></li>
+<li class="item"><a href="#word">word</a></li>
+<li class="item"><a href="#functions">functions</a></li>
+<li class="item"><a href="#modifiers1">modifiers1</a></li>
+<li class="item"><a href="#modifiers2">modifiers2</a></li>
+<li class="item"><a href="#brackets">brackets</a></li>
+<li class="item"><a href="#separators">separators</a></li>
+<li class="item"><a href="#unread">unread</a></li>
+<li class="item"><a href="#strand">strand</a></li>
+<li><a href="#section-2">Templates</a></li>
+<li class="item"><a href="#left">left</a></li>
+<li class="item"><a href="#right">right</a></li>
+<li class="item"><a href="#h.f_ill"><span class="c-libfunc">ʰf̲ill</span></a></li>
+<li class="item"><a href="#monadic">monadic</a></li>
+<li class="item"><a href="#monadicCode">monadicCode</a></li>
+<li class="item"><a href="#dyadic">dyadic</a></li>
+<li class="item"><a href="#dyadicCode">dyadicCode</a></li>
+<li><a href="#section-3">Reading the text into tokens</a></li>
+<li class="item"><a href="#h.p_ick"><span class="c-libfunc">ʰp̲ick</span></a></li>
+<li class="item"><a href="#h.r_efuse"><span class="c-libfunc">ʰr̲efuse</span></a></li>
+<li class="item"><a href="#h.r_equire"><span class="c-libfunc">ʰr̲equire</span></a></li>
+<li class="item"><a href="#h.l_ength"><span class="c-libfunc">ʰl̲ength</span></a></li>
+<li class="item"><a href="#h.s_tringLength"><span class="c-libfunc">ʰs̲tringLength</span></a></li>
+<li class="item"><a href="#h.c_harLength"><span class="c-libfunc">ʰc̲harLength</span></a></li>
+<li class="item"><a href="#h.l_ex"><span class="c-libfunc">ʰl̲ex</span></a></li>
+<li><a href="#section-4">The kinds of tokens</a></li>
+<li class="item"><a href="#h.o_ne-3f"><span class="c-libfunc">ʰo̲ne?</span></a></li>
+<li class="item"><a href="#h.n_umber-3f"><span class="c-libfunc">ʰn̲umber?</span></a></li>
+<li class="item"><a href="#h.n_umeral"><span class="c-libfunc">ʰn̲umeral</span></a></li>
+<li class="item"><a href="#h.n_ame-3f"><span class="c-libfunc">ʰn̲ame?</span></a></li>
+<li class="item"><a href="#h.s_tring"><span class="c-libfunc">ʰs̲tring</span></a></li>
+<li><a href="#section-5">Functions as templates</a></li>
+<li class="item"><a href="#sep">sep</a></li>
+<li class="item"><a href="#missing">missing</a></li>
+<li class="item"><a href="#h.m_issing-3f"><span class="c-libfunc">ʰm̲issing?</span></a></li>
+<li class="item"><a href="#h.f_unction"><span class="c-libfunc">ʰf̲unction</span></a></li>
+<li class="item"><a href="#h.m_on"><span class="c-libfunc">ʰm̲on</span></a></li>
+<li class="item"><a href="#h.d_y"><span class="c-libfunc">ʰd̲y</span></a></li>
+<li class="item"><a href="#h.w_rap"><span class="c-libfunc">ʰw̲rap</span></a></li>
+<li class="item"><a href="#h.p_rimitive"><span class="c-libfunc">ʰp̲rimitive</span></a></li>
+<li class="item"><a href="#h.o_perand"><span class="c-libfunc">ʰo̲perand</span></a></li>
+<li><a href="#section-6">Modifiers</a></li>
+<li class="item"><a href="#h.m_od1"><span class="c-libfunc">ʰm̲od1</span></a></li>
+<li class="item"><a href="#h.s_can"><span class="c-libfunc">ʰs̲can</span></a></li>
+<li class="item"><a href="#h.m_od2"><span class="c-libfunc">ʰm̲od2</span></a></li>
+<li class="item"><a href="#h.m_ods"><span class="c-libfunc">ʰm̲ods</span></a></li>
+<li><a href="#section-7">Parsing</a></li>
+<li class="item"><a href="#h.k_ind"><span class="c-libfunc">ʰk̲ind</span></a></li>
+<li class="item"><a href="#h.c_ode"><span class="c-libfunc">ʰc̲ode</span></a></li>
+<li class="item"><a href="#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a></li>
+<li class="item"><a href="#h.n_umeric-3f"><span class="c-libfunc">ʰn̲umeric?</span></a></li>
+<li class="item"><a href="#h.l_iteral-3f"><span class="c-libfunc">ʰl̲iteral?</span></a></li>
+<li class="item"><a href="#h.l_ist"><span class="c-libfunc">ʰl̲ist</span></a></li>
+<li class="item"><a href="#h.a_tom"><span class="c-libfunc">ʰa̲tom</span></a></li>
+<li class="item"><a href="#h.g_roup"><span class="c-libfunc">ʰg̲roup</span></a></li>
+<li class="item"><a href="#h.p_aren"><span class="c-libfunc">ʰp̲aren</span></a></li>
+<li class="item"><a href="#h.b_lock"><span class="c-libfunc">ʰb̲lock</span></a></li>
+<li class="item"><a href="#h.i_tems"><span class="c-libfunc">ʰi̲tems</span></a></li>
+<li class="item"><a href="#h.v_alue"><span class="c-libfunc">ʰv̲alue</span></a></li>
+<li class="item"><a href="#h.d_epth"><span class="c-libfunc">ʰd̲epth</span></a></li>
+<li class="item"><a href="#h.s_trands"><span class="c-libfunc">ʰs̲trands</span></a></li>
+<li class="item"><a href="#h.t_ie"><span class="c-libfunc">ʰt̲ie</span></a></li>
+<li class="item"><a href="#h.u_se"><span class="c-libfunc">ʰu̲se</span></a></li>
+<li class="item"><a href="#h.a_pply"><span class="c-libfunc">ʰa̲pply</span></a></li>
+<li class="item"><a href="#h.t_rain"><span class="c-libfunc">ʰt̲rain</span></a></li>
+<li class="item"><a href="#h.e_xpr"><span class="c-libfunc">ʰe̲xpr</span></a></li>
+<li class="item"><a href="#h.t_ranslate"><span class="c-libfunc">ʰt̲ranslate</span></a></li>
+<li><a href="#section-8">The macros</a></li>
+<li class="item"><a href="#m.b_qn-3c"><span class="c-macro">ᵐb̲qn&lt;</span></a></li>
+<li class="item"><a href="#m.d_ef-3c"><span class="c-macro">ᵐd̲ef&lt;</span></a></li>
+</ul>
+</nav>
+<main>
+<button class="theme" title="Light or dark">theme</button>
+<section id="results"></section>
+<h1><span class="kind">macro library</span>libs/Bqn/src/Bqn.xtlm</h1>
+<div class="doc">
+<p>Bqn: macros only -- b_qn&lt; and d_ef&lt;, BQN notation read when the
+program is compiled and written as the X_eTaL it means.
+Imported under one alias: &quot;bqn:&quot; u_se&lt; &quot;Bqn&quot;.
+A macro is a function from the source text written left and right of
+its call to the source that replaces the call, run before the program
+is compiled (X_eTaL MC10). Names with m: are macros; those under h: are
+private to this file. BQN is read from a string, since source outside
+strings is ASCII (X_eTaL I1); names in the text are the program's own
+X_eTaL values. What is not read is refused by name, never guessed.</p>
+</div>
+<p class="meta"><a href="libs-Bqn-src-Bqn.xtlm.src.html">source</a> &middot; imports <code><span class="c-error">t:</span></code> <a href="libs-Strings-src-Strings.xtl.html">libs/Strings/src/Strings.xtl</a>; <code><span class="c-error">pa:</span></code> <a href="libs-Parsing-src-Parsing.xtl.html">libs/Parsing/src/Parsing.xtl</a></p>
+<h2 class="section" id="section-1">Characters</h2>
+<div class="item" id="lowers">
+<h3><a href="#lowers">lowers</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L17">line 17</a></div>
+<div class="doc">
+<p>Letters, digits and what else a name or a number is made of.</p>
+</div>
+<pre class="code">lowers ← <span class="c-string">&quot;abcdefghijklmnopqrstuvwxyz&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#letters">letters</a></div>
+</div>
+<div class="item" id="letters">
+<h3><a href="#letters">letters</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L18">line 18</a></div>
+<pre class="code">letters ← <a href="libs-Bqn-src-Bqn.xtlm.html#lowers">lowers</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dA" class="c-builtin">⎕A</a></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#word">word</a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.n_ame-3f"><span class="c-libfunc">ʰn̲ame?</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#m.d_ef-3c"><span class="c-macro">ᵐd̲ef&lt;</span></a></div>
+</div>
+<div class="item" id="word">
+<h3><a href="#word">word</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L19">line 19</a></div>
+<pre class="code">word ← <a href="libs-Bqn-src-Bqn.xtlm.html#letters">letters</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dD" class="c-builtin">⎕D</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;_:¯.π&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ength"><span class="c-libfunc">ʰl̲ength</span></a></div>
+</div>
+<div class="item" id="functions">
+<h3><a href="#functions">functions</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L23">line 23</a></div>
+<div class="doc">
+<p>The primitive functions read, each written as its X_eTaL; the
+modifiers and the rest of BQN's own characters, refused by name.</p>
+</div>
+<pre class="code">functions ← <span class="c-string">&quot;+-×÷⋆√⌊⌈|¬∧∨&lt;&gt;≠=≤≥≡≢⊣⊢⥊∾↑↓↕⌽⍉/⍋⍒⊏⊑⊐∊⍷&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a></div>
+</div>
+<div class="item" id="modifiers1">
+<h3><a href="#modifiers1">modifiers1</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L24">line 24</a></div>
+<pre class="code">modifiers1 ← <span class="c-string">&quot;˙˜˘¨⌜⁼´˝`&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a></div>
+</div>
+<div class="item" id="modifiers2">
+<h3><a href="#modifiers2">modifiers2</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L25">line 25</a></div>
+<pre class="code">modifiers2 ← <span class="c-string">&quot;∘○⊸⟜⌾⊘◶⎉⚇⍟⎊&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a></div>
+</div>
+<div class="item" id="brackets">
+<h3><a href="#brackets">brackets</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L26">line 26</a></div>
+<pre class="code">brackets ← <span class="c-string">&quot;()⟨⟩{}&quot;</span></pre>
+</div>
+<div class="item" id="separators">
+<h3><a href="#separators">separators</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L27">line 27</a></div>
+<pre class="code">separators ← <span class="c-string">&quot;,⋄&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.i_tems"><span class="c-libfunc">ʰi̲tems</span></a></div>
+</div>
+<div class="item" id="unread">
+<h3><a href="#unread">unread</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L28">line 28</a></div>
+<pre class="code">unread ← <span class="c-string">&quot;⋈≍«»⊔⊒!𝕗𝕘𝕤𝕎𝕏𝔽𝔾𝕊←⇐↩·@•[]∞&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a></div>
+</div>
+<div class="item" id="strand">
+<h3><a href="#strand">strand</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L29">line 29</a></div>
+<pre class="code">strand ← <span class="c-string">&quot;‿&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a></div>
+</div>
+<h2 class="section" id="section-2">Templates</h2>
+<div class="item" id="left">
+<h3><a href="#left">left</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L35">line 35</a></div>
+<div class="doc">
+<p>A template's places for the left argument (⍺) and the right (⍵):
+the template with each written in.</p>
+</div>
+<pre class="code">left ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;⍺&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill"><span class="c-libfunc">ʰf̲ill</span></a></div>
+</div>
+<div class="item" id="right">
+<h3><a href="#right">right</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L36">line 36</a></div>
+<pre class="code">right ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;⍵&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill"><span class="c-libfunc">ʰf̲ill</span></a></div>
+</div>
+<div class="item" id="h.f_ill">
+<h3><a href="#h.f_ill"><span class="c-libfunc">ʰf̲ill</span></a> <span class="type">: (Char, Char) -&gt; Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L37">line 37</a></div>
+<pre class="code"><span class="c-libfunc">ʰf̲ill</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>w, x<span class="c-depth1">)</span> tpl → <a href="builtins.html#e_nlist" class="c-builtin">e̲nlist</a> <span class="c-quote">'</span><span class="c-depth1">{</span> ch → ch <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="libs-Bqn-src-Bqn.xtlm.html#left">left</a> ? w◆ ch <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="libs-Bqn-src-Bqn.xtlm.html#right">right</a> ? x◆ <span class="c-number">1</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> ch <span class="c-depth1">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> tpl <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od1"><span class="c-libfunc">ʰm̲od1</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.s_can"><span class="c-libfunc">ʰs̲can</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od2"><span class="c-libfunc">ʰm̲od2</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.a_pply"><span class="c-libfunc">ʰa̲pply</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_rain"><span class="c-libfunc">ʰt̲rain</span></a></div>
+</div>
+<div class="item" id="monadic">
+<h3><a href="#monadic">monadic</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L40">line 40</a></div>
+<div class="doc">
+<p>One argument: BQN's glyph and its X_eTaL, from 0 as BQN counts.</p>
+</div>
+<pre class="code">monadic ← <span class="c-string">&quot;+-×÷⋆√⌊⌈|¬≠≢⥊↕⌽⍋⍒∧∨/⊑⍷⊢⊣&lt;⍉⊏∊⊐↑↓∾&gt;&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_rimitive"><span class="c-libfunc">ʰp̲rimitive</span></a></div>
+</div>
+<div class="item" id="monadicCode">
+<h3><a href="#monadicCode">monadicCode</a> <span class="type">: Box Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L41">line 41</a></div>
+<pre class="code">monadicCode ← <span class="c-string">&quot;(⍵)&quot;</span> <span class="c-string">&quot;(n_eg ⍵)&quot;</span> <span class="c-string">&quot;({ v -&gt; (v &gt; 0) - v &lt; 0 } ⍵)&quot;</span> <span class="c-string">&quot;(1.0 / ⍵)&quot;</span> <span class="c-string">&quot;(e_xp ⍵)&quot;</span> <span class="c-string">&quot;(s_qrt ⍵)&quot;</span> <span class="c-string">&quot;(f_loor ⍵)&quot;</span> <span class="c-string">&quot;(c_eiling ⍵)&quot;</span> <span class="c-string">&quot;(a_bs ⍵)&quot;</span> <span class="c-string">&quot;(1 - ⍵)&quot;</span> <span class="c-string">&quot;(t_ally ⍵)&quot;</span> <span class="c-string">&quot;(s_hape ⍵)&quot;</span> <span class="c-string">&quot;(r_avel ⍵)&quot;</span> <span class="c-string">&quot;((r_ange ⍵) - 1)&quot;</span> <span class="c-string">&quot;(r_ev ⍵)&quot;</span> <span class="c-string">&quot;((g_rade ⍵) - 1)&quot;</span> <span class="c-string">&quot;((g_rade n_eg ⍵) - 1)&quot;</span> <span class="c-string">&quot;(s_ort ⍵)&quot;</span> <span class="c-string">&quot;(r_ev s_ort ⍵)&quot;</span> <span class="c-string">&quot;({ v -&gt; v r_eplicate (r_ange t_ally v) - 1 } ⍵)&quot;</span> <span class="c-string">&quot;(f_irst r_avel ⍵)&quot;</span> <span class="c-string">&quot;(u_nique ⍵)&quot;</span> <span class="c-string">&quot;(⍵)&quot;</span> <span class="c-string">&quot;(⍵)&quot;</span> <span class="c-string">&quot;(e_nclose ⍵)&quot;</span> <span class="c-string">&quot;({ v -&gt; 2 &lt; r_ankOf v ? @ p_anic&lt; \&quot;bqn: transpose of rank 3 or more is not read\&quot;; o_\\ v } ⍵)&quot;</span> <span class="c-string">&quot;(1 s_elect ⍵)&quot;</span> <span class="c-string">&quot;({ v -&gt; (v i_ndexOf v) = r_ange t_ally v } ⍵)&quot;</span> <span class="c-string">&quot;({ v -&gt; ((u_nique v) i_ndexOf v) - 1 } ⍵)&quot;</span> <span class="c-string">&quot;({ v -&gt; '{ k -&gt; k t_ake v } m_ap (r_ange 1 + t_ally v) - 1 } ⍵)&quot;</span> <span class="c-string">&quot;({ v -&gt; '{ k -&gt; k d_rop v } m_ap (r_ange 1 + t_ally v) - 1 } ⍵)&quot;</span> <span class="c-string">&quot;(e_nlist ⍵)&quot;</span> <span class="c-string">&quot;(m_ix ⍵)&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_rimitive"><span class="c-libfunc">ʰp̲rimitive</span></a></div>
+</div>
+<div class="item" id="dyadic">
+<h3><a href="#dyadic">dyadic</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L44">line 44</a></div>
+<div class="doc">
+<p>Two arguments: BQN's glyph and its X_eTaL.</p>
+</div>
+<pre class="code">dyadic ← <span class="c-string">&quot;+-×÷⋆√⌊⌈|¬∧∨=≠&lt;&gt;≤≥≡≢⥊∾↑↓⌽/⊏⊑⊐∊⊣⊢&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_rimitive"><span class="c-libfunc">ʰp̲rimitive</span></a></div>
+</div>
+<div class="item" id="dyadicCode">
+<h3><a href="#dyadicCode">dyadicCode</a> <span class="type">: Box Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L45">line 45</a></div>
+<pre class="code">dyadicCode ← <span class="c-string">&quot;(⍺ + ⍵)&quot;</span> <span class="c-string">&quot;(⍺ - ⍵)&quot;</span> <span class="c-string">&quot;(⍺ * ⍵)&quot;</span> <span class="c-string">&quot;(⍺ / ⍵)&quot;</span> <span class="c-string">&quot;(⍺ ^ ⍵)&quot;</span> <span class="c-string">&quot;(⍵ ^ 1.0 / ⍺)&quot;</span> <span class="c-string">&quot;(⍺ m_in ⍵)&quot;</span> <span class="c-string">&quot;(⍺ m_ax ⍵)&quot;</span> <span class="c-string">&quot;(⍵ m_od ⍺)&quot;</span> <span class="c-string">&quot;(⍺ { a b -&gt; 1 + a - b } ⍵)&quot;</span> <span class="c-string">&quot;(⍺ * ⍵)&quot;</span> <span class="c-string">&quot;(⍺ { a b -&gt; a + b - a * b } ⍵)&quot;</span> <span class="c-string">&quot;(⍺ = ⍵)&quot;</span> <span class="c-string">&quot;(⍺ != ⍵)&quot;</span> <span class="c-string">&quot;(⍺ &lt; ⍵)&quot;</span> <span class="c-string">&quot;(⍺ &gt; ⍵)&quot;</span> <span class="c-string">&quot;(⍺ &lt;= ⍵)&quot;</span> <span class="c-string">&quot;(⍺ &gt;= ⍵)&quot;</span> <span class="c-string">&quot;(⍺ m_atch ⍵)&quot;</span> <span class="c-string">&quot;(1 - ⍺ m_atch ⍵)&quot;</span> <span class="c-string">&quot;(⍺ r_eshape ⍵)&quot;</span> <span class="c-string">&quot;(⍺ c_at ⍵)&quot;</span> <span class="c-string">&quot;(⍺ t_ake ⍵)&quot;</span> <span class="c-string">&quot;(⍺ d_rop ⍵)&quot;</span> <span class="c-string">&quot;(⍺ { n v -&gt; n_ot 0 = r_ankOf n ? @ p_anic&lt; \&quot;bqn: rotate by a list of amounts is not read\&quot;; n o_- v } ⍵)&quot;</span> <span class="c-string">&quot;(⍺ r_eplicate ⍵)&quot;</span> <span class="c-string">&quot;(⍺ { i v -&gt; ((i m_od t_ally v) + 1) s_elect v } ⍵)&quot;</span> <span class="c-string">&quot;(⍺ { i v -&gt; n_ot 0 = r_ankOf i ? @ p_anic&lt; \&quot;bqn: pick with a list of indices is not read\&quot;; ((i m_od t_ally v) + 1) s_elect v } ⍵)&quot;</span> <span class="c-string">&quot;((⍺ i_ndexOf ⍵) - 1)&quot;</span> <span class="c-string">&quot;(⍺ m_ember? ⍵)&quot;</span> <span class="c-string">&quot;(⍺ { a b -&gt; a } ⍵)&quot;</span> <span class="c-string">&quot;(⍺ { a b -&gt; b } ⍵)&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_rimitive"><span class="c-libfunc">ʰp̲rimitive</span></a></div>
+</div>
+<h2 class="section" id="section-3">Reading the text into tokens</h2>
+<div class="item" id="h.p_ick">
+<h3><a href="#h.p_ick"><span class="c-libfunc">ʰp̲ick</span></a> <span class="type">: (Truthy a, Any b) =&gt; a -&gt; (b, b) -&gt; b</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L50">line 50</a></div>
+<div class="doc">
+<p>a when c holds, else b.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰp̲ick</span> ← <span class="c-depth0">{</span> c <span class="c-depth1">(</span>a, b<span class="c-depth1">)</span> → c ? a◆ b <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.n_umeral"><span class="c-libfunc">ʰn̲umeral</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_rimitive"><span class="c-libfunc">ʰp̲rimitive</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.s_can"><span class="c-libfunc">ʰs̲can</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ist"><span class="c-libfunc">ʰl̲ist</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.b_lock"><span class="c-libfunc">ʰb̲lock</span></a></div>
+</div>
+<div class="item" id="h.r_efuse">
+<h3><a href="#h.r_efuse"><span class="c-libfunc">ʰr̲efuse</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L53">line 53</a></div>
+<div class="doc">
+<p>Refused, with the text it was read from.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰr̲efuse</span> ← <span class="c-depth0">{</span> text message → <span class="c-string">&quot;bad-bqn right&quot;</span> <a href="builtins.html#-5b-5dR_EJECT" class="c-builtin">⎕R̲EJECT</a> message <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;; the text: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> text <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire"><span class="c-libfunc">ʰr̲equire</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_perand"><span class="c-libfunc">ʰo̲perand</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od1"><span class="c-libfunc">ʰm̲od1</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od2"><span class="c-libfunc">ʰm̲od2</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ist"><span class="c-libfunc">ʰl̲ist</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.g_roup"><span class="c-libfunc">ʰg̲roup</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_ie"><span class="c-libfunc">ʰt̲ie</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.u_se"><span class="c-libfunc">ʰu̲se</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.a_pply"><span class="c-libfunc">ʰa̲pply</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.e_xpr"><span class="c-libfunc">ʰe̲xpr</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_ranslate"><span class="c-libfunc">ʰt̲ranslate</span></a></div>
+</div>
+<div class="item" id="h.r_equire">
+<h3><a href="#h.r_equire"><span class="c-libfunc">ʰr̲equire</span></a> <span class="type">: Truthy a =&gt; a -&gt; (Char, Char) -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L57">line 57</a></div>
+<div class="doc">
+<p>Nothing when ok holds, else refused (a statement, where the value
+made is not text).</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰr̲equire</span> ← <span class="c-depth0">{</span> ok <span class="c-depth1">(</span>text, message<span class="c-depth1">)</span> →
+  ok ? <span class="c-string">&quot;&quot;</span>
+  text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> message
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.s_tringLength"><span class="c-libfunc">ʰs̲tringLength</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.c_harLength"><span class="c-libfunc">ʰc̲harLength</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_ods"><span class="c-libfunc">ʰm̲ods</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.b_lock"><span class="c-libfunc">ʰb̲lock</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.i_tems"><span class="c-libfunc">ʰi̲tems</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.v_alue"><span class="c-libfunc">ʰv̲alue</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_epth"><span class="c-libfunc">ʰd̲epth</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_rain"><span class="c-libfunc">ʰt̲rain</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_ranslate"><span class="c-libfunc">ʰt̲ranslate</span></a></div>
+</div>
+<div class="item" id="h.l_ength">
+<h3><a href="#h.l_ength"><span class="c-libfunc">ʰl̲ength</span></a> <span class="type">: Char -&gt; Char -&gt; Int</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L65">line 65</a></div>
+<div class="doc">
+<p>How many characters the token at the front of r has: a string up to
+its closing quote, a character in quotes, a name or a number, or one
+character.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰl̲ength</span> ← <span class="c-depth0">{</span> text r →
+  c ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> r
+  c <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;\&quot;&quot;</span> ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.s_tringLength" class="c-libfunc">ʰs̲tringLength</a> r
+  c <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;'&quot;</span> ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.c_harLength" class="c-libfunc">ʰc̲harLength</a> r
+  c <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <a href="libs-Bqn-src-Bqn.xtlm.html#word">word</a> ? <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\</a> r <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <a href="libs-Bqn-src-Bqn.xtlm.html#word">word</a>
+  <span class="c-number">1</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ex"><span class="c-libfunc">ʰl̲ex</span></a></div>
+</div>
+<div class="item" id="h.s_tringLength">
+<h3><a href="#h.s_tringLength"><span class="c-libfunc">ʰs̲tringLength</span></a> <span class="type">: Char -&gt; Char -&gt; Int</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L75">line 75</a></div>
+<div class="doc">
+<p>A string's length, its quotes included; a quote doubled inside it
+(BQN's way to write one) is not read.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰs̲tringLength</span> ← <span class="c-depth0">{</span> text r →
+  k ← <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> r<span class="c-depth1">)</span> <a href="builtins.html#i_ndexOf" class="c-builtin">i̲ndexOf</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;\&quot;&quot;</span>
+  _ ← <span class="c-depth1">(</span>k <a href="builtins.html#-3c-3d" class="c-symbol">≤</a> <span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> r<span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;a string has no closing quote&quot;</span><span class="c-depth1">)</span>
+  _ ← <span class="c-depth1">(</span><a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> <span class="c-string">&quot;\&quot;&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> <span class="c-number">1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-depth2">(</span>k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span><span class="c-depth2">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> r<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;a quote written twice inside a string is not read&quot;</span><span class="c-depth1">)</span>
+  k <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-number">1</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ength"><span class="c-libfunc">ʰl̲ength</span></a></div>
+</div>
+<div class="item" id="h.c_harLength">
+<h3><a href="#h.c_harLength"><span class="c-libfunc">ʰc̲harLength</span></a> <span class="type">: Char -&gt; Char -&gt; Int</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L83">line 83</a></div>
+<div class="doc">
+<p>A character literal's length: one character between two quotes.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰc̲harLength</span> ← <span class="c-depth0">{</span> text r →
+  ok ← <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> r<span class="c-depth2">)</span> <a href="builtins.html#-3e-3d" class="c-symbol">≥</a> <span class="c-number">3</span><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-string">&quot;'&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> <span class="c-number">1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-number">2</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> r
+  _ ← ok <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;a character is one character between quotes, as 'a'&quot;</span><span class="c-depth1">)</span>
+  <span class="c-number">3</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ength"><span class="c-libfunc">ʰl̲ength</span></a></div>
+</div>
+<div class="item" id="h.l_ex">
+<h3><a href="#h.l_ex"><span class="c-libfunc">ʰl̲ex</span></a> <span class="type">: Char -&gt; Char -&gt; Box Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L90">line 90</a></div>
+<div class="doc">
+<p>The tokens of r, spaces between them dropped.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰl̲ex</span> ← <span class="c-depth0">{</span> text r →
+  k ← <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-symbol">'</span><a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\</a> r <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot; &quot;</span>
+  s ← k <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> r
+  <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> s ? <span class="c-number">0</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="builtins.html#e_nclose" class="c-builtin">e̲nclose</a> <span class="c-string">&quot;&quot;</span>
+  n ← text <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ength" class="c-libfunc">ʰl̲ength</a> s
+  <span class="c-depth1">(</span><a href="builtins.html#e_nclose" class="c-builtin">e̲nclose</a> n <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> s<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> text <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ex" class="c-libfunc">ʰl̲ex</a> n <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> s
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ex"><span class="c-libfunc">ʰl̲ex</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_ranslate"><span class="c-libfunc">ʰt̲ranslate</span></a></div>
+</div>
+<h2 class="section" id="section-4">The kinds of tokens</h2>
+<div class="item" id="h.o_ne-3f">
+<h3><a href="#h.o_ne-3f"><span class="c-libfunc">ʰo̲ne?</span></a> <span class="type">: (Eq a, Truthy b) =&gt; a -&gt; a -&gt; b</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L101">line 101</a></div>
+<div class="doc">
+<p>Whether a token is one of the characters of set.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰo̲ne?</span> ← <span class="c-depth0">{</span> set tok → <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> tok<span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> tok<span class="c-depth1">)</span> <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> set <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.b_lock"><span class="c-libfunc">ʰb̲lock</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.i_tems"><span class="c-libfunc">ʰi̲tems</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_epth"><span class="c-libfunc">ʰd̲epth</span></a></div>
+</div>
+<div class="item" id="h.n_umber-3f">
+<h3><a href="#h.n_umber-3f"><span class="c-libfunc">ʰn̲umber?</span></a> <span class="type">: Truthy a =&gt; Char -&gt; a</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L105">line 105</a></div>
+<div class="doc">
+<p>Whether a token is a number: an optional high minus, then digits with
+at most one point between them, or pi.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰn̲umber?</span> ← <span class="c-depth0">{</span> tok →
+  s ← <span class="c-depth1">(</span><span class="c-string">&quot;¯&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> <span class="c-number">1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> tok<span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> tok
+  <span class="c-string">&quot;π&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> s ? <span class="c-number">1</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span>
+  <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> s ? <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span>
+  ds ← s <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <a href="builtins.html#-5b-5dD" class="c-builtin">⎕D</a>
+  points ← s <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;.&quot;</span>
+  <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> ds <a href="builtins.html#-7c" class="c-symbol">∨</a> points<span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#-3e-3d" class="c-symbol">≥</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> points<span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> ds<span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> ds
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a></div>
+</div>
+<div class="item" id="h.n_umeral">
+<h3><a href="#h.n_umeral"><span class="c-libfunc">ʰn̲umeral</span></a> <span class="type">: Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L115">line 115</a></div>
+<div class="doc">
+<p>A number as X_eTaL writes it: - for BQN's high minus.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰn̲umeral</span> ← <span class="c-depth0">{</span> tok →
+  neg ← <span class="c-string">&quot;¯&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> <span class="c-number">1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> tok
+  s ← neg <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> tok
+  v ← <span class="c-depth1">(</span><span class="c-string">&quot;π&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> s<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_ick" class="c-libfunc">ʰp̲ick</a> <span class="c-depth1">(</span><span class="c-string">&quot;(p_i @)&quot;</span>, s<span class="c-depth1">)</span>
+  neg <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_ick" class="c-libfunc">ʰp̲ick</a> <span class="c-depth1">(</span><span class="c-string">&quot;(n_eg &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> v <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span>, v<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a></div>
+</div>
+<div class="item" id="h.n_ame-3f">
+<h3><a href="#h.n_ame-3f"><span class="c-libfunc">ʰn̲ame?</span></a> <span class="type">: Truthy a =&gt; Char -&gt; a</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L124">line 124</a></div>
+<div class="doc">
+<p>Whether a token is a name: a letter, then letters and digits (an
+X_eTaL value of the program, or one with a namespace, as a:b).</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰn̲ame?</span> ← <span class="c-depth0">{</span> tok → <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> tok<span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> tok<span class="c-depth2">)</span> <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <a href="libs-Bqn-src-Bqn.xtlm.html#letters">letters</a><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-symbol">'</span><a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> tok <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <a href="libs-Bqn-src-Bqn.xtlm.html#letters">letters</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dD" class="c-builtin">⎕D</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;:&quot;</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a></div>
+</div>
+<div class="item" id="h.s_tring">
+<h3><a href="#h.s_tring"><span class="c-libfunc">ʰs̲tring</span></a> <span class="type">: Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L127">line 127</a></div>
+<div class="doc">
+<p>A string as an X_eTaL string literal: its backslashes and quotes escaped.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰs̲tring</span> ← <span class="c-depth0">{</span> tok →
+  inner ← <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> tok
+  <span class="c-string">&quot;\&quot;&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="builtins.html#e_nlist" class="c-builtin">e̲nlist</a> <span class="c-quote">'</span><span class="c-depth2">{</span> ch → ch <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;\\&quot;</span> ? <span class="c-string">&quot;\\\\&quot;</span>◆ ch <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;\&quot;&quot;</span> ? <span class="c-string">&quot;\\\&quot;&quot;</span>◆ <span class="c-number">1</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> ch <span class="c-depth2">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> inner<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;\&quot;&quot;</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a></div>
+</div>
+<h2 class="section" id="section-5">Functions as templates</h2>
+<div class="item" id="sep">
+<h3><a href="#sep">sep</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L141">line 141</a></div>
+<div class="doc">
+<p>A function unit is F, its one-argument template, the mark below, and
+its two-argument template; a form it lacks is the other mark, then
+the refusal to give if that form is used. Derived functions (a
+modifier's, a train's, a block's) are templates built from their
+operands', so each keeps BQN's order and every argument is written
+where the template places it. Names the derived code binds start with
+bqn, which the text may not use.</p>
+</div>
+<pre class="code">sep ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;¦&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_on"><span class="c-libfunc">ʰm̲on</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_y"><span class="c-libfunc">ʰd̲y</span></a></div>
+</div>
+<div class="item" id="missing">
+<h3><a href="#missing">missing</a> <span class="type">: Char</span></h3>
+<div class="meta">value <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L144">line 144</a></div>
+<div class="doc">
+<p>The mark that starts a missing form, then the refusal.</p>
+</div>
+<pre class="code">missing ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;¡&quot;</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_issing-3f"><span class="c-libfunc">ʰm̲issing?</span></a></div>
+</div>
+<div class="item" id="h.m_issing-3f">
+<h3><a href="#h.m_issing-3f"><span class="c-libfunc">ʰm̲issing?</span></a> <span class="type">: Truthy a =&gt; Char -&gt; a</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L147">line 147</a></div>
+<div class="doc">
+<p>Whether a template is a missing form.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰm̲issing?</span> ← <span class="c-depth0">{</span> tpl → <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> tpl<span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <a href="libs-Bqn-src-Bqn.xtlm.html#missing">missing</a> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> tpl <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap"><span class="c-libfunc">ʰw̲rap</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.s_can"><span class="c-libfunc">ʰs̲can</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.u_se"><span class="c-libfunc">ʰu̲se</span></a></div>
+</div>
+<div class="item" id="h.f_unction">
+<h3><a href="#h.f_unction"><span class="c-libfunc">ʰf̲unction</span></a> <span class="type">: (Char, Char) -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L149">line 149</a></div>
+<div class="doc">
+<p>A function unit from its two templates.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰf̲unction</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>mon, dy<span class="c-depth1">)</span> → <span class="c-string">&quot;F&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> mon <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;¦&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> dy <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_rimitive"><span class="c-libfunc">ʰp̲rimitive</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_perand"><span class="c-libfunc">ʰo̲perand</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od1"><span class="c-libfunc">ʰm̲od1</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od2"><span class="c-libfunc">ʰm̲od2</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.b_lock"><span class="c-libfunc">ʰb̲lock</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_rain"><span class="c-libfunc">ʰt̲rain</span></a></div>
+</div>
+<div class="item" id="h.m_on">
+<h3><a href="#h.m_on"><span class="c-libfunc">ʰm̲on</span></a> <span class="type">: Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L151">line 151</a></div>
+<div class="doc">
+<p>A function unit's one-argument template.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰm̲on</span> ← <span class="c-depth0">{</span> u → c ← <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u◆ <span class="c-depth1">(</span><span class="c-depth2">(</span>c <a href="builtins.html#i_ndexOf" class="c-builtin">i̲ndexOf</a> <a href="libs-Bqn-src-Bqn.xtlm.html#sep">sep</a><span class="c-depth2">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> c <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od1"><span class="c-libfunc">ʰm̲od1</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od2"><span class="c-libfunc">ʰm̲od2</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.a_pply"><span class="c-libfunc">ʰa̲pply</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_rain"><span class="c-libfunc">ʰt̲rain</span></a></div>
+</div>
+<div class="item" id="h.d_y">
+<h3><a href="#h.d_y"><span class="c-libfunc">ʰd̲y</span></a> <span class="type">: Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L153">line 153</a></div>
+<div class="doc">
+<p>A function unit's two-argument template.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰd̲y</span> ← <span class="c-depth0">{</span> u → c ← <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u◆ <span class="c-depth1">(</span>c <a href="builtins.html#i_ndexOf" class="c-builtin">i̲ndexOf</a> <a href="libs-Bqn-src-Bqn.xtlm.html#sep">sep</a><span class="c-depth1">)</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> c <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od1"><span class="c-libfunc">ʰm̲od1</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od2"><span class="c-libfunc">ʰm̲od2</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.a_pply"><span class="c-libfunc">ʰa̲pply</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_rain"><span class="c-libfunc">ʰt̲rain</span></a></div>
+</div>
+<div class="item" id="h.w_rap">
+<h3><a href="#h.w_rap"><span class="c-libfunc">ʰw̲rap</span></a> <span class="type">: (Char, Char, Char) -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L157">line 157</a></div>
+<div class="doc">
+<p>pre, the template, post: the template written into a wrapper, or the
+template itself when it is a missing form.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰw̲rap</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>pre, tpl, post<span class="c-depth1">)</span> →
+  <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_issing-3f" class="c-libfunc">ʰm̲issing?</a> tpl ? tpl
+  pre <a href="builtins.html#c_at" class="c-builtin">c̲at</a> tpl <a href="builtins.html#c_at" class="c-builtin">c̲at</a> post
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od1"><span class="c-libfunc">ʰm̲od1</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od2"><span class="c-libfunc">ʰm̲od2</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_rain"><span class="c-libfunc">ʰt̲rain</span></a></div>
+</div>
+<div class="item" id="h.p_rimitive">
+<h3><a href="#h.p_rimitive"><span class="c-libfunc">ʰp̲rimitive</span></a> <span class="type">: Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L163">line 163</a></div>
+<div class="doc">
+<p>A primitive function's two templates.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰp̲rimitive</span> ← <span class="c-depth0">{</span> g →
+  i ← <a href="libs-Bqn-src-Bqn.xtlm.html#monadic">monadic</a> <a href="builtins.html#i_ndexOf" class="c-builtin">i̲ndexOf</a> g
+  j ← <a href="libs-Bqn-src-Bqn.xtlm.html#dyadic">dyadic</a> <a href="builtins.html#i_ndexOf" class="c-builtin">i̲ndexOf</a> g
+  mon ← <span class="c-depth1">(</span>i <a href="builtins.html#-3c-3d" class="c-symbol">≤</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="libs-Bqn-src-Bqn.xtlm.html#monadic">monadic</a><span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_ick" class="c-libfunc">ʰp̲ick</a> <span class="c-depth1">(</span><a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <span class="c-depth2">(</span>i <a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="libs-Bqn-src-Bqn.xtlm.html#monadic">monadic</a><span class="c-depth2">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="libs-Bqn-src-Bqn.xtlm.html#monadicCode">monadicCode</a>, <span class="c-string">&quot;¡&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-number">1</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> g<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; has no one-argument form here&quot;</span><span class="c-depth1">)</span>
+  dy ← <span class="c-depth1">(</span>j <a href="builtins.html#-3c-3d" class="c-symbol">≤</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="libs-Bqn-src-Bqn.xtlm.html#dyadic">dyadic</a><span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_ick" class="c-libfunc">ʰp̲ick</a> <span class="c-depth1">(</span><a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <span class="c-depth2">(</span>j <a href="builtins.html#m_in" class="c-builtin">m̲in</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> <a href="libs-Bqn-src-Bqn.xtlm.html#dyadic">dyadic</a><span class="c-depth2">)</span> <a href="builtins.html#s_elect" class="c-builtin">s̲elect</a> <a href="libs-Bqn-src-Bqn.xtlm.html#dyadicCode">dyadicCode</a>, <span class="c-string">&quot;¡&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-number">1</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> g<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; has no two-argument form here&quot;</span><span class="c-depth1">)</span>
+  <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span>mon, dy<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a></div>
+</div>
+<div class="item" id="h.o_perand">
+<h3><a href="#h.o_perand"><span class="c-libfunc">ʰo̲perand</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L173">line 173</a></div>
+<div class="doc">
+<p>A modifier's operand as a function: a function as it is, a value as
+the function that gives that value (BQN's rule for a value applied).</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰo̲perand</span> ← <span class="c-depth0">{</span> text u →
+  <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;S&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> u ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u, <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;F&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> u ? u
+  text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;a modifier's operand is a function or a value&quot;</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od1"><span class="c-libfunc">ʰm̲od1</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od2"><span class="c-libfunc">ʰm̲od2</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_rain"><span class="c-libfunc">ʰt̲rain</span></a></div>
+</div>
+<h2 class="section" id="section-6">Modifiers</h2>
+<div class="item" id="h.m_od1">
+<h3><a href="#h.m_od1"><span class="c-libfunc">ʰm̲od1</span></a> <span class="type">: Char -&gt; (Char, Char) -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L182">line 182</a></div>
+<div class="doc">
+<p>What a 1-modifier derives from its operand u.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰm̲od1</span> ← <span class="c-depth0">{</span> text <span class="c-depth1">(</span>m, u<span class="c-depth1">)</span> →
+  <span class="c-depth1">(</span>m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;˙&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;S&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> u ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u, <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u<span class="c-depth1">)</span>
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;˙&quot;</span> ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;˙ of a function is not read yet&quot;</span>
+  f ← text <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_perand" class="c-libfunc">ʰo̲perand</a> u
+  fm ← <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_on" class="c-libfunc">ʰm̲on</a> f
+  fd ← <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_y" class="c-libfunc">ʰd̲y</a> f
+  pair ← <span class="c-depth1">(</span><span class="c-string">&quot;bqna&quot;</span>, <span class="c-string">&quot;bqnb&quot;</span><span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fd
+  guard ← <span class="c-string">&quot;({ bqng -&gt; _ := bqng &lt; bqng; bqng } &quot;</span>
+  m <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <span class="c-string">&quot;´˝&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;('{ bqna bqnb -&gt; &quot;</span>, pair, <span class="c-string">&quot; } r_/ ⍵)&quot;</span><span class="c-depth2">)</span>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;('{ bqna bqnb -&gt; &quot;</span>, pair, <span class="c-string">&quot; } r_/ ⍵ c_at ⍺)&quot;</span><span class="c-depth2">)</span><span class="c-depth1">)</span>
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;`&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.s_can" class="c-libfunc">ʰs̲can</a> <span class="c-depth2">(</span>fd, <span class="c-number">0</span><span class="c-depth2">)</span>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.s_can" class="c-libfunc">ʰs̲can</a> <span class="c-depth2">(</span>fd, <span class="c-number">1</span><span class="c-depth2">)</span><span class="c-depth1">)</span>
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;¨&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;('{ bqnv -&gt; &quot;</span>, <span class="c-depth3">(</span><span class="c-string">&quot;&quot;</span>, <span class="c-string">&quot;bqnv&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fm, <span class="c-string">&quot; } e_ach &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> guard <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;⍵))&quot;</span><span class="c-depth2">)</span>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> guard <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;⍺) '{ bqna bqnb -&gt; &quot;</span>, pair, <span class="c-string">&quot; } e_ach &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> guard <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;⍵))&quot;</span><span class="c-depth2">)</span><span class="c-depth1">)</span>
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;⌜&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;({ bqnv -&gt; bqnv '{ bqna bqnb -&gt; &quot;</span>, pair, <span class="c-string">&quot; } t_able bqnv } ⍵)&quot;</span><span class="c-depth2">)</span>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;(⍺ '{ bqna bqnb -&gt; &quot;</span>, pair, <span class="c-string">&quot; } t_able ⍵)&quot;</span><span class="c-depth2">)</span><span class="c-depth1">)</span>
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;˜&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;({ bqnv -&gt; &quot;</span>, <span class="c-depth3">(</span><span class="c-string">&quot;bqnv&quot;</span>, <span class="c-string">&quot;bqnv&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fd, <span class="c-string">&quot; } ⍵)&quot;</span><span class="c-depth2">)</span>, <span class="c-depth2">(</span><span class="c-string">&quot;⍵&quot;</span>, <span class="c-string">&quot;⍺&quot;</span><span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fd<span class="c-depth1">)</span>
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;˘&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;(-1 '{ bqnv -&gt; &quot;</span>, <span class="c-depth3">(</span><span class="c-string">&quot;&quot;</span>, <span class="c-string">&quot;bqnv&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fm, <span class="c-string">&quot; } r_ank ⍵)&quot;</span><span class="c-depth2">)</span>, <span class="c-string">&quot;¡˘ with two arguments is not read yet&quot;</span><span class="c-depth1">)</span>
+  text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;the modifier &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> m<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; is not read yet&quot;</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_ods"><span class="c-libfunc">ʰm̲ods</span></a></div>
+</div>
+<div class="item" id="h.s_can">
+<h3><a href="#h.s_can"><span class="c-libfunc">ʰs̲can</span></a> <span class="type">: Num a =&gt; (Char, a) -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L201">line 201</a></div>
+<div class="doc">
+<p>Scan from the left, as BQN's: each result is the last one and the
+next item combined; with a left argument, it starts from that.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰs̲can</span> ← <span class="c-depth0">{</span> <span class="c-depth1">(</span>fd, initial<span class="c-depth1">)</span> →
+  <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_issing-3f" class="c-libfunc">ʰm̲issing?</a> fd ? fd
+  step ← <span class="c-depth1">(</span><span class="c-string">&quot;bqnc&quot;</span>, <span class="c-string">&quot;(bqnk s_elect bqnv)&quot;</span><span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fd
+  first ← <span class="c-depth1">(</span>initial <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_ick" class="c-libfunc">ʰp̲ick</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-string">&quot;bqnw&quot;</span>, <span class="c-string">&quot;(f_irst bqnv)&quot;</span><span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fd, <span class="c-string">&quot;(f_irst bqnv)&quot;</span><span class="c-depth1">)</span>
+  body ← <span class="c-string">&quot;n_ot 1 = r_ankOf bqnv ? @ p_anic&lt; \&quot;bqn: scan of an array of rank 2 or more is not read yet\&quot;; 0 = t_ally bqnv ? bqnv; bqnf := &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> first <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;; (_, _, bqno) := ((t_ally bqnv) - 1) '{ (bqnk, bqnc, bqno) -&gt; bqnn := &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> step <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;; (bqnk + 1, bqnn, bqno c_at bqnn) } p_ower (2, bqnf, 1 r_eshape bqnf); bqno&quot;</span>
+  <span class="c-depth1">(</span>initial <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span><span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_ick" class="c-libfunc">ʰp̲ick</a> <span class="c-depth1">(</span><span class="c-string">&quot;(⍺ { bqnw bqnv -&gt; &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> body <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; } ⍵)&quot;</span>, <span class="c-string">&quot;({ bqnv -&gt; &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> body <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; } ⍵)&quot;</span><span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od1"><span class="c-libfunc">ʰm̲od1</span></a></div>
+</div>
+<div class="item" id="h.m_od2">
+<h3><a href="#h.m_od2"><span class="c-libfunc">ʰm̲od2</span></a> <span class="type">: Char -&gt; (Char, Char, Char) -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L210">line 210</a></div>
+<div class="doc">
+<p>What a 2-modifier derives from its operands u (left) and r (right).</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰm̲od2</span> ← <span class="c-depth0">{</span> text <span class="c-depth1">(</span>m, u, r<span class="c-depth1">)</span> →
+  f ← text <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_perand" class="c-libfunc">ʰo̲perand</a> u
+  g ← text <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_perand" class="c-libfunc">ʰo̲perand</a> r
+  <span class="c-depth1">(</span>fm, fd, gm, gd<span class="c-depth1">)</span> ← <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.m_on" class="c-libfunc">ʰm̲on</a> f, <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_y" class="c-libfunc">ʰd̲y</a> f, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_on" class="c-libfunc">ʰm̲on</a> g, <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_y" class="c-libfunc">ʰd̲y</a> g<span class="c-depth1">)</span>
+  value ← <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;S&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> r
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;∘&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-string">&quot;&quot;</span>, gm<span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fm, <span class="c-depth2">(</span><span class="c-string">&quot;&quot;</span>, gd<span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fm<span class="c-depth1">)</span>
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;○&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-string">&quot;&quot;</span>, gm<span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fm, <span class="c-depth2">(</span><span class="c-depth3">(</span><span class="c-string">&quot;&quot;</span>, <span class="c-string">&quot;⍺&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> gm, gm<span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fd<span class="c-depth1">)</span>
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;⊸&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;({ bqnv -&gt; &quot;</span>, <span class="c-depth3">(</span><span class="c-depth0">(</span><span class="c-string">&quot;&quot;</span>, <span class="c-string">&quot;bqnv&quot;</span><span class="c-depth0">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fm, <span class="c-string">&quot;bqnv&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> gd, <span class="c-string">&quot; } ⍵)&quot;</span><span class="c-depth2">)</span>, <span class="c-depth2">(</span><span class="c-depth3">(</span><span class="c-string">&quot;&quot;</span>, <span class="c-string">&quot;⍺&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fm, <span class="c-string">&quot;⍵&quot;</span><span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> gd<span class="c-depth1">)</span>
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;⟜&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;({ bqnv -&gt; &quot;</span>, <span class="c-depth3">(</span><span class="c-string">&quot;bqnv&quot;</span>, <span class="c-depth0">(</span><span class="c-string">&quot;&quot;</span>, <span class="c-string">&quot;bqnv&quot;</span><span class="c-depth0">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> gm<span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fd, <span class="c-string">&quot; } ⍵)&quot;</span><span class="c-depth2">)</span>, <span class="c-depth2">(</span><span class="c-string">&quot;⍺&quot;</span>, gm<span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fd<span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;⍟&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> value ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;⍟ repeats a number of times written on its right; a function there is not read yet&quot;</span>
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;⍟&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth3">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> r<span class="c-depth3">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; '{ bqnv -&gt; &quot;</span>, <span class="c-depth3">(</span><span class="c-string">&quot;&quot;</span>, <span class="c-string">&quot;bqnv&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fm, <span class="c-string">&quot; } p_ower ⍵)&quot;</span><span class="c-depth2">)</span>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;(⍺ { bqnw bqnx -&gt; &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth3">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> r<span class="c-depth3">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; '{ bqnv -&gt; &quot;</span>, <span class="c-depth3">(</span><span class="c-string">&quot;bqnw&quot;</span>, <span class="c-string">&quot;bqnv&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fd, <span class="c-string">&quot; } p_ower bqnx } ⍵)&quot;</span><span class="c-depth2">)</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;⎉&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> value ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;⎉ takes a rank written on its right; a function there is not read yet&quot;</span>
+  m <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;⎉&quot;</span> ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth2">(</span><span class="c-string">&quot;(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth3">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> r<span class="c-depth3">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; '{ bqnv -&gt; &quot;</span>, <span class="c-depth3">(</span><span class="c-string">&quot;&quot;</span>, <span class="c-string">&quot;bqnv&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fm, <span class="c-string">&quot; } r_ank ⍵)&quot;</span><span class="c-depth2">)</span>, <span class="c-string">&quot;¡⎉ with two arguments is not read yet&quot;</span><span class="c-depth1">)</span>
+  text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;the modifier &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> m<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; is not read yet&quot;</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_ods"><span class="c-libfunc">ʰm̲ods</span></a></div>
+</div>
+<div class="item" id="h.m_ods">
+<h3><a href="#h.m_ods"><span class="c-libfunc">ʰm̲ods</span></a> <span class="type">: Char -&gt; (Box Char, Box Char) -&gt; Box Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L229">line 229</a></div>
+<div class="doc">
+<p>Modifiers applied from the left, as BQN binds them: a 1-modifier to
+everything derived on its left, a 2-modifier to that and the one unit
+on its right.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰm̲ods</span> ← <span class="c-depth0">{</span> text <span class="c-depth1">(</span>done, rest<span class="c-depth1">)</span> →
+  <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> rest ? done
+  u ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> rest
+  k ← <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> u
+  <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> k <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <span class="c-string">&quot;12&quot;</span> ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_ods" class="c-libfunc">ʰm̲ods</a> <span class="c-depth1">(</span>done <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#e_nclose" class="c-builtin">e̲nclose</a> u, <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> rest<span class="c-depth1">)</span>
+  _ ← <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> done<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;the modifier &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; needs an operand on its left&quot;</span><span class="c-depth1">)</span>
+  left ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> done
+  k <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;1&quot;</span> ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_ods" class="c-libfunc">ʰm̲ods</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> done<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#e_nclose" class="c-builtin">e̲nclose</a> text <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od1" class="c-libfunc">ʰm̲od1</a> <span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u, left<span class="c-depth2">)</span>, <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> rest<span class="c-depth1">)</span>
+  _ ← <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> rest<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;the modifier &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; needs an operand on its right&quot;</span><span class="c-depth1">)</span>
+  right ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> rest
+  _ ← <span class="c-depth1">(</span><a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> <span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> right<span class="c-depth2">)</span> <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <span class="c-string">&quot;12J&quot;</span><span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;the modifier &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; needs a function or a value on its right&quot;</span><span class="c-depth1">)</span>
+  text <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_ods" class="c-libfunc">ʰm̲ods</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> done<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#e_nclose" class="c-builtin">e̲nclose</a> text <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_od2" class="c-libfunc">ʰm̲od2</a> <span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u, left, right<span class="c-depth2">)</span>, <span class="c-number">2</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> rest<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_ods"><span class="c-libfunc">ʰm̲ods</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.e_xpr"><span class="c-libfunc">ʰe̲xpr</span></a></div>
+</div>
+<h2 class="section" id="section-7">Parsing</h2>
+<div class="item" id="h.k_ind">
+<h3><a href="#h.k_ind"><span class="c-libfunc">ʰk̲ind</span></a> <span class="type">: Box a -&gt; a</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L247">line 247</a></div>
+<div class="doc">
+<p>A unit: S and the code of a value, F and a function's templates, 1 or
+2 and a modifier's glyph, or J for a strand's tie.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰk̲ind</span> ← <span class="c-depth0">{</span> u → <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> u <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.s_trands"><span class="c-libfunc">ʰs̲trands</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_ie"><span class="c-libfunc">ʰt̲ie</span></a></div>
+</div>
+<div class="item" id="h.c_ode">
+<h3><a href="#h.c_ode"><span class="c-libfunc">ʰc̲ode</span></a> <span class="type">: Box a -&gt; a</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L248">line 248</a></div>
+<pre class="code"><span class="c-libfunc">ʰc̲ode</span> ← <span class="c-depth0">{</span> u → <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> u <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_ie"><span class="c-libfunc">ʰt̲ie</span></a></div>
+</div>
+<div class="item" id="h.t_oken">
+<h3><a href="#h.t_oken"><span class="c-libfunc">ʰt̲oken</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L251">line 251</a></div>
+<div class="doc">
+<p>The unit one token makes.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰt̲oken</span> ← <span class="c-depth0">{</span> text tok →
+  <a href="libs-Bqn-src-Bqn.xtlm.html#functions">functions</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_ne-3f" class="c-libfunc">ʰo̲ne?</a> tok ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_rimitive" class="c-libfunc">ʰp̲rimitive</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> tok
+  <a href="libs-Bqn-src-Bqn.xtlm.html#strand">strand</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_ne-3f" class="c-libfunc">ʰo̲ne?</a> tok ? <span class="c-string">&quot;J&quot;</span>
+  <a href="libs-Bqn-src-Bqn.xtlm.html#modifiers1">modifiers1</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_ne-3f" class="c-libfunc">ʰo̲ne?</a> tok ? <span class="c-string">&quot;1&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> tok
+  <a href="libs-Bqn-src-Bqn.xtlm.html#modifiers2">modifiers2</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_ne-3f" class="c-libfunc">ʰo̲ne?</a> tok ? <span class="c-string">&quot;2&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> tok
+  <a href="libs-Bqn-src-Bqn.xtlm.html#separators">separators</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_ne-3f" class="c-libfunc">ʰo̲ne?</a> tok ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> tok <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; separates the items of a list, inside angle brackets&quot;</span>
+  <span class="c-string">&quot;𝕩&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> tok ? <span class="c-string">&quot;Sbqnbx&quot;</span>
+  <span class="c-string">&quot;𝕨&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> tok ? <span class="c-string">&quot;Sbqnbw&quot;</span>
+  <span class="c-string">&quot;\&quot;&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> <span class="c-number">1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> tok ? <span class="c-string">&quot;S&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.s_tring" class="c-libfunc">ʰs̲tring</a> tok
+  <span class="c-string">&quot;'&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> <span class="c-number">1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> tok ? <span class="c-string">&quot;S(f_irst &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.s_tring" class="c-libfunc">ʰs̲tring</a> tok<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span>
+  <a href="libs-Bqn-src-Bqn.xtlm.html#h.n_umber-3f" class="c-libfunc">ʰn̲umber?</a> tok ? <span class="c-string">&quot;S&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.n_umeral" class="c-libfunc">ʰn̲umeral</a> tok
+  <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> tok<span class="c-depth1">)</span> <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <a href="builtins.html#-5b-5dD" class="c-builtin">⎕D</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;¯.π&quot;</span> ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;not a number: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> tok
+  <span class="c-symbol">'</span><a href="builtins.html#-7c" class="c-symbol">∨</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> tok <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;_&quot;</span> ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;a name with an underline (an X_eTaL function) is not read yet: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> tok
+  <span class="c-string">&quot;bqn&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> <span class="c-number">3</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> tok ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;names that start with bqn are this library's own: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> tok
+  <a href="libs-Bqn-src-Bqn.xtlm.html#h.n_ame-3f" class="c-libfunc">ʰn̲ame?</a> tok ? <span class="c-string">&quot;S&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> tok
+  <a href="libs-Bqn-src-Bqn.xtlm.html#unread">unread</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_ne-3f" class="c-libfunc">ʰo̲ne?</a> tok ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;BQN's &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> tok <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; is not read yet&quot;</span>
+  text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;not a character of BQN: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> tok
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.g_roup"><span class="c-libfunc">ʰg̲roup</span></a></div>
+</div>
+<div class="item" id="h.n_umeric-3f">
+<h3><a href="#h.n_umeric-3f"><span class="c-libfunc">ʰn̲umeric?</span></a> <span class="type">: Truthy a =&gt; Char -&gt; a</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L271">line 271</a></div>
+<div class="doc">
+<p>Whether a value's code is a lone number or a lone string literal.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰn̲umeric?</span> ← <span class="c-depth0">{</span> c → <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> c<span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-symbol">'</span><a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> c <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <a href="builtins.html#-5b-5dD" class="c-builtin">⎕D</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;.-&quot;</span> <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ist"><span class="c-libfunc">ʰl̲ist</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.a_tom"><span class="c-libfunc">ʰa̲tom</span></a></div>
+</div>
+<div class="item" id="h.l_iteral-3f">
+<h3><a href="#h.l_iteral-3f"><span class="c-libfunc">ʰl̲iteral?</span></a> <span class="type">: Truthy a =&gt; Char -&gt; a</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L272">line 272</a></div>
+<pre class="code"><span class="c-libfunc">ʰl̲iteral?</span> ← <span class="c-depth0">{</span> c → <span class="c-string">&quot;\&quot;&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> <span class="c-number">1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> c <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ist"><span class="c-libfunc">ʰl̲ist</span></a></div>
+</div>
+<div class="item" id="h.l_ist">
+<h3><a href="#h.l_ist"><span class="c-libfunc">ʰl̲ist</span></a> <span class="type">: Char -&gt; Box Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L277">line 277</a></div>
+<div class="doc">
+<p>A list's code from its items' codes: numbers as a strand, strings as
+a strand of strings (a nested list), anything else joined after each
+is checked to be a single value (a list of arrays is not read).</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰl̲ist</span> ← <span class="c-depth0">{</span> text codes →
+  n ← <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> codes
+  nums ← <span class="c-symbol">'</span><a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-quote">'</span><span class="c-depth1">{</span> c → <a href="libs-Bqn-src-Bqn.xtlm.html#h.n_umeric-3f" class="c-libfunc">ʰn̲umeric?</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> c <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> codes
+  strs ← <span class="c-symbol">'</span><a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-quote">'</span><span class="c-depth1">{</span> c → <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_iteral-3f" class="c-libfunc">ʰl̲iteral?</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> c <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> codes
+  joined ← <span class="c-string">&quot; &quot;</span> <a href="libs-Strings-src-Strings.xtl.html#l.j_oin" class="c-libfunc">ᵗj̲oin</a> codes
+  strs ? <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#-3d" class="c-symbol">=</a> n<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_ick" class="c-libfunc">ʰp̲ick</a> <span class="c-depth1">(</span><span class="c-string">&quot;(1 r_eshape e_nclose &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> joined <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span>, <span class="c-string">&quot;(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> joined <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span><span class="c-depth1">)</span>
+  <span class="c-symbol">'</span><a href="builtins.html#-7c" class="c-symbol">∨</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-quote">'</span><span class="c-depth1">{</span> c → <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_iteral-3f" class="c-libfunc">ʰl̲iteral?</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> c <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> codes ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;a list mixes strings and other values&quot;</span>
+  nums ? <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#-3d" class="c-symbol">=</a> n<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_ick" class="c-libfunc">ʰp̲ick</a> <span class="c-depth1">(</span><span class="c-string">&quot;(1 r_eshape &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> joined <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span>, <span class="c-string">&quot;(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> joined <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span><span class="c-depth1">)</span>
+  atoms ← <span class="c-quote">'</span><span class="c-depth1">{</span> c → <a href="libs-Bqn-src-Bqn.xtlm.html#h.a_tom" class="c-libfunc">ʰa̲tom</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> c <span class="c-depth1">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> codes
+  <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#-3d" class="c-symbol">=</a> n<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_ick" class="c-libfunc">ʰp̲ick</a> <span class="c-depth1">(</span><span class="c-string">&quot;(1 r_eshape &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> atoms<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span>, <span class="c-string">&quot;(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth2">(</span><span class="c-string">&quot; c_at &quot;</span> <a href="libs-Strings-src-Strings.xtl.html#l.j_oin" class="c-libfunc">ᵗj̲oin</a> atoms<span class="c-depth2">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span><span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.g_roup"><span class="c-libfunc">ʰg̲roup</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_ie"><span class="c-libfunc">ʰt̲ie</span></a></div>
+</div>
+<div class="item" id="h.a_tom">
+<h3><a href="#h.a_tom"><span class="c-libfunc">ʰa̲tom</span></a> <span class="type">: Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L291">line 291</a></div>
+<div class="doc">
+<p>An item's code checked to be a single value when the program runs,
+unless it is a number written out.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰa̲tom</span> ← <span class="c-depth0">{</span> c →
+  <a href="libs-Bqn-src-Bqn.xtlm.html#h.n_umeric-3f" class="c-libfunc">ʰn̲umeric?</a> c ? c
+  <span class="c-string">&quot;({ v -&gt; n_ot 0 = r_ankOf v ? @ p_anic&lt; \&quot;bqn: an item of a list is an array; nested lists are not read yet\&quot;; v } &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> c <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ist"><span class="c-libfunc">ʰl̲ist</span></a></div>
+</div>
+<div class="item" id="h.g_roup">
+<h3><a href="#h.g_roup"><span class="c-libfunc">ʰg̲roup</span></a> <span class="type">: Char -&gt; Box Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L298">line 298</a></div>
+<div class="doc">
+<p>The unit of a bracketed group or a single token: a parenthesized
+value or function, a list, or a block.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰg̲roup</span> ← <span class="c-depth0">{</span> text g →
+  <span class="c-number">1</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> g ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_oken" class="c-libfunc">ʰt̲oken</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> g
+  open ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> g
+  close ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> g
+  inner ← <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> <span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> g
+  pair ← open <a href="builtins.html#c_at" class="c-builtin">c̲at</a> close
+  <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> <span class="c-symbol">'</span><a href="builtins.html#-7c" class="c-symbol">∨</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-quote">'</span><span class="c-depth1">{</span> p → <span class="c-depth2">(</span><a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> p<span class="c-depth2">)</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> pair <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> <span class="c-string">&quot;()&quot;</span> <span class="c-string">&quot;⟨⟩&quot;</span> <span class="c-string">&quot;{}&quot;</span> ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;brackets do not match: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> pair
+  <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> inner ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;nothing between brackets: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> pair
+  <span class="c-string">&quot;(&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> open ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_aren" class="c-libfunc">ʰp̲aren</a> text <a href="libs-Bqn-src-Bqn.xtlm.html#h.e_xpr" class="c-libfunc">ʰe̲xpr</a> inner
+  <span class="c-string">&quot;{&quot;</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> open ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.b_lock" class="c-libfunc">ʰb̲lock</a> inner
+  <span class="c-string">&quot;S&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> text <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ist" class="c-libfunc">ʰl̲ist</a> text <a href="libs-Bqn-src-Bqn.xtlm.html#h.i_tems" class="c-libfunc">ʰi̲tems</a> inner
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.e_xpr"><span class="c-libfunc">ʰe̲xpr</span></a></div>
+</div>
+<div class="item" id="h.p_aren">
+<h3><a href="#h.p_aren"><span class="c-libfunc">ʰp̲aren</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L312">line 312</a></div>
+<div class="doc">
+<p>A parenthesized unit: a value in parentheses, or the function itself.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰp̲aren</span> ← <span class="c-depth0">{</span> text u →
+  <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;S&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> u ? <span class="c-string">&quot;S(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span>
+  u
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.g_roup"><span class="c-libfunc">ʰg̲roup</span></a></div>
+</div>
+<div class="item" id="h.b_lock">
+<h3><a href="#h.b_lock"><span class="c-libfunc">ʰb̲lock</span></a> <span class="type">: Char -&gt; Box Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L319">line 319</a></div>
+<div class="doc">
+<p>A block, {𝕩 ...} or {𝕨 ... 𝕩}: one expression, its arguments bound by
+a lambda; a block that uses 𝕨 has no one-argument form.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰb̲lock</span> ← <span class="c-depth0">{</span> text toks →
+  u ← text <a href="libs-Bqn-src-Bqn.xtlm.html#h.e_xpr" class="c-libfunc">ʰe̲xpr</a> toks
+  _ ← <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;S&quot;</span><span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> u<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;a block's body is a value; a block giving a function is not read yet&quot;</span><span class="c-depth1">)</span>
+  body ← <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u
+  braces ← <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\</a> <span class="c-depth1">(</span><span class="c-quote">'</span><span class="c-depth2">{</span> k → <span class="c-string">&quot;{&quot;</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_ne-3f" class="c-libfunc">ʰo̲ne?</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> k <span class="c-depth2">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> toks<span class="c-depth1">)</span> <a href="builtins.html#-2d" class="c-symbol">−</a> <span class="c-quote">'</span><span class="c-depth1">{</span> k → <span class="c-string">&quot;}&quot;</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_ne-3f" class="c-libfunc">ʰo̲ne?</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> k <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> toks
+  usesW ← <span class="c-symbol">'</span><a href="builtins.html#-7c" class="c-symbol">∨</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> <span class="c-depth1">(</span>braces <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-quote">'</span><span class="c-depth1">{</span> k → <span class="c-depth2">(</span><a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> k<span class="c-depth2">)</span> <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> <span class="c-string">&quot;𝕨&quot;</span> <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> toks
+  mon ← usesW <a href="libs-Bqn-src-Bqn.xtlm.html#h.p_ick" class="c-libfunc">ʰp̲ick</a> <span class="c-depth1">(</span><span class="c-string">&quot;¡a block that uses 𝕨 needs a left argument&quot;</span>, <span class="c-string">&quot;({ bqnbx -&gt; &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> body <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; } ⍵)&quot;</span><span class="c-depth1">)</span>
+  <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span>mon, <span class="c-string">&quot;(⍺ { bqnbw bqnbx -&gt; &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> body <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; } ⍵)&quot;</span><span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.g_roup"><span class="c-libfunc">ʰg̲roup</span></a></div>
+</div>
+<div class="item" id="h.i_tems">
+<h3><a href="#h.i_tems"><span class="c-libfunc">ʰi̲tems</span></a> <span class="type">: Char -&gt; Box Char -&gt; Box Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L331">line 331</a></div>
+<div class="doc">
+<p>The items of a list, cut at its top-level commas and diamonds, each
+translated (each must be a value).</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰi̲tems</span> ← <span class="c-depth0">{</span> text toks →
+  d ← text <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_epth" class="c-libfunc">ʰd̲epth</a> toks
+  cut ← <span class="c-depth1">(</span>d <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-quote">'</span><span class="c-depth1">{</span> k → <a href="libs-Bqn-src-Bqn.xtlm.html#separators">separators</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_ne-3f" class="c-libfunc">ʰo̲ne?</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> k <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> toks
+  key ← <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\</a> cut<span class="c-depth1">)</span> <a href="builtins.html#-2a" class="c-symbol">×</a> <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> cut
+  parts ← key <a href="builtins.html#p_artition" class="c-builtin">p̲artition</a> toks
+  _ ← <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> parts<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">1</span> <a href="builtins.html#-2b" class="c-symbol">+</a> <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> cut<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;an empty item in a list&quot;</span><span class="c-depth1">)</span>
+  <span class="c-quote">'</span><span class="c-depth1">{</span> p → text <a href="libs-Bqn-src-Bqn.xtlm.html#h.v_alue" class="c-libfunc">ʰv̲alue</a> text <a href="libs-Bqn-src-Bqn.xtlm.html#h.e_xpr" class="c-libfunc">ʰe̲xpr</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> p <span class="c-depth1">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> parts
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.g_roup"><span class="c-libfunc">ʰg̲roup</span></a></div>
+</div>
+<div class="item" id="h.v_alue">
+<h3><a href="#h.v_alue"><span class="c-libfunc">ʰv̲alue</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L341">line 341</a></div>
+<div class="doc">
+<p>A unit's code when it is a value; else refused.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰv̲alue</span> ← <span class="c-depth0">{</span> text u →
+  _ ← <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;S&quot;</span><span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> u<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;a list of functions is not read yet&quot;</span><span class="c-depth1">)</span>
+  <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.i_tems"><span class="c-libfunc">ʰi̲tems</span></a></div>
+</div>
+<div class="item" id="h.d_epth">
+<h3><a href="#h.d_epth"><span class="c-libfunc">ʰd̲epth</span></a> <span class="type">: Char -&gt; Box Char -&gt; Int</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L347">line 347</a></div>
+<div class="doc">
+<p>Each token's bracket depth before it; unbalanced brackets are refused.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰd̲epth</span> ← <span class="c-depth0">{</span> text toks →
+  opens ← <span class="c-quote">'</span><span class="c-depth1">{</span> k → <span class="c-string">&quot;(⟨{&quot;</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_ne-3f" class="c-libfunc">ʰo̲ne?</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> k <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> toks
+  closes ← <span class="c-quote">'</span><span class="c-depth1">{</span> k → <span class="c-string">&quot;)⟩}&quot;</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_ne-3f" class="c-libfunc">ʰo̲ne?</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> k <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> toks
+  after ← <span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\</a> opens <a href="builtins.html#-2d" class="c-symbol">−</a> closes
+  _ ← <span class="c-depth1">(</span><a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> <span class="c-depth2">(</span><span class="c-symbol">'</span><a href="builtins.html#-7c" class="c-symbol">∨</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> after <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <span class="c-number">0</span><span class="c-depth2">)</span> <a href="builtins.html#-7c" class="c-symbol">∨</a> <span class="c-number">0</span> <a href="builtins.html#-21-3d" class="c-symbol">≠</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-number">0</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> after<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;the brackets are not balanced&quot;</span><span class="c-depth1">)</span>
+  after <a href="builtins.html#-2d" class="c-symbol">−</a> opens <a href="builtins.html#-2d" class="c-symbol">−</a> closes
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.i_tems"><span class="c-libfunc">ʰi̲tems</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.e_xpr"><span class="c-libfunc">ʰe̲xpr</span></a></div>
+</div>
+<div class="item" id="h.s_trands">
+<h3><a href="#h.s_trands"><span class="c-libfunc">ʰs̲trands</span></a> <span class="type">: Char -&gt; Box Char -&gt; Box Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L356">line 356</a></div>
+<div class="doc">
+<p>Strands tied: a value, tie, value, ... becomes one list value.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰs̲trands</span> ← <span class="c-depth0">{</span> text units →
+  ties ← <span class="c-quote">'</span><span class="c-depth1">{</span> u → <span class="c-depth2">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.k_ind" class="c-libfunc">ʰk̲ind</a> u<span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;J&quot;</span> <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> units
+  start ← <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> ties <a href="builtins.html#-7c" class="c-symbol">∨</a> <span class="c-number">0</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> ties
+  groups ← <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\</a> start<span class="c-depth1">)</span> <a href="builtins.html#p_artition" class="c-builtin">p̲artition</a> units
+  <span class="c-quote">'</span><span class="c-depth1">{</span> g → text <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_ie" class="c-libfunc">ʰt̲ie</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> g <span class="c-depth1">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> groups
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.e_xpr"><span class="c-libfunc">ʰe̲xpr</span></a></div>
+</div>
+<div class="item" id="h.t_ie">
+<h3><a href="#h.t_ie"><span class="c-libfunc">ʰt̲ie</span></a> <span class="type">: Char -&gt; Box Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L364">line 364</a></div>
+<div class="doc">
+<p>One strand group: a lone unit, or values joined by ties.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰt̲ie</span> ← <span class="c-depth0">{</span> text g →
+  <span class="c-number">1</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> g ? <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> g
+  kinds ← <span class="c-quote">'</span><span class="c-depth1">{</span> u → <a href="libs-Bqn-src-Bqn.xtlm.html#h.k_ind" class="c-libfunc">ʰk̲ind</a> u <span class="c-depth1">}</span> <a href="builtins.html#e_ach" class="c-builtin">e̲ach</a> g
+  want ← <span class="c-depth1">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> g<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-string">&quot;SJ&quot;</span>
+  <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> <span class="c-depth1">(</span>kinds <a href="builtins.html#m_atch" class="c-builtin">m̲atch</a> want<span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;S&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> kinds ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;a tie joins two values&quot;</span>
+  values ← <span class="c-depth1">(</span><a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> g<span class="c-depth1">)</span> <a href="builtins.html#r_eshape" class="c-builtin">r̲eshape</a> <span class="c-number">1</span> <span class="c-number">0</span>
+  <span class="c-string">&quot;S&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> text <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ist" class="c-libfunc">ʰl̲ist</a> <span class="c-quote">'</span><span class="c-depth1">{</span> u → <a href="libs-Bqn-src-Bqn.xtlm.html#h.c_ode" class="c-libfunc">ʰc̲ode</a> u <span class="c-depth1">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> values <a href="builtins.html#r_eplicate" class="c-builtin">r̲eplicate</a> g
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.s_trands"><span class="c-libfunc">ʰs̲trands</span></a></div>
+</div>
+<div class="item" id="h.u_se">
+<h3><a href="#h.u_se"><span class="c-libfunc">ʰu̲se</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L374">line 374</a></div>
+<div class="doc">
+<p>A template applied, or its refusal when it is a missing form.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰu̲se</span> ← <span class="c-depth0">{</span> text tpl →
+  <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_issing-3f" class="c-libfunc">ʰm̲issing?</a> tpl ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> tpl
+  tpl
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.a_pply"><span class="c-libfunc">ʰa̲pply</span></a></div>
+</div>
+<div class="item" id="h.a_pply">
+<h3><a href="#h.a_pply"><span class="c-libfunc">ʰa̲pply</span></a> <span class="type">: Char -&gt; (Box Char, Char) -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L381">line 381</a></div>
+<div class="doc">
+<p>Units applied from the right, as BQN reads them: a function with a
+value on its left takes it as its left argument.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰa̲pply</span> ← <span class="c-depth0">{</span> text <span class="c-depth1">(</span>units, x<span class="c-depth1">)</span> →
+  <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> units ? x
+  u ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> units
+  <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;S&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> u ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;two values side by side: tie them with ‿ for a list, or put a function between&quot;</span>
+  rest ← <span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> units
+  <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> rest ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.u_se" class="c-libfunc">ʰu̲se</a> <span class="c-depth1">(</span><span class="c-string">&quot;&quot;</span>, x<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_on" class="c-libfunc">ʰm̲on</a> u
+  w ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> rest
+  <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;S&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> w ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.a_pply" class="c-libfunc">ʰa̲pply</a> <span class="c-depth1">(</span><span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> rest, text <a href="libs-Bqn-src-Bqn.xtlm.html#h.u_se" class="c-libfunc">ʰu̲se</a> <span class="c-depth2">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> w, x<span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_y" class="c-libfunc">ʰd̲y</a> u<span class="c-depth1">)</span>
+  text <a href="libs-Bqn-src-Bqn.xtlm.html#h.a_pply" class="c-libfunc">ʰa̲pply</a> <span class="c-depth1">(</span>rest, text <a href="libs-Bqn-src-Bqn.xtlm.html#h.u_se" class="c-libfunc">ʰu̲se</a> <span class="c-depth2">(</span><span class="c-string">&quot;&quot;</span>, x<span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_on" class="c-libfunc">ʰm̲on</a> u<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.a_pply"><span class="c-libfunc">ʰa̲pply</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.e_xpr"><span class="c-libfunc">ʰe̲xpr</span></a></div>
+</div>
+<div class="item" id="h.t_rain">
+<h3><a href="#h.t_rain"><span class="c-libfunc">ʰt̲rain</span></a> <span class="type">: Char -&gt; Box Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L393">line 393</a></div>
+<div class="doc">
+<p>A train, from the right: three units a fork, two an atop.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰt̲rain</span> ← <span class="c-depth0">{</span> text units →
+  hh ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> units
+  <span class="c-number">1</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> units ? hh
+  rest ← <span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> units
+  g ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> rest
+  _ ← <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;F&quot;</span><span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> g<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;a train's middle is a function&quot;</span><span class="c-depth1">)</span>
+  <span class="c-depth1">(</span>gm, gd, hm, hd<span class="c-depth1">)</span> ← <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.m_on" class="c-libfunc">ʰm̲on</a> g, <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_y" class="c-libfunc">ʰd̲y</a> g, <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_on" class="c-libfunc">ʰm̲on</a> hh, <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_y" class="c-libfunc">ʰd̲y</a> hh<span class="c-depth1">)</span>
+  <span class="c-number">1</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> rest ? <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><span class="c-string">&quot;&quot;</span>, hm<span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> gm, <span class="c-depth2">(</span><span class="c-string">&quot;&quot;</span>, hd<span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> gm<span class="c-depth1">)</span>
+  f ← text <a href="libs-Bqn-src-Bqn.xtlm.html#h.o_perand" class="c-libfunc">ʰo̲perand</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> rest
+  <span class="c-depth1">(</span>fm, fd<span class="c-depth1">)</span> ← <span class="c-depth1">(</span><a href="libs-Bqn-src-Bqn.xtlm.html#h.m_on" class="c-libfunc">ʰm̲on</a> f, <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_y" class="c-libfunc">ʰd̲y</a> f<span class="c-depth1">)</span>
+  mon ← <a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth1">(</span><span class="c-string">&quot;({ bqnx -&gt; &quot;</span>, <span class="c-depth2">(</span><span class="c-depth3">(</span><span class="c-string">&quot;&quot;</span>, <span class="c-string">&quot;bqnx&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fm, <span class="c-depth3">(</span><span class="c-string">&quot;&quot;</span>, <span class="c-string">&quot;bqnx&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> hm<span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> gd, <span class="c-string">&quot; } ⍵)&quot;</span><span class="c-depth1">)</span>
+  dy ← <a href="libs-Bqn-src-Bqn.xtlm.html#h.w_rap" class="c-libfunc">ʰw̲rap</a> <span class="c-depth1">(</span><span class="c-string">&quot;(⍺ { bqnw bqnx -&gt; &quot;</span>, <span class="c-depth2">(</span><span class="c-depth3">(</span><span class="c-string">&quot;bqnw&quot;</span>, <span class="c-string">&quot;bqnx&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> fd, <span class="c-depth3">(</span><span class="c-string">&quot;bqnw&quot;</span>, <span class="c-string">&quot;bqnx&quot;</span><span class="c-depth3">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> hd<span class="c-depth2">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_ill" class="c-libfunc">ʰf̲ill</a> gd, <span class="c-string">&quot; } ⍵)&quot;</span><span class="c-depth1">)</span>
+  text <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_rain" class="c-libfunc">ʰt̲rain</a> <span class="c-depth1">(</span><span class="c-number">-2</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> rest<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#e_nclose" class="c-builtin">e̲nclose</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.f_unction" class="c-libfunc">ʰf̲unction</a> <span class="c-depth1">(</span>mon, dy<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_rain"><span class="c-libfunc">ʰt̲rain</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.e_xpr"><span class="c-libfunc">ʰe̲xpr</span></a></div>
+</div>
+<div class="item" id="h.e_xpr">
+<h3><a href="#h.e_xpr"><span class="c-libfunc">ʰe̲xpr</span></a> <span class="type">: Char -&gt; Box Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L409">line 409</a></div>
+<div class="doc">
+<p>An expression's tokens to its unit: a value, or a function (a train).</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰe̲xpr</span> ← <span class="c-depth0">{</span> text toks →
+  d ← text <a href="libs-Bqn-src-Bqn.xtlm.html#h.d_epth" class="c-libfunc">ʰd̲epth</a> toks
+  groups ← <span class="c-depth1">(</span><span class="c-symbol">'</span><a href="builtins.html#-2b" class="c-symbol">+</a> <a href="builtins.html#s_-5c" class="c-builtin">s̲\</a> d <a href="builtins.html#-3d" class="c-symbol">=</a> <span class="c-number">0</span><span class="c-depth1">)</span> <a href="builtins.html#p_artition" class="c-builtin">p̲artition</a> toks
+  units ← text <a href="libs-Bqn-src-Bqn.xtlm.html#h.m_ods" class="c-libfunc">ʰm̲ods</a> <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> <a href="builtins.html#e_nclose" class="c-builtin">e̲nclose</a> <span class="c-string">&quot;&quot;</span>, text <a href="libs-Bqn-src-Bqn.xtlm.html#h.s_trands" class="c-libfunc">ʰs̲trands</a> <span class="c-quote">'</span><span class="c-depth2">{</span> g → text <a href="libs-Bqn-src-Bqn.xtlm.html#h.g_roup" class="c-libfunc">ʰg̲roup</a> <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> g <span class="c-depth2">}</span> <a href="builtins.html#m_ap" class="c-builtin">m̲ap</a> groups<span class="c-depth1">)</span>
+  <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> units ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;an empty expression&quot;</span>
+  last ← <a href="builtins.html#d_isclose" class="c-builtin">d̲isclose</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-number">-1</span> <a href="builtins.html#t_ake" class="c-builtin">t̲ake</a> units
+  <span class="c-depth1">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;F&quot;</span><span class="c-depth1">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> last ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_rain" class="c-libfunc">ʰt̲rain</a> units
+  <span class="c-string">&quot;S&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> text <a href="libs-Bqn-src-Bqn.xtlm.html#h.a_pply" class="c-libfunc">ʰa̲pply</a> <span class="c-depth1">(</span><span class="c-number">-1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> units, <span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> last<span class="c-depth1">)</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#h.g_roup"><span class="c-libfunc">ʰg̲roup</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.b_lock"><span class="c-libfunc">ʰb̲lock</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.i_tems"><span class="c-libfunc">ʰi̲tems</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_ranslate"><span class="c-libfunc">ʰt̲ranslate</span></a></div>
+</div>
+<div class="item" id="h.t_ranslate">
+<h3><a href="#h.t_ranslate"><span class="c-libfunc">ʰt̲ranslate</span></a> <span class="type">: Char -&gt; Char</span></h3>
+<div class="meta">function <span class="private">(private)</span> &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L421">line 421</a></div>
+<div class="doc">
+<p>The whole text read: its tokens written back must be the text, then
+the code of its value.</p>
+</div>
+<pre class="code"><span class="c-libfunc">ʰt̲ranslate</span> ← <span class="c-depth0">{</span> text →
+  _ ← <span class="c-depth1">(</span><a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> <span class="c-symbol">'</span><a href="builtins.html#-7c" class="c-symbol">∨</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> text <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <span class="c-string">&quot;⍺⍵¦¡&quot;</span><span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;⍺ ⍵ ¦ and ¡ are not BQN; this library uses them&quot;</span><span class="c-depth1">)</span>
+  toks ← text <a href="libs-Bqn-src-Bqn.xtlm.html#h.l_ex" class="c-libfunc">ʰl̲ex</a> text
+  _ ← <span class="c-string">&quot;bad-bqn right&quot;</span> <a href="libs-Parsing-src-Parsing.xtl.html#l.w_hole" class="c-libfunc">ᵖᵃw̲hole</a> <span class="c-depth1">(</span>text, <a href="libs-Parsing-src-Parsing.xtl.html#l.s_queeze" class="c-libfunc">ᵖᵃs̲queeze</a> <span class="c-string">&quot;&quot;</span> <a href="libs-Strings-src-Strings.xtl.html#l.j_oin" class="c-libfunc">ᵗj̲oin</a> toks<span class="c-depth1">)</span>
+  <span class="c-number">0</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> toks ? text <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_efuse" class="c-libfunc">ʰr̲efuse</a> <span class="c-string">&quot;nothing to read&quot;</span>
+  u ← text <a href="libs-Bqn-src-Bqn.xtlm.html#h.e_xpr" class="c-libfunc">ʰe̲xpr</a> toks
+  _ ← <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> <span class="c-string">&quot;S&quot;</span><span class="c-depth2">)</span> <a href="builtins.html#-3d" class="c-symbol">=</a> <a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> u<span class="c-depth1">)</span> <a href="libs-Bqn-src-Bqn.xtlm.html#h.r_equire" class="c-libfunc">ʰr̲equire</a> <span class="c-depth1">(</span>text, <span class="c-string">&quot;the text is a function; apply it to a value&quot;</span><span class="c-depth1">)</span>
+  <span class="c-string">&quot;(&quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-depth1">(</span><span class="c-number">1</span> <a href="builtins.html#d_rop" class="c-builtin">d̲rop</a> u<span class="c-depth1">)</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot;)&quot;</span>
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-src-Bqn.xtlm.html#m.b_qn-3c"><span class="c-macro">ᵐb̲qn&lt;</span></a>, <a href="libs-Bqn-src-Bqn.xtlm.html#m.d_ef-3c"><span class="c-macro">ᵐd̲ef&lt;</span></a></div>
+</div>
+<h2 class="section" id="section-8">The macros</h2>
+<div class="item" id="m.b_qn-3c">
+<h3><a href="#m.b_qn-3c"><span class="c-macro">ᵐb̲qn&lt;</span></a> <span class="type">: Unit -&gt; Char -&gt; Char</span></h3>
+<div class="meta">macro &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L441">line 441</a></div>
+<div class="doc">
+<p>@ bqn:b_qn&lt; &quot;+´↕N&quot;: the value of a BQN expression, translated to
+X_eTaL when the program is compiled. Names are the program's values;
+BQN's 0-based ranges, indices and grades are shifted to X_eTaL's
+1-based ones. A text this library does not read stops the compiler at
+the call: error[bad-bqn].
+Nothing goes on the left (@).</p>
+</div>
+<pre class="code"><span class="c-macro">ᵐb̲qn&lt;</span> ← <span class="c-depth0">{</span> @ t → <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_ranslate" class="c-libfunc">ʰt̲ranslate</a> t <span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-demos-example.xtl.src.html#L10">libs/Bqn/demos/example.xtl:10</a>, <a href="libs-Bqn-demos-example.xtl.src.html#L12">libs/Bqn/demos/example.xtl:12</a>, <a href="libs-Bqn-demos-example.xtl.src.html#L16">libs/Bqn/demos/example.xtl:16</a>, <a href="libs-Bqn-demos-example.xtl.src.html#L18">libs/Bqn/demos/example.xtl:18</a>, <a href="libs-Bqn-demos-example.xtl.src.html#L20">libs/Bqn/demos/example.xtl:20</a>, <a href="libs-Bqn-demos-example.xtl.src.html#L21">libs/Bqn/demos/example.xtl:21</a></div>
+</div>
+<div class="item" id="m.d_ef-3c">
+<h3><a href="#m.d_ef-3c"><span class="c-macro">ᵐd̲ef&lt;</span></a> <span class="type">: Char -&gt; Char -&gt; Char</span></h3>
+<div class="meta">macro &middot; <a href="libs-Bqn-src-Bqn.xtlm.src.html#L446">line 446</a></div>
+<div class="doc">
+<p>&quot;z&quot; bqn:d_ef&lt; &quot;2×↕5&quot;: the same value, bound to the name on the left.</p>
+</div>
+<pre class="code"><span class="c-macro">ᵐd̲ef&lt;</span> ← <span class="c-depth0">{</span> name t →
+  n ← <a href="libs-Strings-src-Strings.xtl.html#l.t_rim" class="c-libfunc">ᵗt̲rim</a> name
+  ok ← <span class="c-depth1">(</span><span class="c-number">0</span> <a href="builtins.html#-3c" class="c-symbol">&lt;</a> <a href="builtins.html#t_ally" class="c-builtin">t̲ally</a> n<span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-depth1">(</span><span class="c-depth2">(</span><a href="builtins.html#f_irst" class="c-builtin">f̲irst</a> n<span class="c-depth2">)</span> <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <a href="libs-Bqn-src-Bqn.xtlm.html#letters">letters</a><span class="c-depth1">)</span> <a href="builtins.html#-26" class="c-symbol">∧</a> <span class="c-symbol">'</span><a href="builtins.html#-26" class="c-symbol">∧</a> <a href="builtins.html#r_-2f" class="c-builtin">r̲/</a> n <a href="builtins.html#m_ember-3f" class="c-builtin">m̲ember?</a> <a href="libs-Bqn-src-Bqn.xtlm.html#letters">letters</a> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="builtins.html#-5b-5dD" class="c-builtin">⎕D</a>
+  <a href="builtins.html#n_ot" class="c-builtin">n̲ot</a> ok ? <span class="c-string">&quot;bad-bqn left&quot;</span> <a href="builtins.html#-5b-5dR_EJECT" class="c-builtin">⎕R̲EJECT</a> <span class="c-string">&quot;the name to bind is letters and digits: &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> name
+  n <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <span class="c-string">&quot; := &quot;</span> <a href="builtins.html#c_at" class="c-builtin">c̲at</a> <a href="libs-Bqn-src-Bqn.xtlm.html#h.t_ranslate" class="c-libfunc">ʰt̲ranslate</a> t
+<span class="c-depth0">}</span></pre>
+<div class="uses">Used in: <a href="libs-Bqn-demos-example.xtl.html#passed">passed</a></div>
+</div>
+</main>
+</body>
+</html>
